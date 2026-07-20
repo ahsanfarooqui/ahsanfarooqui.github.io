@@ -2,73 +2,217 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Ahsan Farooqui • AI/ML Portfolio</title>
+  <title>Muhammad Ahsan Farooqui • Senior Data Scientist & AI/ML Engineer</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AI/ML Engineer portfolio – projects in Urdu NLP, deep learning and Python." />
+  <meta name="description" content="Senior Data Scientist and AI/ML Engineer with 13+ years of experience in GenAI, machine learning, NLP, and large-scale data systems." />
 
   <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --border: #e3e6ea;
+      --text: #1f2328;
+      --muted: #57606a;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --header-bg: #14161a;
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #fafafa;
-      color: #222;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
     }
     header {
-      background: #20232a;
-      color: #61dafb;
+      background: var(--header-bg);
+      color: #fff;
       text-align: center;
-      padding: 60px 20px;
+      padding: 64px 20px 48px;
     }
     header h1 {
       margin: 0;
-      font-size: 2.8rem;
+      font-size: 2.6rem;
+      letter-spacing: 0.5px;
     }
-    header p {
-      margin: 8px 0;
-      font-size: 1.2rem;
+    header .title {
+      margin: 10px 0 4px;
+      font-size: 1.25rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    header .subtitle {
+      margin: 0 0 18px;
+      font-size: 1rem;
+      color: #c9ccd1;
+    }
+    header .links a {
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin: 0 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-block;
+    }
+    header .links a:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      text-decoration: none;
     }
     .container {
-      max-width: 960px;
-      margin: 40px auto;
+      max-width: 980px;
+      margin: 0 auto;
       padding: 0 20px;
     }
+    section.block {
+      margin: 48px 0;
+    }
     .section-title {
-      border-bottom: 2px solid #ddd;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
-      font-size: 1.8rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 22px;
+      font-size: 1.6rem;
+      color: var(--text);
+    }
+    .about p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 820px;
+    }
+
+    /* Experience */
+    .job {
+      margin-bottom: 26px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .job-header h3 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .job-header .dates {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .job .company {
+      font-size: 0.95rem;
+      color: var(--accent-dark);
+      font-weight: 600;
+      margin: 2px 0 10px;
+    }
+    .job ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+    .job ul li { margin-bottom: 6px; font-size: 0.96rem; }
+    .job.compact ul { margin-top: 6px; }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .skill-card h4 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      color: var(--accent-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .skill-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    /* Projects */
+    .project-category { margin-bottom: 30px; }
+    .project-category h3 {
+      font-size: 1.1rem;
+      color: var(--accent-dark);
+      margin-bottom: 12px;
+    }
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
     }
     .project {
-      margin-bottom: 28px;
-      padding: 16px;
-      background: #fff;
-      border: 1px solid #e0e0e0;
-      border-radius: 8px;
-      box-shadow: 0 3px 6px rgba(0,0,0,0.03);
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
     }
-    .project h3 {
-      margin: 0 0 8px;
-      font-size: 1.4rem;
+    .project h4 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
     }
     .project p {
-      margin: 6px 0;
-      font-size: 1rem;
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
     }
-    a {
-      color: #0366d6;
-      text-decoration: none;
-      font-weight: 500;
+
+    a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+
+    /* Education / Certifications */
+    .entry-list .entry {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
     }
-    a:hover {
-      text-decoration: underline;
-    }
+    .entry-list .entry:last-child { border-bottom: none; }
+    .entry .main strong { font-size: 1rem; }
+    .entry .main div.sub { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+    .entry .when { color: var(--muted); font-size: 0.9rem; white-space: nowrap; font-weight: 600; }
+
     footer {
       text-align: center;
-      padding: 24px 0;
-      font-size: 0.9rem;
-      color: #555;
-      border-top: 1px solid #eee;
+      padding: 28px 0 36px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
       margin-top: 40px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --surface: #161b22;
+        --border: #30363d;
+        --text: #e6edf3;
+        --muted: #9198a1;
+        --accent: #58a6ff;
+        --accent-dark: #79c0ff;
+        --header-bg: #010409;
+      }
     }
   </style>
 </head>
@@ -77,60 +221,342 @@
 
 <header>
   <h1>Muhammad Ahsan Farooqui</h1>
-  <p>AI/ML Engineer • Python • NLP • Deep Learning</p>
-  <p>
-    <a href="https://github.com/ahsanfarooqui" target="_blank">GitHub</a> •
+  <p class="title">Senior Data Scientist &amp; AI/ML Engineer</p>
+  <p class="subtitle">13+ years of experience • GenAI, Machine Learning, NLP &amp; Data Science • Islamabad, Pakistan</p>
+  <div class="links">
+    <a href="https://github.com/ahsanfarooqui" target="_blank">GitHub</a>
     <a href="https://www.linkedin.com/in/mahsanfarooqui" target="_blank">LinkedIn</a>
-  </p>
+    <a href="mailto:ahsanfarooqui294@gmail.com">Email</a>
+  </div>
 </header>
 
 <div class="container">
 
-  <section>
-    <div class="section-title">Featured Projects</div>
-
-    <!-- Project 1 -->
-    <div class="project">
-      <h3><a href="https://github.com/ahsanfarooqui/UQuAD---Urdu-Question-Answer-Dataset" target="_blank">UQuAD — Urdu QA Dataset</a></h3>
-      <p>A curated dataset of Urdu paragraphs with question-answer pairs suitable for QA models. Includes ~27 contexts and 499 questions for training or evaluation of NLP systems. :contentReference[oaicite:0]{index=0}</p>
-    </div>
-
-    <!-- Project 2 -->
-    <div class="project">
-      <h3><a href="https://github.com/ahsanfarooqui/roman-urdu-spelling-correction" target="_blank">Roman Urdu Spelling Correction</a></h3>
-      <p>Notebook implementing a language model that uses an error model to correct romanized Urdu text. Highlights domain-specific NLP expertise. :contentReference[oaicite:1]{index=1}</p>
-    </div>
-
-    <!-- Project 3 -->
-    <div class="project">
-      <h3><a href="https://github.com/ahsanfarooqui/urdu-sentence-segmentation" target="_blank">Urdu Sentence Segmentation</a></h3>
-      <p>Exploration of improving the segmentation of Urdu text into sentences — a key step for preprocessing in NLP applications. :contentReference[oaicite:2]{index=2}</p>
-    </div>
-
-    <!-- Project 4 -->
-    <div class="project">
-      <h3><a href="https://github.com/ahsanfarooqui/Python-Programming-Exercise" target="_blank">Python Programming Exercise</a></h3>
-      <p>A series of Python notebooks following the “Smarter Way to Learn Python” book — great for foundational skills, data manipulation, and scripting basics. :contentReference[oaicite:3]{index=3}</p>
-    </div>
-
-    <!-- Project 5 -->
-    <div class="project">
-      <h3><a href="https://github.com/ahsanfarooqui/convolutional-autoencoders" target="_blank">Convolutional Autoencoders</a></h3>
-      <p>A Jupyter notebook implementing convolutional autoencoders — useful for representation learning and unsupervised encoding of images. :contentReference[oaicite:4]{index=4}</p>
-    </div>
-
-    <!-- Project 6 -->
-    <div class="project">
-      <h3><a href="https://github.com/ahsanfarooqui/gans-mnist" target="_blank">GANs on MNIST</a></h3>
-      <p>Basic implementation of Generative Adversarial Networks on the MNIST dataset — shows deep learning fundamentals and GANs experience. :contentReference[oaicite:5]{index=5}</p>
-    </div>
-
+  <section class="block about">
+    <div class="section-title">About</div>
+    <p>
+      Experienced Data Scientist and ML Engineer with over 13 years of industry experience, including 9+ years
+      focused on leading teams and building products in AI, machine learning, GenAI, and data science. Currently
+      Senior Data Scientist at Afiniti, leading initiatives around intelligent customer-agent pairing using
+      predictive modeling and real-time optimization. Skilled in developing scalable AI solutions, building data
+      pipelines, and applying advanced analytics to solve complex business problems — looking to contribute to
+      impactful, globally oriented teams applying AI, large-scale ML systems, and data-driven decision making.
+    </p>
   </section>
 
-  <section>
-    <div class="section-title">Additional Work & Notebooks</div>
-    <p>Explore other projects in your GitHub that cover ML basics, Python scripts, data processing, notebooks, and experiments. :contentReference[oaicite:6]{index=6}</p>
-    <p><a href="https://github.com/ahsanfarooqui?tab=repositories" target="_blank">View all repositories</a></p>
+  <section class="block">
+    <div class="section-title">Experience</div>
+
+    <div class="job">
+      <div class="job-header">
+        <h3>Senior Data Scientist — Afiniti</h3>
+        <span class="dates">Jan 2023 – Present</span>
+      </div>
+      <div class="company">Islamabad, Pakistan</div>
+      <ul>
+        <li>Leading a strategic AI production team delivering real-time ML-driven solutions for a European telecom client, optimizing customer-agent pairings and maximizing sales conversions.</li>
+        <li>Revamped and audited CRM pipelines for efficient daily CRM processing and variable generation for modeling.</li>
+        <li>Architected scalable data pipelines to onboard new behavioral and operational variables, increasing model interpretability and accuracy in production systems.</li>
+        <li>Developed and maintained real-time dashboards and monitoring systems for business stakeholders to track AI performance and KPIs.</li>
+        <li>Drove improvements in behavior modeling and agent ranking systems through innovative features and advanced techniques.</li>
+        <li>Oversaw production workflows, troubleshot complex ML deployments, containerized services with Docker, and executed continuous improvement strategies to maximize revenue impact.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <h3>Data Consultant — SlickFlo</h3>
+        <span class="dates">Jan 2024 – Dec 2025</span>
+      </div>
+      <div class="company">Islamabad, Pakistan</div>
+      <ul>
+        <li>Led and managed multiple cross-functional teams (data research, web scraping, BI/dashboarding) for a US-based startup.</li>
+        <li>Owned the end-to-end data acquisition and analytics pipeline, ensuring accuracy, reliability, and operational excellence.</li>
+        <li>Provided strategic consultancy on data collection, structuring, and enrichment aligned with business and analytical objectives.</li>
+        <li>Guided the design and maintenance of scalable web scraping systems for structured and unstructured data.</li>
+        <li>Designed research frameworks and GenAI prompts (ChatGPT, Gemini) to automate deep web research and enrich datasets.</li>
+        <li>Architected databases and implemented Python-based data validation, cleansing, and sanity-check workflows.</li>
+        <li>Built and managed data lakes and integrated BI/visualization tools within Google Cloud Platform.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <h3>AI Research Lead — Knowledge Platform</h3>
+        <span class="dates">Jan 2019 – Jan 2023</span>
+      </div>
+      <div class="company">Islamabad, Pakistan</div>
+      <ul>
+        <li>Led a team designing and implementing a heterogeneous Graph Neural Network for adaptive, personalized K-12 learning paths, significantly enhancing engagement metrics.</li>
+        <li>Engineered dynamic diagnostic assessment systems using Genetic Algorithms to generate customized tests, improving evaluation accuracy across learning levels.</li>
+        <li>Led QA automation and model deployment initiatives, creating test scenarios, database schemas, and key metrics for model robustness.</li>
+        <li>Evangelized AI practices company-wide through hands-on workshops and cross-functional training.</li>
+        <li>Managed VM/application deployment with Nginx, Supervisor, and Flask; built dashboards for BI reporting and decision-making.</li>
+      </ul>
+    </div>
+
+    <div class="job compact">
+      <div class="job-header">
+        <h3>AI Team Lead — Openware Business</h3>
+        <span class="dates">Mar 2018 – Dec 2018</span>
+      </div>
+      <div class="company">Islamabad, Pakistan</div>
+      <ul>
+        <li>Headed the Data Science / Cloud team delivering a PoC to Nayatel for Automated Network Monitoring and Troubleshooting via virtual agents.</li>
+        <li>Developed a customized humanitarian platform (based on Sahana Eden) with Pakistan's National Disaster Management Authority (NDMA).</li>
+        <li>Led digitization of registered-company records in Islamabad and delivered an Odoo-based ERP solution.</li>
+      </ul>
+    </div>
+
+    <div class="job compact">
+      <div class="job-header">
+        <h3>3G Optimization Consultant — LCC Pakistan (for Huawei)</h3>
+        <span class="dates">Aug 2016 – Jan 2018</span>
+      </div>
+      <div class="company">Islamabad, Pakistan</div>
+      <ul>
+        <li>Optimized 3G RF swap activities, maintaining KPIs above thresholds during the Jazz/Warid merger.</li>
+      </ul>
+    </div>
+
+    <div class="job compact">
+      <div class="job-header">
+        <h3>Radio Network Design Engineer — Ericsson Pakistan</h3>
+        <span class="dates">Sep 2013 – Jun 2016</span>
+      </div>
+      <div class="company">Islamabad, Pakistan</div>
+      <ul>
+        <li>Designed and implemented 2G swap projects, TRX expansions, and 3G rollouts.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="section-title">Skills</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>Programming Languages</h4>
+        <p>Python, R, SQL (familiar with HTML, CSS, JavaScript, PHP, C++)</p>
+      </div>
+      <div class="skill-card">
+        <h4>Data Science Packages</h4>
+        <p>Jupyter Notebooks, Anaconda, Google Colaboratory, KNIME</p>
+      </div>
+      <div class="skill-card">
+        <h4>ML &amp; Python Technologies</h4>
+        <p>LangChain, SmolAgents, LlamaIndex, Hugging Face, PyTorch, TensorFlow, Scikit-learn, PySwarms, NLTK</p>
+      </div>
+      <div class="skill-card">
+        <h4>Language Models</h4>
+        <p>Claude, OpenAI GPT, LLaMA, Groq, Gemini</p>
+      </div>
+      <div class="skill-card">
+        <h4>Visualization &amp; BI Tools</h4>
+        <p>Power BI, Tableau, D3.js, Google Looker</p>
+      </div>
+      <div class="skill-card">
+        <h4>Deployment Tools</h4>
+        <p>Docker, Azure VMs, Linux Servers, Flask, Gunicorn, Supervisor, Git</p>
+      </div>
+      <div class="skill-card">
+        <h4>Cloud Platforms</h4>
+        <p>AWS (SageMaker, EC2, Glue, S3, Lambda, Bedrock, etc.)</p>
+      </div>
+      <div class="skill-card">
+        <h4>Technical Management</h4>
+        <p>AI Project Leadership, End-to-End Project Delivery, Team Empowerment</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="section-title">Featured Projects</div>
+
+    <div class="project-category">
+      <h3>Generative AI</h3>
+      <div class="project-grid">
+        <div class="project">
+          <h4>Fine-Tuning LLMs with QLoRA / LoRA</h4>
+          <p>Explored parameter-efficient fine-tuning (PEFT) using LoRA on a Llama3-based model trained on a web-scraped news dataset.</p>
+        </div>
+        <div class="project">
+          <h4>Agentic AI Experience</h4>
+          <p>Built multiple AI agents with LangChain and smolagents, using web search, prompt-refining, and API-calling tools to integrate several services.</p>
+        </div>
+        <div class="project">
+          <h4>Model Context Protocol (MCP) Basics</h4>
+          <p>Implemented a basic weather app to test MCP functionality with LangChain.</p>
+        </div>
+        <div class="project">
+          <h4>O Levels Chemistry Tutor</h4>
+          <p>OpenAI-based app exploring prompt engineering for tailored LLM responses aligned with O-level chemistry guidelines.</p>
+        </div>
+        <div class="project">
+          <h4>Retrieval-Augmented Generation</h4>
+          <p>Explored RAG pipelines, vector stores, and retrieval chains using OpenAI and LLaMA3 LLMs.</p>
+        </div>
+        <div class="project">
+          <h4>Mechanical Drawings Analyzer</h4>
+          <p>OpenAI-based tool for extracting relevant data from engineering drawings, exported as structured JSON.</p>
+        </div>
+        <div class="project">
+          <h4>Offline RAG-based Medical Assistant</h4>
+          <p>Explored offline medical-assistance applications using a locally deployed LLaMA language model.</p>
+        </div>
+        <div class="project">
+          <h4>Letter Draft Tool</h4>
+          <p>Streamlit-based OpenAI app for letter drafting and text summarization.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-category">
+      <h3>Deep Learning</h3>
+      <div class="project-grid">
+        <div class="project">
+          <h4>Document Classifier on AWS</h4>
+          <p>Scalable NLP analytics system on AWS using transformer models for classification, entity extraction, and summarization.</p>
+        </div>
+        <div class="project">
+          <h4>Stock Price Prediction — LSTMs &amp; Transformers</h4>
+          <p>Built and compared LSTM and Transformer-based models for time-series forecasting on long-range financial data.</p>
+        </div>
+        <div class="project">
+          <h4>Open-set Learning for Point Clouds</h4>
+          <p>Implemented CurveNet and PointMLP with open-set loss functions for point cloud classification (publication pending).</p>
+        </div>
+        <div class="project">
+          <h4><a href="https://github.com/ahsanfarooqui/gans-mnist" target="_blank">GANs on MNIST</a></h4>
+          <p>Trained vanilla GANs to generate handwritten digits from the MNIST dataset.</p>
+        </div>
+        <div class="project">
+          <h4><a href="https://github.com/ahsanfarooqui/convolutional-autoencoders" target="_blank">Convolutional Autoencoders</a></h4>
+          <p>Explored autoencoders and image regeneration from encoded latent representations.</p>
+        </div>
+        <div class="project">
+          <h4>Other Contributions</h4>
+          <p>YOLO-based car detection, Urdu NLP tooling, and fake news detection.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-category">
+      <h3>Machine Learning &amp; Urdu NLP</h3>
+      <div class="project-grid">
+        <div class="project">
+          <h4>Customer Segmentation for Telecom Users</h4>
+          <p>K-Means and DBSCAN clustering to uncover behavioral patterns and support targeted marketing strategies.</p>
+        </div>
+        <div class="project">
+          <h4><a href="https://github.com/ahsanfarooqui/UQuAD---Urdu-Question-Answer-Dataset" target="_blank">UQuAD — Urdu QA Dataset</a></h4>
+          <p>Curated dataset of Urdu paragraphs with question-answer pairs (~27 contexts, 499 questions) for NLP QA systems.</p>
+        </div>
+        <div class="project">
+          <h4><a href="https://github.com/ahsanfarooqui/roman-urdu-spelling-correction" target="_blank">Roman Urdu Spelling Correction</a></h4>
+          <p>Language model with an error model to correct romanized Urdu text.</p>
+        </div>
+        <div class="project">
+          <h4><a href="https://github.com/ahsanfarooqui/urdu-sentence-segmentation" target="_blank">Urdu Sentence Segmentation</a></h4>
+          <p>Improved segmentation of Urdu text into sentences as a preprocessing step for NLP pipelines.</p>
+        </div>
+        <div class="project">
+          <h4>Urdu Fake News Detection</h4>
+          <p>Naive Bayes-based classifier for detecting fake news in Urdu-language text.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-category">
+      <h3>Graph-based Learning</h3>
+      <div class="project-grid">
+        <div class="project">
+          <h4>Visualizing Topic Connections using Twitter Data</h4>
+          <p>Mined and visualized topic connections under a hashtag using Sentence-BERT embeddings, stored in the Neo4j graph database.</p>
+        </div>
+      </div>
+    </div>
+
+    <p><a href="https://github.com/ahsanfarooqui?tab=repositories" target="_blank">View all repositories on GitHub →</a></p>
+  </section>
+
+  <section class="block">
+    <div class="section-title">Education</div>
+    <div class="entry-list">
+      <div class="entry">
+        <div class="main">
+          <strong>MS Data Science</strong> — FAST-NUCES, Islamabad
+          <div class="sub">GPA: 3.98/4.00 — Research: Open-set Classification of Point Cloud Objects (paper in progress)</div>
+        </div>
+        <div class="when">2020 – 2023</div>
+      </div>
+      <div class="entry">
+        <div class="main">
+          <strong>BS Electronic Engineering</strong> — Ghulam Ishaq Khan Institute, Topi, Pakistan
+          <div class="sub">Final Year Project: Computer-Generated Holography</div>
+        </div>
+        <div class="when">2009 – 2013</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="section-title">Certifications</div>
+    <div class="entry-list">
+      <div class="entry">
+        <div class="main"><strong>Certified Generative AI Developer</strong> — Top Performer, Pakistan Engineering Council</div>
+        <div class="when">October 2025</div>
+      </div>
+      <div class="entry">
+        <div class="main"><strong>Google Data Analytics Professional Certificate</strong> — Coursera</div>
+        <div class="when">July 2023</div>
+      </div>
+      <div class="entry">
+        <div class="main"><strong>AI Certification</strong> — President's Initiative on AI and Computing</div>
+        <div class="when">2022 – 2023</div>
+      </div>
+      <div class="entry">
+        <div class="main"><strong>Data Science Certification</strong> — Dice Analytics</div>
+        <div class="when">2017 – 2018</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="section-title">Volunteer Work &amp; Memberships</div>
+    <div class="entry-list">
+      <div class="entry">
+        <div class="main"><strong>Responsible AI Champion</strong> — Afiniti</div>
+        <div class="when">2024 – Present</div>
+      </div>
+      <div class="entry">
+        <div class="main"><strong>Member, Training Committee</strong> — IEEE MGA</div>
+        <div class="when">2022 – 2024</div>
+      </div>
+      <div class="entry">
+        <div class="main"><strong>Secretary</strong> — IEEE Islamabad Section</div>
+        <div class="when">2021 – 2024</div>
+      </div>
+      <div class="entry">
+        <div class="main"><strong>Chairperson</strong> — IEEE Day</div>
+        <div class="when">2021 – 2022</div>
+      </div>
+      <div class="entry">
+        <div class="main"><strong>Ambassadors Lead</strong> — IEEE MadC</div>
+        <div class="when">2018 – 2019</div>
+      </div>
+      <div class="entry">
+        <div class="main"><strong>Member, Industry Relations</strong> — IEEE Asia Pacific Region</div>
+        <div class="when">2015 – 2016</div>
+      </div>
+      <div class="entry">
+        <div class="main"><strong>Member</strong> — Internet Society, Islamabad Chapter</div>
+        <div class="when">2019 – Present</div>
+      </div>
+      <div class="entry">
+        <div class="main"><strong>Registered Engineer</strong> — Pakistan Engineering Council</div>
+        <div class="when">2013 – Present</div>
+      </div>
+    </div>
   </section>
 
 </div>
