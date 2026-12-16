@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18. Machine Learning on AWS: Getting Set Up — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="AWS&#x27;s machine learning platform is Amazon SageMaker AI. Before training anything, get a map of what it offers, set up SageMaker Studio and a notebook environment, understand the execution role that lets jobs read your data, and learn the cost rules that matter most for ML work.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:69%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a class="current" data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="sagemaker-setup">
+<div class="crumb"><a href="index.html#ml" style="color:inherit;text-decoration:none">Part IV · Machine Learning with SageMaker AI</a> <span class="lnum">Lesson 18 of 26</span></div>
+<h1>Machine Learning on AWS: Getting Set Up</h1>
+<p class="lede">AWS's machine learning platform is Amazon SageMaker AI. Before training anything, get a map of what it offers, set up SageMaker Studio and a notebook environment, understand the execution role that lets jobs read your data, and learn the cost rules that matter most for ML work.</p>
+<div class="meta">About 7 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Name the main parts of SageMaker AI and when you'd use each</li><li>Set up a SageMaker AI domain and open JupyterLab in Studio</li><li>Explain the execution role and the default S3 bucket</li><li>Choose a notebook instance type and make sure it shuts down when idle</li><li>Understand why training on separate jobs is cheaper than training in a notebook</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#the-map">The map</a></li><li><a href="#step-by-step-set-up-a-domain-and-studio">Step by step: set up a domain and Studio</a></li><li><a href="#the-execution-role">The execution role</a></li><li><a href="#working-from-your-own-laptop-instead">Working from your own laptop instead</a></li><li><a href="#why-train-in-jobs-not-in-the-notebook">Why train in jobs, not in the notebook?</a></li><li><a href="#ready-made-ai-services-briefly">Ready-made AI services, briefly</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#clean-up">Clean up</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="the-map">The map</h2>
+<p>Machine learning on AWS can mean three quite different things, and it helps to know which you need:</p>
+<table class="nums">
+<tr><th>You want to…</th><th>Use</th><th>Covered in</th></tr>
+<tr><td>Call a ready-made large language or image model through an API</td><td><strong>Amazon Bedrock</strong></td><td>Part V</td></tr>
+<tr><td>Use a ready-made AI service for one task: text extraction from documents, speech to text, translation, image labels</td><td><strong>Amazon Textract, Transcribe, Translate, Rekognition, Comprehend</strong></td><td>an aside below</td></tr>
+<tr><td>Train your own model on your own data, or fine-tune an open model, and serve predictions</td><td><strong>Amazon SageMaker AI</strong></td><td>this part</td></tr>
+</table>
+<p><strong>Amazon SageMaker AI</strong> is a collection of tools that cover the whole life of a model. The pieces you'll use:</p>
+<ul>
+<li><strong>SageMaker Studio</strong>: a web-based workspace with JupyterLab notebooks, a code editor, and views of your jobs and models.</li>
+<li><strong>Training jobs</strong>: you describe the code, data and machine type; SageMaker starts machines, trains, saves the model to S3, and shuts the machines down. You pay by the second, only while training runs (lesson 19).</li>
+<li><strong>Endpoints and batch transform</strong>: host a model behind an HTTPS API, or run it over a whole dataset (lesson 20).</li>
+<li><strong>JumpStart</strong>: a catalogue of pre-trained open models, many of which you can deploy or fine-tune in a few clicks (lesson 21).</li>
+</ul>
+<div class="aside"><strong>Names</strong><p>In late 2024 AWS renamed the original service “Amazon SageMaker AI” and used the plain name “Amazon SageMaker” for a broader data-and-AI platform, whose workspace is called <strong>SageMaker Unified Studio</strong>. This course uses SageMaker AI and its Studio, found in the console under “Amazon SageMaker AI”. The concepts (training jobs, endpoints, models) are the same in both.</p></div>
+
+<h2 id="step-by-step-set-up-a-domain-and-studio">Step by step: set up a domain and Studio</h2>
+<p>A <strong>domain</strong> is SageMaker AI's container for users, settings and storage. For one person, the quick setup creates everything in seconds.</p>
+<ol class="steps">
+<li>Open <strong>Amazon SageMaker AI</strong> in the console (in <code>us-east-1</code>). Choose <span class="ui">Set up for single user</span> (sometimes shown as “Quick setup”).</li>
+<li>Wait for it to finish. It creates a domain, a user profile, an <strong>execution role</strong> named like <code>AmazonSageMaker-ExecutionRole-2026…</code>, and uses the default VPC.</li>
+<li>Choose <span class="ui">Open Studio</span> (or open the domain's user profile and <span class="ui">Launch → Studio</span>).</li>
+<li>In Studio, open the <span class="ui">JupyterLab</span> application and create a <strong>space</strong> (a personal workspace with its own storage). Instance type: <code>ml.t3.medium</code> (2 vCPU, 4 GB) is enough for writing code and launching jobs. Run the space.</li>
+<li>When it's running, open it. You're in JupyterLab, on a machine in AWS, with Python, the SageMaker Python SDK and boto3 installed, already authenticated as the execution role.</li>
+</ol>
+<p>Check that everything works in a notebook cell:</p>
+<pre><code>import boto3, sagemaker
+print(boto3.client("sts").get_caller_identity()["Arn"])   <span class="cm"># the execution role</span>
+!pip show sagemaker | head -2                               <span class="cm"># should be version 3.x</span></code></pre>
+
+<div class="warn"><strong>Notebooks cost money while they run</strong><p>A JupyterLab space bills for its instance every hour it is running, whether or not you're typing. Stop it when you finish (the space's <span class="ui">Stop</span> button in Studio). Better still, turn on <strong>idle shutdown</strong> (in the domain's or space's app settings; the exact location moves between Studio versions) so it stops itself after, say, 60 idle minutes. And never leave a GPU notebook running overnight: some cost several dollars an hour.</p></div>
+
+<h2 id="the-execution-role">The execution role</h2>
+<p>Training jobs, endpoints and notebooks need permissions too: to read your data in S3, write models back, pull containers and write logs. SageMaker uses an <strong>execution role</strong> for this. Quick setup created one for you, with the AWS managed policy <code>AmazonSageMakerFullAccess</code>, which (among much else) lets it use S3 buckets whose names contain “sagemaker”.</p>
+<p>Your course bucket from lesson 6 doesn't have “sagemaker” in its name, so add access to it: IAM → the execution role → <span class="ui">Add permissions → Create inline policy</span>, allowing <code>s3:GetObject</code>, <code>s3:PutObject</code> and <code>s3:ListBucket</code> on that bucket (the same shape as the policy in lesson 3). Copy the role's ARN: you'll paste it into training scripts.</p>
+<p>The SDK also uses a <strong>default bucket</strong> named <code>sagemaker-&lt;region&gt;-&lt;account-id&gt;</code>, created automatically the first time it's needed, for uploading code and storing outputs.</p>
+
+<h2 id="working-from-your-own-laptop-instead">Working from your own laptop instead</h2>
+<p>You don't have to use Studio. Training jobs run on AWS either way; Studio is just a convenient place to write the code. To launch jobs from your laptop:</p>
+<pre><code>pip install --upgrade "sagemaker&gt;=3" boto3 pandas scikit-learn
+aws login                         <span class="cm"># your admin user, as in lesson 4</span></code></pre>
+<p>Then pass the execution role's ARN explicitly (as the scripts in the next lessons do). Your own identity needs permission to start jobs and to <em>pass</em> the execution role to SageMaker (<code>iam:PassRole</code>), which an administrator has. This route costs nothing for the notebook, which makes it attractive if you're comfortable in your own editor.</p>
+
+<h2 id="why-train-in-jobs-not-in-the-notebook">Why train in jobs, not in the notebook?</h2>
+<div class="key"><strong>Separate the thinking from the computing</strong><p>Write and explore on a small, cheap notebook machine. When it's time to train, send the work to a <em>training job</em> on whatever machine it needs, large or with GPUs. The job's machine exists only while training runs and is billed by the second. Training on a big notebook instead means paying for the big machine while you read documentation and drink coffee.</p></div>
+<p>Training jobs also keep a record of every run: code, data location, hyperparameters, metrics, logs and the resulting model, which makes results reproducible.</p>
+
+<h2 id="ready-made-ai-services-briefly">Ready-made AI services, briefly</h2>
+<p>Before training anything, check whether a ready-made service already does the job, with no ML expertise required:</p>
+<ul>
+<li><strong>Textract</strong> extracts text, tables and form fields from scanned documents.</li>
+<li><strong>Transcribe</strong> turns speech into text; <strong>Polly</strong> turns text into speech.</li>
+<li><strong>Translate</strong> translates between languages; <strong>Comprehend</strong> finds sentiment, entities and key phrases.</li>
+<li><strong>Rekognition</strong> labels images and video and detects faces and text in them.</li>
+</ul>
+<p>Each is a single API call from boto3, priced per page, minute or image. Today, many of these tasks can also be done by sending the input to a multimodal model in Bedrock (Part V); the dedicated services are often cheaper and more predictable at scale.</p>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<ul>
+<li><strong>Stop or delete notebooks and endpoints</strong> you're not using: they're the two big sources of surprise ML bills.</li>
+<li><strong>Check instance-type quotas.</strong> New accounts often have a quota of zero for GPU instance types, and sometimes low quotas for others. If a job fails with “ResourceLimitExceeded”, request an increase in the <strong>Service Quotas</strong> console (lesson 21).</li>
+<li><strong>The Free plan</strong> (lesson 2) may restrict some SageMaker AI instance types. If a lesson's instance type is refused, upgrade the account to the Paid plan.</li>
+<li><strong>Keep data and jobs in one region.</strong> Training in us-east-1 from a bucket in eu-west-1 is slower and costs transfer fees.</li>
+</ul>
+
+<h2 id="clean-up">Clean up</h2>
+<p>Stop the JupyterLab space when you're done for the day. The domain itself costs nothing; its storage (the space's volume) costs a few cents a month. Keep it for the next lessons.</p>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>You want to read invoices in PDF form and pull out the total amount. Would you train a model in SageMaker AI?</summary><div><p>Probably not. Amazon Textract (especially its expense analysis) or a multimodal model in Bedrock already does this without training. Train your own model only when ready-made services can't do the task well enough or the economics favour it.</p></div></details>
+<details class="ex"><summary>A training run needs a GPU for two hours. Compare running it in a GPU notebook you open in the morning and close in the evening with running it as a training job.</summary><div><p>The notebook bills the GPU for the whole day (say 9 hours) even though it computes for 2; the training job bills only the ~2 hours (plus a few minutes of start-up), then releases the machine. Same result, roughly a quarter of the cost, and a recorded, reproducible run.</p></div></details>
+<details class="ex"><summary>A training job fails with “AccessDenied” when reading <code>s3://yourname-cloud-course-2026/ml/train/</code>. Whose permissions are missing?</summary><div><p>The <em>execution role's</em>, not yours. The job runs as the execution role, which by default can only reach buckets with “sagemaker” in their name. Add an inline policy granting it read access to your bucket.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 18 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="infrastructure-as-code.html"><small>← Lesson 17</small>Infrastructure as Code with AWS SAM</a><a class="next" href="training-jobs.html"><small>Lesson 19 →</small>Training a Model with SageMaker AI</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

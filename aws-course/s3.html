@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. S3: Storage for Everything — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="Amazon S3 stores files, any size and any number of them, and is the backbone of almost every AWS project, from website assets to machine learning datasets. Create a bucket, upload and share files safely, and learn versioning, storage classes and lifecycle rules.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:23%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a class="current" data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="s3">
+<div class="crumb"><a href="index.html#core" style="color:inherit;text-decoration:none">Part II · Core Building Blocks</a> <span class="lnum">Lesson 6 of 26</span></div>
+<h1>S3: Storage for Everything</h1>
+<p class="lede">Amazon S3 stores files, any size and any number of them, and is the backbone of almost every AWS project, from website assets to machine learning datasets. Create a bucket, upload and share files safely, and learn versioning, storage classes and lifecycle rules.</p>
+<div class="meta">About 8 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Explain buckets, objects and keys</li><li>Create a private bucket and upload, list, download and delete files from the console, CLI and Python</li><li>Share a private file temporarily with a presigned URL</li><li>Turn on versioning and lifecycle rules</li><li>Avoid the classic S3 security and cost mistakes</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#what-s3-is-for">What S3 is for</a></li><li><a href="#step-by-step-create-a-bucket">Step by step: create a bucket</a></li><li><a href="#working-with-s3-from-the-cli">Working with S3 from the CLI</a></li><li><a href="#working-with-s3-from-python">Working with S3 from Python</a></li><li><a href="#versioning-an-undo-button">Versioning: an undo button</a></li><li><a href="#storage-classes-and-lifecycle-rules">Storage classes and lifecycle rules</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#clean-up">Clean up</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="what-s3-is-for">What S3 is for</h2>
+<p><strong>Amazon S3</strong> (Simple Storage Service) stores <strong>objects</strong>: a file plus a little metadata. Objects live in <strong>buckets</strong>. There's no disk to fill; a bucket holds as much as you put in it, and you pay per gigabyte per month. Single objects can be up to 5 TB.</p>
+<p>You'll use S3 constantly in this course: for a website's files (lesson 11), for application uploads, for training data and trained models (Part IV), and for the documents an LLM answers questions about (lesson 24).</p>
+<ul>
+<li>A <strong>bucket</strong> has a name that must be unique across all of AWS (not just your account), and lives in one region.</li>
+<li>An object is identified by its <strong>key</strong>, its full name inside the bucket, such as <code>photos/2026/cat.jpg</code>. The slashes look like folders, and the console shows them as folders, but S3 is really a flat list of keys. “Folders” are just shared prefixes.</li>
+<li>Every object has an address: <code>s3://bucket-name/photos/2026/cat.jpg</code> in the CLI, and an ARN <code>arn:aws:s3:::bucket-name/photos/2026/cat.jpg</code> in IAM policies.</li>
+</ul>
+
+<h2 id="step-by-step-create-a-bucket">Step by step: create a bucket</h2>
+<ol class="steps">
+<li>Open the <strong>S3</strong> console and choose <span class="ui">Create bucket</span>.</li>
+<li>Bucket type: <span class="ui">General purpose</span>. Name: something unique like <code>yourname-cloud-course-2026</code> (lowercase letters, numbers and hyphens; 3–63 characters).</li>
+<li>Leave <span class="ui">Object Ownership</span> as “ACLs disabled” and leave <span class="ui">Block <em>all</em> public access</span> <strong>ticked</strong>. These are the safe defaults.</li>
+<li>Bucket versioning: <span class="ui">Enable</span> (explained below). Add the tag <code>project = cloud-course</code>.</li>
+<li>Default encryption is on automatically (SSE-S3). Leave it. Choose <span class="ui">Create bucket</span>.</li>
+<li>Open the bucket, choose <span class="ui">Upload</span>, drag in a file, and upload it. Click the object to see its properties, including its key, size and S3 URI.</li>
+</ol>
+<p>Try opening the object's “Object URL” in a browser. You'll get <code>AccessDenied</code>. That's correct: the bucket is private, and only identities allowed by IAM can read it. The console's <span class="ui">Open</span> button works because it creates a temporary signed link for you, which we'll do ourselves shortly.</p>
+
+<h2 id="working-with-s3-from-the-cli">Working with S3 from the CLI</h2>
+<p>The high-level <code>aws s3</code> commands feel like file-copy commands:</p>
+<pre><code>B=yourname-cloud-course-2026
+
+aws s3 ls                                   <span class="cm"># list buckets</span>
+aws s3 cp notes.txt s3://$B/docs/notes.txt  <span class="cm"># upload one file</span>
+aws s3 ls s3://$B/docs/                     <span class="cm"># list a "folder"</span>
+aws s3 cp s3://$B/docs/notes.txt copy.txt   <span class="cm"># download</span>
+aws s3 sync ./site s3://$B/site/            <span class="cm"># upload only what changed</span>
+aws s3 rm s3://$B/docs/notes.txt            <span class="cm"># delete one object</span>
+aws s3 presign s3://$B/site/index.html --expires-in 600   <span class="cm"># 10-minute share link</span></code></pre>
+<p><code>sync</code> is the workhorse: it compares the local folder with the bucket and uploads only new or changed files. Add <code>--delete</code> to also remove files from the bucket that no longer exist locally, and <code>--dryrun</code> to see what it would do first.</p>
+
+<h2 id="working-with-s3-from-python">Working with S3 from Python</h2>
+<pre class="file" data-file="s3_basics.py"><code><span class="cm"># s3_basics.py - upload, list, download and share with boto3</span>
+import boto3
+
+BUCKET = "yourname-cloud-course-2026"   <span class="cm"># change to your bucket</span>
+s3 = boto3.client("s3")
+
+<span class="cm"># Upload a local file (boto3 splits big files into parts for you)</span>
+s3.upload_file("notes.txt", BUCKET, "docs/notes.txt")
+
+<span class="cm"># Upload text directly from memory</span>
+s3.put_object(Bucket=BUCKET, Key="docs/hello.txt", Body=b"Hello, S3!")
+
+<span class="cm"># List objects under a prefix (a paginator handles more than 1000 keys)</span>
+paginator = s3.get_paginator("list_objects_v2")
+for page in paginator.paginate(Bucket=BUCKET, Prefix="docs/"):
+    for obj in page.get("Contents", []):
+        print(obj["Key"], obj["Size"], "bytes")
+
+<span class="cm"># Read an object into memory</span>
+body = s3.get_object(Bucket=BUCKET, Key="docs/hello.txt")["Body"].read()
+print(body.decode())
+
+<span class="cm"># Download to a file</span>
+s3.download_file(BUCKET, "docs/notes.txt", "notes-copy.txt")
+
+<span class="cm"># A link anyone can use for the next 10 minutes</span>
+url = s3.generate_presigned_url(
+    "get_object",
+    Params={"Bucket": BUCKET, "Key": "docs/hello.txt"},
+    ExpiresIn=600,
+)
+print(url)</code></pre>
+<p>A <strong>presigned URL</strong> is a normal HTTPS link with a signature attached that grants access to one object, for a limited time, with the permissions of whoever signed it. It's the standard way to let someone download (or upload) a private file without making anything public: your app checks the user is allowed, then hands them a link that works for a few minutes.</p>
+
+<h2 id="versioning-an-undo-button">Versioning: an undo button</h2>
+<p>With versioning on, overwriting or deleting an object doesn't destroy the old one; S3 keeps previous <strong>versions</strong>. A delete just adds a “delete marker” on top. In the console, the <span class="ui">Show versions</span> toggle reveals them, and you can restore one by deleting the marker or downloading the old version.</p>
+<p>Versioning protects against accidents and ransomware-style overwrites. The cost: old versions are stored (and billed) until you remove them. A lifecycle rule handles that.</p>
+
+<h2 id="storage-classes-and-lifecycle-rules">Storage classes and lifecycle rules</h2>
+<p>Not all data is read equally often. S3 offers <strong>storage classes</strong> trading storage price against access price and speed:</p>
+<table class="nums">
+<tr><th>Class</th><th>Use for</th><th>Notes</th></tr>
+<tr><td>Standard</td><td>anything read often</td><td>the default; ~$0.023/GB-month</td></tr>
+<tr><td>Intelligent-Tiering</td><td>data with unknown or changing access patterns</td><td>moves objects between tiers automatically for a small monitoring fee</td></tr>
+<tr><td>Standard-IA, One Zone-IA</td><td>read rarely but needed quickly</td><td>cheaper storage, a per-GB retrieval fee, 30-day minimum</td></tr>
+<tr><td>Glacier Instant / Flexible / Deep Archive</td><td>archives and backups</td><td>very cheap storage; retrieval from minutes to hours; minimum storage durations</td></tr>
+</table>
+<p>A <strong>lifecycle rule</strong> (bucket → <span class="ui">Management → Create lifecycle rule</span>) moves or deletes objects automatically. For a learning bucket, one sensible rule is: “permanently delete noncurrent versions 30 days after they become noncurrent, and delete expired delete markers”. That keeps versioning's safety without paying for old versions forever.</p>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<div class="warn"><strong>Public buckets</strong><p>Leaked data from S3 buckets made public by mistake has been one of the most common cloud security incidents. Keep <strong>Block Public Access</strong> on, at the account level too (S3 console → <span class="ui">Block Public Access settings for this account</span>). Share files with presigned URLs, and serve public websites through CloudFront (lesson 11) rather than by opening a bucket.</p></div>
+<ul>
+<li><strong>Encryption at rest is automatic</strong> for every new object. You can choose KMS keys for extra control, but the default is fine for learning.</li>
+<li><strong>Bucket names are public and permanent-ish.</strong> Don't put secrets or personal information in them. After you delete a bucket, its name may become available to others.</li>
+<li><strong>Requests cost money too</strong>, a fraction of a cent per thousand. It only matters at scale, for example millions of tiny files.</li>
+<li><strong>Region matters.</strong> Put buckets in the same region as the servers and services that use them: it's faster, and transfer within a region to most services is free.</li>
+<li><strong>Deleting a bucket</strong> requires it to be empty, including all old versions. The console's <span class="ui">Empty</span> button does this for you.</li>
+</ul>
+
+<h2 id="clean-up">Clean up</h2>
+<p>Keep this bucket: later lessons reuse it. If you created others while experimenting, empty and delete them (<span class="ui">Empty</span>, then <span class="ui">Delete</span>), or from the CLI: <code>aws s3 rb s3://bucket-name --force</code> (this doesn't remove old versions in a versioned bucket; use the console's Empty for those).</p>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>You upload <code>report.pdf</code> twice to the same key in a versioned bucket, then delete it. How many versions exist, and what do you see in the normal console view?</summary><div><p>Two object versions plus a delete marker. The normal view shows nothing at that key (the delete marker hides it). With “Show versions” on you see all three entries and can restore either version.</p></div></details>
+<details class="ex"><summary>Your app lets logged-in users download their invoices, stored in a private bucket. Describe a safe design.</summary><div><p>Keep the bucket private. When a user requests an invoice, the app (running with a role that can read the bucket) checks that the invoice belongs to that user, then generates a presigned GET URL valid for a few minutes and redirects the user to it. No object is ever public, and links expire.</p></div></details>
+<details class="ex"><summary>Write a CLI command that uploads the folder <code>data/</code> to <code>s3://$B/datasets/v1/</code>, uploading only changed files, and shows what it would do without doing it.</summary><div><p><code>aws s3 sync data/ s3://$B/datasets/v1/ --dryrun</code>. Remove <code>--dryrun</code> to actually upload.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 6 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="costs.html"><small>← Lesson 5</small>Understanding and Controlling Costs</a><a class="next" href="ec2.html"><small>Lesson 7 →</small>EC2: Virtual Servers</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

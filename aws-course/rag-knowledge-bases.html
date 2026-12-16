@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24. Answering from Your Own Documents: Bedrock Knowledge Bases — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="A model knows only what it was trained on. Retrieval-augmented generation (RAG) lets it answer from your documents: find the relevant passages, then hand them to the model with the question. Bedrock Knowledge Bases does the whole pipeline for you: chunking, embeddings, a vector store, search and cited answers.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:92%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a class="current" data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="rag-knowledge-bases">
+<div class="crumb"><a href="index.html#llm" style="color:inherit;text-decoration:none">Part V · LLMs with Amazon Bedrock</a> <span class="lnum">Lesson 24 of 26</span></div>
+<h1>Answering from Your Own Documents: Bedrock Knowledge Bases</h1>
+<p class="lede">A model knows only what it was trained on. Retrieval-augmented generation (RAG) lets it answer from your documents: find the relevant passages, then hand them to the model with the question. Bedrock Knowledge Bases does the whole pipeline for you: chunking, embeddings, a vector store, search and cited answers.</p>
+<div class="meta">About 12 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Explain embeddings, vector search and RAG in plain terms</li><li>Create a knowledge base over an S3 folder with S3 Vectors as the store</li><li>Ask questions with RetrieveAndGenerate and read the citations</li><li>Do retrieval yourself with Retrieve plus Converse for full control</li><li>Choose a vector store without a surprise bill</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#the-problem-rag-solves">The problem RAG solves</a></li><li><a href="#choosing-a-vector-store-read-this-before-clicking">Choosing a vector store (read this before clicking)</a></li><li><a href="#step-by-step-create-a-knowledge-base">Step by step: create a knowledge base</a></li><li><a href="#ask-from-code-retrieveandgenerate">Ask from code: RetrieveAndGenerate</a></li><li><a href="#doing-it-yourself-retrieve-then-converse">Doing it yourself: Retrieve, then Converse</a></li><li><a href="#making-answers-better">Making answers better</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#clean-up">Clean up</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="the-problem-rag-solves">The problem RAG solves</h2>
+<p>Ask a model “how many days of leave do new staff get?” and it can only guess: your staff handbook was never in its training data. You could paste the whole handbook into every prompt, but that's slow and expensive once you have hundreds of documents. <strong>Retrieval-augmented generation</strong> (RAG) does something smarter: for each question, find the few passages that are relevant, and send only those to the model along with the question.</p>
+<p>Finding “relevant” passages uses <strong>embeddings</strong>. An embedding model turns a piece of text into a list of numbers (a <em>vector</em>, here 1,024 numbers) so that texts with similar <em>meaning</em> get similar vectors. “Annual leave allowance” and “how many holidays do I get” share no words, but their vectors are close. A <strong>vector store</strong> is a database that quickly finds the stored vectors closest to a query's vector.</p>
+<figure class="diagram">
+<svg viewBox="0 0 680 250" role="img" aria-label="RAG pipeline: ingestion and query time">
+  <text x="20" y="22" class="sm mu">ONCE (and on every sync)</text>
+  <rect x="20" y="35" width="120" height="56" rx="10" class="fl"/><text x="80" y="60" class="c">S3 folder</text><text x="80" y="78" class="c sm mu">PDF, docx, md…</text>
+  <rect x="185" y="35" width="120" height="56" rx="10" class="bls"/><text x="245" y="60" class="c">chunk</text><text x="245" y="78" class="c sm">~300 tokens each</text>
+  <rect x="350" y="35" width="120" height="56" rx="10" class="bls"/><text x="410" y="60" class="c">embed</text><text x="410" y="78" class="c sm">Titan Embeddings</text>
+  <rect x="515" y="35" width="145" height="56" rx="10" class="acs"/><text x="587" y="60" class="c">vector store</text><text x="587" y="78" class="c sm">S3 Vectors</text>
+  <path d="M140 63 H185 M305 63 H350 M470 63 H515" class="ac"/>
+  <text x="20" y="132" class="sm mu">EVERY QUESTION</text>
+  <rect x="20" y="145" width="120" height="56" rx="10" class="fl"/><text x="80" y="170" class="c">question</text><text x="80" y="188" class="c sm mu">“leave for new staff?”</text>
+  <rect x="185" y="145" width="120" height="56" rx="10" class="bls"/><text x="245" y="170" class="c">embed</text><text x="245" y="188" class="c sm">same model</text>
+  <rect x="350" y="145" width="120" height="56" rx="10" class="acs"/><text x="410" y="170" class="c">search</text><text x="410" y="188" class="c sm">top 5 chunks</text>
+  <rect x="515" y="145" width="145" height="56" rx="10" class="fl"/><text x="587" y="170" class="c">Claude</text><text x="587" y="188" class="c sm">answer + citations</text>
+  <path d="M140 173 H185 M305 173 H350 M470 173 H515" class="ac"/>
+  <path d="M587 91 V120 H410 V145" class="ac"/>
+  <text x="340" y="236" class="c sm mu">Bedrock Knowledge Bases runs both halves for you</text>
+</svg>
+<figcaption><b>Two halves of RAG.</b> Ingestion splits documents into chunks and stores an embedding of each. At question time the question is embedded with the same model, the closest chunks are found, and the model answers using only those chunks.</figcaption>
+</figure>
+<p>Building this yourself means a chunker, an embedding pipeline, a database and glue code. A <strong>Bedrock knowledge base</strong> is all of it as a managed service: point it at an S3 folder, press <em>Sync</em>, and ask questions.</p>
+
+<h2 id="choosing-a-vector-store-read-this-before-clicking">Choosing a vector store (read this before clicking)</h2>
+<p>The console offers several vector stores. They differ hugely in cost for a learner:</p>
+<table>
+<tr><th>Store</th><th>Cost when idle</th><th>Good for</th></tr>
+<tr><td><strong>Amazon S3 Vectors</strong></td><td>Almost nothing: you pay for storage and per query</td><td>Learning, small and medium apps. <strong>Use this one.</strong></td></tr>
+<tr><td>Aurora PostgreSQL (pgvector)</td><td>Serverless v2 can scale to zero; otherwise hourly</td><td>Apps that already use Postgres</td></tr>
+<tr><td>OpenSearch Serverless</td><td>Billed per hour even when idle; typically well over $100 a month</td><td>High-traffic search with advanced features</td></tr>
+</table>
+<div class="cost"><strong>The classic RAG bill surprise</strong><p>For a long time the console's quick-create default was OpenSearch Serverless, and many people discovered it on their bill weeks after a one-hour experiment. Pick S3 Vectors explicitly, and check the Billing console the next day. Whatever you choose, deleting the knowledge base doesn't always delete the store it created: clean up both (see the end of this lesson).</p></div>
+
+<h2 id="step-by-step-create-a-knowledge-base">Step by step: create a knowledge base</h2>
+<ol class="steps">
+<li><strong>Put documents in S3.</strong> Create a bucket (or reuse yours) and upload a few files to a folder, for example <code>s3://my-kb-docs-123/docs/</code>. PDF, Word, HTML, Markdown, CSV and plain text all work. Use something you know well (your notes, a product manual, a public handbook) so you can judge the answers.
+<pre><code>aws s3 cp ./handbook/ s3://my-kb-docs-123/docs/ --recursive</code></pre></li>
+<li><strong>Open the Bedrock console</strong> in the same region (us-east-1 throughout this course) and go to <span class="ui">Build → Knowledge Bases → Create → Knowledge Base with vector store</span>.</li>
+<li><strong>Name it</strong> (<code>handbook-kb</code>) and let it <span class="ui">Create and use a new service role</span>. That role lets the knowledge base read your bucket and call the embedding model.</li>
+<li><strong>Data source</strong>: choose <span class="ui">Amazon S3</span> and browse to the <code>docs/</code> folder. Leave chunking at <span class="ui">Default</span> (about 300 tokens per chunk with some overlap); it works well for most text.</li>
+<li><strong>Embeddings model</strong>: choose <span class="ui">Titan Text Embeddings V2</span>. Its ID is <code>amazon.titan-embed-text-v2:0</code>; it costs a few cents per million tokens, so embedding a few hundred pages costs much less than a cent.</li>
+<li><strong>Vector store</strong>: choose <span class="ui">Quick create a new vector store</span> and select <span class="ui">Amazon S3 Vectors</span>.</li>
+<li>Review and <span class="ui">Create</span>. It takes a minute or two. Note the <strong>Knowledge Base ID</strong> (ten characters, like <code>ABCDEFGHIJ</code>).</li>
+<li><strong>Sync.</strong> On the knowledge base page, select the data source and press <span class="ui">Sync</span>. This reads, chunks and embeds every file. Each time you add or change documents, sync again: only changed files are re-processed.</li>
+<li><strong>Test in the console.</strong> Use the <span class="ui">Test knowledge base</span> panel: pick a model (Claude Opus 5.5), ask a question, and expand the answer's footnotes to see which passages it used.</li>
+</ol>
+
+<h2 id="ask-from-code-retrieveandgenerate">Ask from code: RetrieveAndGenerate</h2>
+<p>One call does the whole question-time half: embed the question, search, and have the model answer with citations. The calls live in the <code>bedrock-agent-runtime</code> client (knowledge bases began as part of Bedrock Agents, hence the name):</p>
+<pre class="file" data-file="kb_ask.py"><code><span class="cm"># kb_ask.py - ask a question; Bedrock retrieves relevant passages and answers with citations</span>
+import sys
+
+import boto3
+
+KB_ID = "ABCDEFGHIJ"   <span class="cm"># your knowledge base ID</span>
+REGION = "us-east-1"
+ACCOUNT = boto3.client("sts").get_caller_identity()["Account"]
+MODEL_ARN = (f"arn:aws:bedrock:{REGION}:{ACCOUNT}:inference-profile/"
+             "global.anthropic.claude-opus-5-5")
+
+agent_rt = boto3.client("bedrock-agent-runtime", region_name=REGION)
+question = " ".join(sys.argv[1:]) or "How many days of annual leave do new employees get?"
+
+resp = agent_rt.retrieve_and_generate(
+    input={"text": question},
+    retrieveAndGenerateConfiguration={
+        "type": "KNOWLEDGE_BASE",
+        "knowledgeBaseConfiguration": {
+            "knowledgeBaseId": KB_ID,
+            "modelArn": MODEL_ARN,
+            "retrievalConfiguration": {
+                "vectorSearchConfiguration": {"numberOfResults": 5}},
+        },
+    },
+)
+
+print(resp["output"]["text"], "\n")
+for i, cit in enumerate(resp.get("citations", []), 1):
+    for ref in cit["retrievedReferences"]:
+        uri = ref["location"].get("s3Location", {}).get("uri", "?")
+        print(f"[{i}] {uri}: \"{ref['content']['text'][:80]}...\"")</code></pre>
+<pre class="out">New employees get 25 days of paid annual leave per year, in addition to public holidays.
+
+[1] s3://my-kb-docs-123/docs/handbook.pdf: "New employees receive 25 days of paid annual leave per year, plus public holiday..."</pre>
+<p>(Your answer depends on your documents; this is only an example.)</p>
+<p>Things to notice:</p>
+<ul>
+<li><code>modelArn</code> is a full ARN. For an inference profile it includes your account number, which the script gets from STS (lesson 4's <code>whoami.py</code> trick).</li>
+<li><strong>Citations</strong> point back to the exact files and passages. Show them in your app: they let users check the answer, which builds trust and catches mistakes.</li>
+<li>The response includes a <code>sessionId</code>. Pass it back as <code>sessionId=</code> on the next call and follow-up questions (“and after five years?”) are understood in context.</li>
+<li>The caller needs <code>bedrock:RetrieveAndGenerate</code> and <code>bedrock:Retrieve</code> on the knowledge base, plus <code>bedrock:InvokeModel</code> on the model (lesson 23 showed the ARNs).</li>
+</ul>
+
+<h2 id="doing-it-yourself-retrieve-then-converse">Doing it yourself: Retrieve, then Converse</h2>
+<p><code>retrieve_and_generate</code> is convenient but fixes the prompt. When you want your own instructions, formatting, or to combine retrieved passages with other data, call <code>retrieve</code> to get the passages and build the prompt yourself:</p>
+<pre class="file" data-file="kb_retrieve.py"><code><span class="cm"># kb_retrieve.py - do RAG yourself: retrieve passages, then ask the model with Converse</span>
+import sys
+
+import boto3
+
+KB_ID = "ABCDEFGHIJ"
+MODEL_ID = "global.anthropic.claude-opus-5-5"
+agent_rt = boto3.client("bedrock-agent-runtime", region_name="us-east-1")
+bedrock = boto3.client("bedrock-runtime", region_name="us-east-1")
+
+question = " ".join(sys.argv[1:]) or "How many days of annual leave do new employees get?"
+
+<span class="cm"># 1. Retrieve: the knowledge base embeds the question and finds the closest chunks</span>
+results = agent_rt.retrieve(
+    knowledgeBaseId=KB_ID,
+    retrievalQuery={"text": question},
+    retrievalConfiguration={"vectorSearchConfiguration": {"numberOfResults": 4}},
+)["retrievalResults"]
+
+sources = []
+for i, r in enumerate(results, 1):
+    uri = r["location"].get("s3Location", {}).get("uri", "?")
+    sources.append(f"&lt;source id=\"{i}\" file=\"{uri}\"&gt;\n{r['content']['text']}\n&lt;/source&gt;")
+    print(f"retrieved [{i}] score={r.get('score', 0):.2f} {uri}")
+
+<span class="cm"># 2. Generate: give the model the passages and strict instructions</span>
+prompt = ("Answer the question using only the sources below. Cite sources like [1]. "
+          "If the sources don't contain the answer, say you don't know.\n\n"
+          + "\n".join(sources) + f"\n\nQuestion: {question}")
+resp = bedrock.converse(
+    modelId=MODEL_ID,
+    messages=[{"role": "user", "content": [{"text": prompt}]}],
+    inferenceConfig={"maxTokens": 1024},
+)
+print()
+print("".join(b["text"] for b in resp["output"]["message"]["content"] if "text" in b))</code></pre>
+<pre class="out">retrieved [1] score=0.71 s3://my-kb-docs-123/docs/handbook.pdf
+retrieved [2] score=0.58 s3://my-kb-docs-123/docs/benefits.md
+...
+
+New employees receive 25 days of paid annual leave per year, plus public holidays [1].</pre>
+<p>Each result has the chunk's <code>content.text</code>, its <code>location</code> (which file) and a relevance <code>score</code>. The prompt does three important things: it tells the model to use <em>only</em> the sources, to cite them, and to say “I don't know” when the answer isn't there. That last instruction is what stops a RAG app inventing plausible-sounding policy.</p>
+<p>This is also how you'd plug retrieval into lesson 23's chat API: retrieve with the latest user message, and put the sources into the system prompt or the last user turn.</p>
+
+<h2 id="making-answers-better">Making answers better</h2>
+<ul>
+<li><strong>Look at what was retrieved first.</strong> Most bad answers are bad retrieval: the right passage wasn't in the top results. Use <code>retrieve</code> or the console's test panel to see the chunks before blaming the model.</li>
+<li><strong>Clean documents beat clever settings.</strong> Scanned PDFs without text, slides with one word per page, and duplicated old versions all hurt. Remove outdated files instead of hoping the model picks the newest.</li>
+<li><strong>Metadata filters</strong>: upload a <code>handbook.pdf.metadata.json</code> next to a file, such as <code>{"metadataAttributes": {"department": "hr", "year": 2026}}</code>, and you can restrict a search to matching documents with a <code>filter</code> in <code>vectorSearchConfiguration</code>.</li>
+<li><strong>Number of results</strong>: 3 to 8 chunks is typical. Too few misses information; too many adds cost and distracts the model.</li>
+<li><strong>Chunking</strong>: for documents with clear sections, try <em>hierarchical</em> or <em>semantic</em> chunking in the data source settings, then re-sync and compare on the same questions.</li>
+</ul>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<ul>
+<li><strong>Access control</strong>: anyone who can query the knowledge base can get answers from every document in it. Don't put HR files and public FAQs in one knowledge base behind one public app; use separate knowledge bases or metadata filters enforced on the server.</li>
+<li><strong>Freshness</strong>: the knowledge base only knows what was in S3 at the last sync. Automate syncing (the <code>start_ingestion_job</code> API, for example from a Lambda triggered by S3 uploads or a schedule) if documents change often.</li>
+<li><strong>Costs</strong> come from three places: embeddings at sync time (tiny), the vector store (tiny with S3 Vectors), and model tokens at question time (the main cost; retrieved chunks count as input tokens).</li>
+<li><strong>RAG reduces, but doesn't eliminate, wrong answers.</strong> Show citations, and for important decisions have people check the source.</li>
+</ul>
+
+<h2 id="clean-up">Clean up</h2>
+<ol class="steps">
+<li>In the Bedrock console, delete the knowledge base (<span class="ui">Knowledge Bases → handbook-kb → Delete</span>).</li>
+<li>Delete the vector store it created: in the S3 console open <span class="ui">Vector buckets</span> and delete the vector bucket (delete its index first). If you chose OpenSearch Serverless, delete the collection in the OpenSearch console: this is the one that costs money while idle.</li>
+<li>Empty and delete the documents bucket if you no longer need it.</li>
+<li>Optionally delete the service role in IAM (its name starts with <code>AmazonBedrockExecutionRoleForKnowledgeBase</code>).</li>
+</ol>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Your knowledge base answers “I don't know” to a question whose answer is definitely in a PDF you uploaded yesterday. List three things to check.</summary><div><p>(1) Was the data source synced after the upload, and did the sync report the file as failed? (2) Does the PDF contain real text, or is it a scanned image? (3) Run <code>retrieve</code> with the question: is the right passage in the top results? If not, try rephrasing, more results, or a different chunking strategy.</p></div></details>
+<details class="ex"><summary>Why must the same embedding model be used for documents and questions?</summary><div><p>Each embedding model places texts in its own “space” of numbers. Vectors from two different models aren't comparable, so the search would return nonsense. If you change the embedding model you must create a new vector index and re-embed everything.</p></div></details>
+<details class="ex"><summary>Modify <code>kb_retrieve.py</code> so that it only answers if the best result's score is above 0.4, and otherwise prints “No relevant documents found” without calling the model.</summary><div><p>After retrieving: <code>if not results or results[0].get("score", 0) &lt; 0.4: print("No relevant documents found"); sys.exit()</code>. This saves tokens on off-topic questions. The right threshold depends on your data, so look at scores for good and bad questions before picking one.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 24 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="chat-api.html"><small>← Lesson 23</small>Building a Chat API with Bedrock and Lambda</a><a class="next" href="guardrails-tools-agents.html"><small>Lesson 25 →</small>Guardrails, Tools and Agents</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Understanding and Controlling Costs — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="AWS bills are rarely surprising once you know how services are priced and where money leaks. Learn the pricing patterns, the handful of services behind most beginner bills, how to find everything you&#x27;ve created in every region, and a clean-up routine to run after every lesson.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:19%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a class="current" data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="costs">
+<div class="crumb"><a href="index.html#basics" style="color:inherit;text-decoration:none">Part I · Cloud Foundations</a> <span class="lnum">Lesson 5 of 26</span></div>
+<h1>Understanding and Controlling Costs</h1>
+<p class="lede">AWS bills are rarely surprising once you know how services are priced and where money leaks. Learn the pricing patterns, the handful of services behind most beginner bills, how to find everything you've created in every region, and a clean-up routine to run after every lesson.</p>
+<div class="meta">About 7 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Describe the common ways AWS services are priced</li><li>Estimate a cost with the Pricing Calculator before you build</li><li>Use Cost Explorer and tags to see where money goes</li><li>Name the resources that most often cause surprise bills</li><li>Find and delete everything you created</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#how-aws-charges">How AWS charges</a></li><li><a href="#estimating-before-you-build">Estimating before you build</a></li><li><a href="#seeing-where-money-goes">Seeing where money goes</a></li><li><a href="#the-usual-suspects">The usual suspects</a></li><li><a href="#finding-everything-you-created">Finding everything you created</a></li><li><a href="#a-clean-up-routine">A clean-up routine</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="how-aws-charges">How AWS charges</h2>
+<p>Each service has its own price list, but almost all of them combine a few patterns:</p>
+<table class="nums">
+<tr><th>Pattern</th><th>You pay for</th><th>Examples</th></tr>
+<tr><td>Time running</td><td>every second (or hour) a resource exists or runs, whether used or not</td><td>EC2 servers, RDS databases, load balancers, NAT gateways, SageMaker endpoints</td></tr>
+<tr><td>Storage</td><td>gigabytes stored per month</td><td>S3, EBS disks, snapshots, database storage</td></tr>
+<tr><td>Requests</td><td>each call or per million calls</td><td>S3 requests, Lambda invocations, API Gateway</td></tr>
+<tr><td>Compute used</td><td>only the time your code actually runs</td><td>Lambda (milliseconds), SageMaker training jobs (seconds)</td></tr>
+<tr><td>Data transfer</td><td>gigabytes sent <em>out</em> to the internet or between regions</td><td>downloads from your site, cross-region copies</td></tr>
+<tr><td>Tokens</td><td>text sent to and generated by a model</td><td>Amazon Bedrock</td></tr>
+</table>
+<div class="key"><strong>The rule that explains most bills</strong><p>Anything priced by <em>time running</em> costs money while it sits idle. Serverless services (Lambda, DynamoDB on-demand, S3, Bedrock) cost close to nothing when nobody uses them. When you're learning, prefer serverless, and delete time-priced resources as soon as you're done with them.</p></div>
+<p>Data coming <em>into</em> AWS is free. Data going out to the internet is charged per GB after a free allowance (100 GB a month across services at the time of writing), which matters if your app serves large files to many people.</p>
+
+<h2 id="estimating-before-you-build">Estimating before you build</h2>
+<p>The <strong>AWS Pricing Calculator</strong> (search for it; it's a public website, no sign-in needed) lets you add services, describe how you'll use them, and see a monthly estimate. It's the best way to compare designs: “one small server running all month” versus “a Lambda function called 100,000 times”.</p>
+<p>For quick sums, remember that a month is about <strong>730 hours</strong>. A resource at $0.01 an hour costs about $7.30 a month if left on.</p>
+<div class="cost"><strong>Rough prices to calibrate your intuition (us-east-1, on-demand, at the time of writing)</strong>
+<p>Small server (t3.micro): about $0.01/hour, ~$7.50/month · Public IPv4 address: $0.005/hour, ~$3.60/month · Load balancer: from ~$0.0225/hour, ~$16+/month · NAT gateway: ~$0.045/hour, ~$33/month plus data · S3 storage: ~$0.023 per GB-month · Small managed database (db.t4g.micro): ~$0.016/hour plus storage · Lambda: first 1 million requests a month free, always · Prices change: always confirm on the service's pricing page.</p></div>
+
+<h2 id="seeing-where-money-goes">Seeing where money goes</h2>
+<ul>
+<li><strong>Billing and Cost Management → Home</strong> shows month-to-date spend, a forecast, and your remaining Free Tier credits.</li>
+<li><strong>Bills</strong> breaks the current month down by service and region. If something costs money, this page tells you which service, in which region, under which line item (for example “EC2 – Other: NAT Gateway hours”).</li>
+<li><strong>Cost Explorer</strong> draws charts of spend over time, grouped by service, region, usage type or tag. Its console view is free. Data appears with a delay of up to about a day.</li>
+<li><strong>Free Tier</strong> page shows how much of each always-free allowance you've used this month.</li>
+</ul>
+
+<h3>Tags: labels that follow your resources</h3>
+<p>A <strong>tag</strong> is a key–value label you attach to a resource, such as <code>project = course</code> or <code>lesson = 07</code>. Most resources accept tags when you create them. Tags let you:</p>
+<ul>
+<li>find everything belonging to one project, across services and regions;</li>
+<li>see costs per project in Cost Explorer, after you <strong>activate</strong> the tag key under <span class="ui">Billing → Cost allocation tags</span> (it then applies to new costs from that point on).</li>
+</ul>
+<p>A good habit for this course: tag everything you create with <code>project = cloud-course</code>.</p>
+
+<h2 id="the-usual-suspects">The usual suspects</h2>
+<p>When beginners get a bill they didn't expect, it's nearly always one of these:</p>
+<table class="nums">
+<tr><th>Resource</th><th>Why it surprises people</th><th>Lesson</th></tr>
+<tr><td>EC2 instances left running</td><td>“I closed the browser tab” doesn't stop a server.</td><td>7</td></tr>
+<tr><td>EBS volumes and snapshots</td><td>Stopping a server keeps its disk, which you still pay for; terminating can leave extra volumes behind.</td><td>7</td></tr>
+<tr><td>Public IPv4 addresses</td><td>Every public IPv4 address costs about $3.60 a month, including unattached Elastic IPs.</td><td>7, 8</td></tr>
+<tr><td>NAT gateways</td><td>Some VPC wizards create one or more; each is ~$33 a month before data charges.</td><td>8</td></tr>
+<tr><td>RDS databases</td><td>Billed per hour while available; “stopped” databases restart automatically after 7 days.</td><td>9</td></tr>
+<tr><td>Load balancers</td><td>Billed per hour even with no traffic. Created by container and Beanstalk-style services.</td><td>13</td></tr>
+<tr><td>SageMaker AI endpoints and notebooks</td><td>Real-time endpoints and notebook instances bill every hour until deleted or stopped; GPU ones are expensive.</td><td>18–21</td></tr>
+<tr><td>Vector databases for RAG</td><td>Some vector stores (such as OpenSearch Serverless) have a high minimum monthly cost.</td><td>24</td></tr>
+<tr><td>Resources in another region</td><td>You can't see them while the console shows your usual region.</td><td>all</td></tr>
+</table>
+
+<h2 id="finding-everything-you-created">Finding everything you created</h2>
+<p>Because the console shows one region at a time, it's easy to forget a resource. Three tools see further:</p>
+<ol class="steps">
+<li><strong>The Bills page</strong> lists every service and region that charged you anything this month. Start here.</li>
+<li><strong>AWS Resource Explorer</strong> searches resources across all regions. Turn it on once (the console offers a quick setup that indexes every region), then search for, say, <code>tag:project=cloud-course</code> or <code>resourcetype:ec2:instance</code>.</li>
+<li><strong>The CLI in a loop</strong> checks a specific kind of resource everywhere:
+<pre><code>for r in $(aws ec2 describe-regions --query "Regions[].RegionName" --output text); do
+  echo "== $r"
+  aws ec2 describe-instances --region "$r" \
+    --query "Reservations[].Instances[?State.Name!='terminated'].[InstanceId,State.Name]" \
+    --output text
+done</code></pre></li>
+</ol>
+
+<h2 id="a-clean-up-routine">A clean-up routine</h2>
+<p>Every hands-on lesson ends with a “Clean up” section. Make it a reflex:</p>
+<ol>
+<li>Delete what you created, in reverse order of creation (things that depend on others first).</li>
+<li>Check the console of each service you used, in the region you used.</li>
+<li>Next day, look at the Bills page or Cost Explorer for any charge that keeps growing.</li>
+</ol>
+<div class="warn"><strong>Delete versus stop</strong><p>Stopping a server or database pauses the compute charge but keeps paying for its storage (and for any public IPv4 address that stays attached). Deleting (or “terminating”) ends all charges but also destroys the data unless you saved it. When a lesson is finished and you don't need the data, delete.</p></div>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<ul>
+<li>Billing data lags by hours. Don't conclude “it's free” from a dashboard showing $0 five minutes after you created something.</li>
+<li>Credits hide costs. When your Free Tier credits run out or expire, the same usage starts appearing on your card. Watch the “credits remaining” figure.</li>
+<li>Most services offer cheaper pricing for commitment (Savings Plans, Reserved Instances) or for interruptible capacity (Spot, lesson 21). Ignore commitments while learning; they're for steady production workloads.</li>
+</ul>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>A t3.small server costs about $0.021 an hour. You start one on the 1st and forget it. Roughly what does the month cost, and what else might be on the bill?</summary><div><p>About 730 × $0.021 ≈ $15. Plus its EBS disk (8 GB of gp3 at ~$0.08 per GB-month ≈ $0.64) and its public IPv4 address (~$3.60). Around $19–20 in total, all of it for nothing if the server was idle.</p></div></details>
+<details class="ex"><summary>Your Bills page shows “EC2 – Other” costing $1.10 a day, but you have no running instances. What might it be, and where would you look?</summary><div><p>“EC2 – Other” covers things like EBS volumes, snapshots, Elastic IPs and NAT gateways. $1.10 a day is about what one NAT gateway costs. Expand the line item on the Bills page to see the exact usage type and region, then check the VPC console (NAT gateways) and the EC2 console (Volumes, Snapshots, Elastic IPs) in that region.</p></div></details>
+<details class="ex"><summary>Why is a Lambda-plus-DynamoDB app usually cheaper for a hobby project than a server-plus-database app, even if the server is small?</summary><div><p>Lambda and DynamoDB on-demand are priced by use, with generous always-free allowances, so a site with little traffic costs close to zero. A server and a managed database are priced by time, so they cost the same whether you have zero visitors or a thousand. For steady, heavy traffic the comparison can flip.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 5 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="cli-and-sdk.html"><small>← Lesson 4</small>The Command Line and Python SDK</a><a class="next" href="s3.html"><small>Lesson 6 →</small>S3: Storage for Everything</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

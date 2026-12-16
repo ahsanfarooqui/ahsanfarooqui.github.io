@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17. Infrastructure as Code with AWS SAM — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="Clicking through consoles doesn&#x27;t scale and can&#x27;t be reviewed. Describe your whole application, functions, API, table, permissions and log settings, in one template file, and let CloudFormation create, update and delete it all together. You&#x27;ll rebuild lesson 14&#x27;s notes API in about fifty lines of YAML.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:65%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a class="current" data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="infrastructure-as-code">
+<div class="crumb"><a href="index.html#deploy" style="color:inherit;text-decoration:none">Part III · Deploying Apps</a> <span class="lnum">Lesson 17 of 26</span></div>
+<h1>Infrastructure as Code with AWS SAM</h1>
+<p class="lede">Clicking through consoles doesn't scale and can't be reviewed. Describe your whole application, functions, API, table, permissions and log settings, in one template file, and let CloudFormation create, update and delete it all together. You'll rebuild lesson 14's notes API in about fifty lines of YAML.</p>
+<div class="meta">About 10 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Explain what infrastructure as code is and what CloudFormation does</li><li>Read and write a simple AWS SAM template</li><li>Build, test locally, deploy and update a stack with the SAM CLI</li><li>Delete an entire application in one command</li><li>Know the main alternatives (CDK, Terraform)</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#why-describe-infrastructure-in-code">Why describe infrastructure in code?</a></li><li><a href="#cloudformation-and-sam">CloudFormation and SAM</a></li><li><a href="#the-template">The template</a></li><li><a href="#step-by-step-deploy-with-the-sam-cli">Step by step: deploy with the SAM CLI</a></li><li><a href="#changing-things">Changing things</a></li><li><a href="#deleting-everything">Deleting everything</a></li><li><a href="#other-iac-tools">Other IaC tools</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="why-describe-infrastructure-in-code">Why describe infrastructure in code?</h2>
+<p>By now you've built a notes API by hand: a table, a function, a role with an inline policy, an API, a trigger, an environment variable, log retention. To build it again in another region, or for a colleague, or after deleting it, you'd repeat every click and hope you remembered them all.</p>
+<p><strong>Infrastructure as code</strong> (IaC) means writing down the resources you want in a file, keeping that file in Git next to your application code, and letting a tool make reality match the file. Benefits:</p>
+<ul>
+<li><strong>Repeatable</strong>: the same file creates identical copies for development, testing and production.</li>
+<li><strong>Reviewable</strong>: changes go through pull requests like code; you can see exactly what changed.</li>
+<li><strong>Clean</strong>: delete the stack and everything it created goes with it, no forgotten resources.</li>
+</ul>
+
+<h2 id="cloudformation-and-sam">CloudFormation and SAM</h2>
+<p><strong>AWS CloudFormation</strong> is AWS's built-in IaC engine. You give it a <strong>template</strong> (YAML or JSON) listing resources; it creates them in the right order as a <strong>stack</strong>, rolls back if anything fails, and on later updates changes only what's different. It's free; you pay only for the resources.</p>
+<p>Raw CloudFormation is verbose. <strong>AWS SAM</strong> (Serverless Application Model) is an extension for serverless apps: a few lines of SAM expand into the many CloudFormation resources a Lambda function, its role, its API and its triggers really need. The <strong>SAM CLI</strong> adds commands to build, test locally and deploy.</p>
+
+<h2 id="the-template">The template</h2>
+<p>Here is the whole notes API from lesson 14, improved with throttling and log retention:</p>
+<pre class="file" data-file="template.yaml"><code><span class="cm"># template.yaml - the whole notes API as code (AWS SAM)</span>
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Notes API - Lambda + HTTP API + DynamoDB
+
+Globals:
+  Function:
+    Runtime: python3.13
+    Architectures: [arm64]
+    Timeout: 10
+    MemorySize: 256
+
+Resources:
+  NotesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: user_id, AttributeType: S }
+        - { AttributeName: created_at, AttributeType: S }
+      KeySchema:
+        - { AttributeName: user_id, KeyType: HASH }
+        - { AttributeName: created_at, KeyType: RANGE }
+
+  NotesApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 10
+        ThrottlingBurstLimit: 20
+
+  NotesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: notes_api.lambda_handler
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref NotesTable
+      Policies:
+        - DynamoDBCrudPolicy:            <span class="cm"># read/write on this one table only</span>
+            TableName: !Ref NotesTable
+      Events:
+        GetNotes:
+          Type: HttpApi
+          Properties: { ApiId: !Ref NotesApi, Path: /notes, Method: GET }
+        PostNote:
+          Type: HttpApi
+          Properties: { ApiId: !Ref NotesApi, Path: /notes, Method: POST }
+
+  NotesFunctionLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${NotesFunction}
+      RetentionInDays: 14
+
+Outputs:
+  ApiUrl:
+    Description: Base URL of the API
+    Value: !Sub https://${NotesApi}.execute-api.${AWS::Region}.amazonaws.com/notes</code></pre>
+<p>Reading it top to bottom:</p>
+<ul>
+<li><code>Transform: AWS::Serverless-2016-10-31</code> marks this as a SAM template.</li>
+<li><code>Globals</code> sets defaults for every function.</li>
+<li><code>NotesTable</code> is a plain CloudFormation resource: the DynamoDB table. Note there's no table name: CloudFormation generates a unique one, and <code>!Ref NotesTable</code> refers to it elsewhere. That lets you deploy several copies side by side.</li>
+<li><code>NotesFunction</code> is a SAM function. <code>CodeUri: src/</code> is the folder with your code; <code>Policies</code> uses a SAM <em>policy template</em>, <code>DynamoDBCrudPolicy</code>, which grants read/write access to that one table; <code>Events</code> wires two HTTP routes to it, creating the API integration and invoke permissions for you.</li>
+<li><code>Outputs</code> prints useful values (the API's URL) after deployment.</li>
+</ul>
+<p>SAM creates the execution role automatically, with logging permissions plus the listed policies. That's six or seven resources you no longer write by hand.</p>
+
+<h2 id="step-by-step-deploy-with-the-sam-cli">Step by step: deploy with the SAM CLI</h2>
+<ol class="steps">
+<li>Install the <strong>SAM CLI</strong> (search “Install AWS SAM CLI”; there are installers for Windows, macOS and Linux) and check: <code>sam --version</code>.</li>
+<li>Arrange a project folder:
+<pre><code>notes-sam/
+├── template.yaml
+└── src/
+    └── notes_api.py        <span class="cm"># from lesson 14, unchanged</span></code></pre>
+If the function needed extra packages, you'd add <code>src/requirements.txt</code> and SAM would bundle them.</li>
+<li>Build, which copies code and installs dependencies into <code>.aws-sam/</code>:
+<pre><code>sam build</code></pre></li>
+<li>Deploy the first time with guided prompts:
+<pre><code>sam deploy --guided</code></pre>
+Stack name: <code>notes-api</code>. Region: <code>us-east-1</code>. Confirm changes before deploy: <code>y</code>. Allow SAM to create IAM roles: <code>y</code>. When warned that the function has no authorisation, answer <code>y</code> (this is a demo API). Save the answers to <code>samconfig.toml</code>: <code>y</code>.</li>
+<li>SAM shows a <strong>change set</strong>, the list of resources it will add, modify or delete, and asks you to confirm. Then it creates the stack and prints the outputs:
+<pre class="out">Key         ApiUrl
+Value       https://a1b2c3d4e5.execute-api.us-east-1.amazonaws.com/notes</pre></li>
+<li>Test it exactly as in lesson 14, with <code>curl</code>.</li>
+</ol>
+<p>In the <strong>CloudFormation</strong> console you can see the stack, its <span class="ui">Events</span> (every step of creation, and the reason if something failed) and its <span class="ui">Resources</span> (everything it created, with links).</p>
+
+<h2 id="changing-things">Changing things</h2>
+<p>Edit the template (say, change <code>MemorySize</code> to 512 or add a <code>DELETE</code> route) or the code, then:</p>
+<pre><code>sam build &amp;&amp; sam deploy</code></pre>
+<p>CloudFormation works out the difference and applies only that. If an update fails halfway, it rolls back to the previous working state.</p>
+<p>Useful extras:</p>
+<pre><code>sam local invoke NotesFunction -e event.json   <span class="cm"># run the function locally in Docker</span>
+sam logs -n NotesFunction --stack-name notes-api --tail   <span class="cm"># stream its logs</span>
+sam sync --watch --stack-name notes-api        <span class="cm"># dev mode: push code changes in seconds</span></code></pre>
+<p>In CI (lesson 16), the deploy step becomes <code>sam build &amp;&amp; sam deploy --no-confirm-changeset --no-fail-on-empty-changeset</code>, with a role allowed to manage the stack.</p>
+
+<div class="key"><strong>Don't fix things by hand</strong><p>Once a resource belongs to a stack, change it through the template. If you edit it in the console, the stack and reality disagree (“drift”), and the next deployment may undo your change or fail. CloudFormation's <span class="ui">Detect drift</span> shows what was changed outside the template.</p></div>
+
+<h2 id="deleting-everything">Deleting everything</h2>
+<pre><code>sam delete --stack-name notes-api</code></pre>
+<p>This deletes every resource in the stack, including the table <em>and its data</em>. For tables and buckets you want to keep even if the stack is deleted, add <code>DeletionPolicy: Retain</code> to the resource in the template.</p>
+
+<h2 id="other-iac-tools">Other IaC tools</h2>
+<table class="nums">
+<tr><th>Tool</th><th>Write in</th><th>Good for</th></tr>
+<tr><td>AWS SAM</td><td>YAML</td><td>serverless apps; simplest start</td></tr>
+<tr><td>CloudFormation</td><td>YAML/JSON</td><td>any AWS resource; what SAM and CDK compile to</td></tr>
+<tr><td>AWS CDK</td><td>TypeScript, Python, Java…</td><td>larger apps; loops, functions and reusable components in a real language</td></tr>
+<tr><td>Terraform / OpenTofu</td><td>HCL</td><td>teams using several clouds or providers; very widely used</td></tr>
+</table>
+<p>The ideas transfer: describe resources, preview changes, apply, keep state, delete together.</p>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<ul>
+<li><strong>Always read the change set</strong> before confirming, especially lines saying <em>Replacement: True</em>: some property changes (like a table's key schema) mean deleting and recreating the resource, losing its data.</li>
+<li><strong>Never put secrets in templates.</strong> Reference Secrets Manager or Parameter Store instead.</li>
+<li><strong>SAM keeps build artifacts</strong> in an S3 bucket it creates (<code>aws-sam-cli-managed-default-…</code>). It's small and cheap; it's shared by all your SAM projects in that region.</li>
+<li><strong>A failed first deployment</strong> leaves the stack in <code>ROLLBACK_COMPLETE</code>; delete it before trying again.</li>
+</ul>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Add a <code>DELETE /notes</code> route to the template. What else needs to change?</summary><div><p>Add a third event under <code>Events</code> with <code>Path: /notes</code> and <code>Method: DELETE</code>, and the handling code in <code>notes_api.py</code>. No policy change is needed, because <code>DynamoDBCrudPolicy</code> already includes <code>dynamodb:DeleteItem</code>. Then <code>sam build &amp;&amp; sam deploy</code>.</p></div></details>
+<details class="ex"><summary>You want separate development and production copies of the API. How does the template make this easy?</summary><div><p>Nothing in the template has a fixed name, so you can deploy it twice under different stack names: <code>sam deploy --stack-name notes-api-dev</code> and <code>--stack-name notes-api-prod</code> (or use <code>--config-env</code> with sections in <code>samconfig.toml</code>). Each gets its own table, function and API.</p></div></details>
+<details class="ex"><summary>Someone increased the function's memory in the Lambda console. What happens at the next <code>sam deploy</code>?</summary><div><p>If the template didn't change that property, CloudFormation may not touch it, leaving the drift in place; if the function is updated for another reason, the template's value (256 MB) is applied and the manual change is lost. Either way the template no longer describes reality. Make the change in the template instead.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 17 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="ci-cd.html"><small>← Lesson 16</small>Automatic Deployments with GitHub Actions</a><a class="next" href="sagemaker-setup.html"><small>Lesson 18 →</small>Machine Learning on AWS: Getting Set Up</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. Domain Names and HTTPS — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="Replace long AWS-generated addresses with your own domain name, served securely over HTTPS. Learn just enough DNS to be confident, register or connect a domain with Route 53, get free certificates from AWS Certificate Manager, and attach them to Amplify, CloudFront and API Gateway.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:58%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a class="current" data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="domains-https">
+<div class="crumb"><a href="index.html#deploy" style="color:inherit;text-decoration:none">Part III · Deploying Apps</a> <span class="lnum">Lesson 15 of 26</span></div>
+<h1>Domain Names and HTTPS</h1>
+<p class="lede">Replace long AWS-generated addresses with your own domain name, served securely over HTTPS. Learn just enough DNS to be confident, register or connect a domain with Route 53, get free certificates from AWS Certificate Manager, and attach them to Amplify, CloudFront and API Gateway.</p>
+<div class="meta">About 6 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Explain what DNS does and the record types you'll use</li><li>Register a domain in Route 53 or connect one you already own</li><li>Request and validate a free public certificate with ACM</li><li>Point a domain at Amplify, CloudFront or API Gateway with HTTPS</li><li>Avoid the classic region and validation mistakes</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#dns-in-five-minutes">DNS in five minutes</a></li><li><a href="#step-by-step-get-a-domain">Step by step: get a domain</a></li><li><a href="#step-by-step-a-free-certificate-with-acm">Step by step: a free certificate with ACM</a></li><li><a href="#connecting-the-domain-to-your-app">Connecting the domain to your app</a></li><li><a href="#checking-your-work">Checking your work</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="dns-in-five-minutes">DNS in five minutes</h2>
+<p>The <strong>Domain Name System</strong> (DNS) is the internet's phone book: it turns names like <code>www.example.com</code> into the addresses computers connect to. A few terms:</p>
+<ul>
+<li><strong>Registrar</strong>: the company you rent a domain name from, by the year.</li>
+<li><strong>Hosted zone</strong> (or “DNS zone”): the set of records for your domain, kept by a DNS provider. The registrar is told which <strong>name servers</strong> hold it.</li>
+<li><strong>Records</strong>: <code>A</code> maps a name to an IPv4 address; <code>AAAA</code> to IPv6; <code>CNAME</code> makes one name an alias of another name (<code>www.example.com</code> → <code>d111.cloudfront.net</code>); <code>TXT</code> holds text, often used to prove you own a domain; <code>MX</code> says where email goes.</li>
+<li><strong>TTL</strong> (time to live): how long resolvers may cache a record. A change can take up to the old TTL to be seen everywhere.</li>
+</ul>
+<p>One rule trips everyone up: the bare domain (<code>example.com</code>, called the <strong>apex</strong>) can't be a CNAME. Route 53 solves this with <strong>alias records</strong>, which act like a CNAME to an AWS resource (CloudFront, a load balancer, API Gateway) but are allowed at the apex, and are free to query.</p>
+
+<h2 id="step-by-step-get-a-domain">Step by step: get a domain</h2>
+<p><strong>Amazon Route 53</strong> is both a registrar and a DNS service. You have two routes:</p>
+<h3>A. Register a new domain in Route 53</h3>
+<ol class="steps">
+<li>Route 53 console → <span class="ui">Registered domains → Register domains</span>. Search for a name and choose an extension. Prices vary by extension (a <code>.com</code> is around $15 a year at the time of writing).</li>
+<li>Fill in contact details. Keep privacy protection on, so your details aren't published in the public WHOIS record.</li>
+<li>Complete the purchase and click the verification link AWS emails you (if you skip it, the domain is suspended after about two weeks).</li>
+<li>Route 53 creates a <strong>hosted zone</strong> for the domain automatically ($0.50 a month).</li>
+</ol>
+<h3>B. Use a domain you bought elsewhere</h3>
+<p>Either keep DNS at your current provider and add the records AWS asks for there (simplest, and fine), or move DNS to Route 53: create a public hosted zone for the domain in Route 53, copy its four name servers, and enter them at your registrar in place of the existing ones. Copy any existing records (especially email <code>MX</code> records) into the new zone first, or email will break.</p>
+
+<h2 id="step-by-step-a-free-certificate-with-acm">Step by step: a free certificate with ACM</h2>
+<p>HTTPS needs a <strong>TLS certificate</strong> proving the site is really yours. <strong>AWS Certificate Manager</strong> (ACM) issues public certificates for free and renews them automatically, as long as they're used by an AWS service like CloudFront, a load balancer or API Gateway. (Amplify and ECS Express Mode can even create and manage them for you.)</p>
+<ol class="steps">
+<li>Open <strong>ACM</strong> in the right region (see the warning below) → <span class="ui">Request → Request a public certificate</span>.</li>
+<li>Domain names: add <code>example.com</code> and <code>*.example.com</code> (the wildcard covers <code>www</code>, <code>api</code> and any other single-level subdomain).</li>
+<li>Validation method: <span class="ui">DNS validation</span>. Request.</li>
+<li>ACM shows a CNAME record per domain that proves you control it. If the domain is in Route 53, choose <span class="ui">Create records in Route 53</span>. Otherwise add the records at your DNS provider.</li>
+<li>Within minutes (occasionally longer) the status changes to <span class="ui">Issued</span>. Leave the validation records in place forever: ACM uses them to renew.</li>
+</ol>
+<div class="warn"><strong>The us-east-1 rule</strong><p>Certificates for <strong>CloudFront</strong> (and therefore for anything using it, like edge-optimised APIs) must be requested in <code>us-east-1</code>, whatever region the rest of your app is in. Certificates for load balancers and regional API Gateway endpoints must be in <em>the same region as that resource</em>. A certificate in the wrong region simply doesn't appear in the drop-down list.</p></div>
+
+<h2 id="connecting-the-domain-to-your-app">Connecting the domain to your app</h2>
+<h3>Amplify (lesson 11)</h3>
+<p>App → <span class="ui">Hosting → Custom domains → Add domain</span>. Pick your Route 53 domain (or type one hosted elsewhere), choose which subdomains map to which branch, and Amplify creates the certificate and DNS records for you. For external DNS it shows the records to add. Easiest of all the options.</p>
+<h3>CloudFront (lesson 11)</h3>
+<ol class="steps">
+<li>Edit the distribution's settings: add <code>www.example.com</code> (and/or <code>example.com</code>) under <span class="ui">Alternate domain names</span>, and select your ACM certificate from us-east-1.</li>
+<li>In Route 53, create a record <code>www</code>, type <code>A</code>, turn on <span class="ui">Alias</span>, and choose the CloudFront distribution as the target. Repeat with type <code>AAAA</code> for IPv6, and for the apex if you use it. (With external DNS, create a CNAME from <code>www</code> to the <code>d…cloudfront.net</code> name.)</li>
+</ol>
+<h3>API Gateway (lesson 14)</h3>
+<ol class="steps">
+<li>API Gateway → <span class="ui">Custom domain names → Create</span>: enter <code>api.example.com</code> and choose a regional ACM certificate in the API's region.</li>
+<li>Under <span class="ui">API mappings</span>, map it to your API and stage.</li>
+<li>In Route 53, create an alias <code>A</code> record for <code>api</code> pointing to the API Gateway domain name.</li>
+</ol>
+<p>Now <code>https://api.example.com/notes-api</code> reaches your Lambda function.</p>
+<h3>Load balancers and ECS</h3>
+<p>For a load balancer, add an HTTPS listener with your regional certificate and an alias record pointing at the load balancer. ECS Express Mode services already have HTTPS on their <code>.on.aws</code> address; check the ECS documentation for attaching your own domain to them.</p>
+
+<h2 id="checking-your-work">Checking your work</h2>
+<pre><code>dig +short www.example.com          <span class="cm"># macOS/Linux; on Windows: nslookup www.example.com</span>
+curl -I https://www.example.com     <span class="cm"># headers: expect HTTP/2 200</span></code></pre>
+<p>If DNS doesn't resolve, wait for the TTL, check for typos in record names (Route 53 adds the domain for you: enter <code>www</code>, not <code>www.example.com.example.com</code>), and confirm the registrar's name servers match the hosted zone's.</p>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<ul>
+<li><strong>Turn on auto-renew</strong> for domains you care about (Route 53 does by default). An expired domain can be bought by someone else.</li>
+<li><strong>Hosted zones cost $0.50 a month each</strong>, even if empty. Delete zones you don't use. Alias queries to AWS resources are free; other queries are a fraction of a cent per thousand.</li>
+<li><strong>Dangling records are a security risk.</strong> If you delete a CloudFront distribution or bucket but leave a DNS record pointing at it, an attacker can sometimes claim that target and serve content on your subdomain. Delete DNS records when you delete what they point to.</li>
+<li><strong>Redirect HTTP to HTTPS</strong> everywhere (CloudFront's viewer protocol policy, Amplify does it automatically).</li>
+</ul>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>You requested a certificate in eu-west-1 for your CloudFront site, but it doesn't appear in the distribution's certificate list. Why?</summary><div><p>CloudFront only uses certificates from us-east-1. Request a new certificate for the same names in us-east-1 (it's free) and validate it; with DNS validation the same CNAME records often work for both.</p></div></details>
+<details class="ex"><summary>Why can't you create a CNAME record for <code>example.com</code> pointing to <code>d111.cloudfront.net</code>, and what do you do instead?</summary><div><p>DNS forbids a CNAME at the zone apex, because the apex must also hold SOA and NS records, and a CNAME can't coexist with other records. In Route 53, create an alias A (and AAAA) record to the distribution instead. Other DNS providers offer similar “ALIAS” or “ANAME” records, or you can redirect the apex to <code>www</code>.</p></div></details>
+<details class="ex"><summary>You moved your domain's name servers to Route 53, and now email stopped arriving. What did you miss?</summary><div><p>The <code>MX</code> records (and probably SPF/DKIM <code>TXT</code> records) from the old DNS provider weren't copied into the Route 53 hosted zone before switching name servers. Add them to the hosted zone.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 15 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="serverless.html"><small>← Lesson 14</small>Serverless: Lambda and API Gateway</a><a class="next" href="ci-cd.html"><small>Lesson 16 →</small>Automatic Deployments with GitHub Actions</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

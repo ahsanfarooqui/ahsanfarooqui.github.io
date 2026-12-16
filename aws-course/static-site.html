@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. Deploying a Static Website — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="The simplest app to deploy is a website made only of files: HTML, CSS, JavaScript and images, including the output of React, Vue or Astro builds. Deploy one two ways: in minutes with AWS Amplify Hosting, and the classic way with a private S3 bucket behind the CloudFront content delivery network.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:42%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a class="current" data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="static-site">
+<div class="crumb"><a href="index.html#deploy" style="color:inherit;text-decoration:none">Part III · Deploying Apps</a> <span class="lnum">Lesson 11 of 26</span></div>
+<h1>Deploying a Static Website</h1>
+<p class="lede">The simplest app to deploy is a website made only of files: HTML, CSS, JavaScript and images, including the output of React, Vue or Astro builds. Deploy one two ways: in minutes with AWS Amplify Hosting, and the classic way with a private S3 bucket behind the CloudFront content delivery network.</p>
+<div class="meta">About 7 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Tell a static site from a dynamic one</li><li>Deploy a site with Amplify Hosting by upload or from a Git repository</li><li>Serve a private S3 bucket through CloudFront with origin access control</li><li>Update a site and clear CloudFront's cache</li><li>Know what each option costs</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#static-versus-dynamic">Static versus dynamic</a></li><li><a href="#option-1-aws-amplify-hosting">Option 1: AWS Amplify Hosting</a></li><li><a href="#option-2-s3-cloudfront-the-classic-way">Option 2: S3 + CloudFront, the classic way</a></li><li><a href="#which-should-you-use">Which should you use?</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#clean-up">Clean up</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="static-versus-dynamic">Static versus dynamic</h2>
+<p>A <strong>static site</strong> is a set of files that are sent to the browser unchanged: the same <code>index.html</code> for every visitor. Personal sites, documentation, portfolios, landing pages, and single-page apps built with React, Vue, Svelte or Angular (which produce a folder of static files that call APIs from the browser) are all static. A <strong>dynamic</strong> app runs code on a server for each request; that's lessons 12–14.</p>
+<p>Static sites are the cheapest, fastest and most secure thing you can deploy: there's no server to patch and nothing to hack except the files themselves. If your app can be static, make it static.</p>
+<p>Make a tiny site to deploy: a folder <code>site/</code> containing an <code>index.html</code>:</p>
+<pre class="file" data-file="site_index.html"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;My first cloud site&lt;/title&gt;
+  &lt;style&gt;body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; }&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello from AWS&lt;/h1&gt;
+  &lt;p&gt;This page is a static file, served from the cloud.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<h2 id="option-1-aws-amplify-hosting">Option 1: AWS Amplify Hosting</h2>
+<p><strong>Amplify Hosting</strong> is AWS's managed hosting for static sites and frontend frameworks. It gives you HTTPS, a global content delivery network, and (if you connect Git) automatic deploys on every push, with no infrastructure to configure.</p>
+<h3>Step by step: deploy by upload</h3>
+<ol class="steps">
+<li>Zip the <em>contents</em> of your <code>site/</code> folder, so that <code>index.html</code> is at the top level of the zip, not inside a folder.</li>
+<li>Open the <strong>AWS Amplify</strong> console → <span class="ui">Create new app</span> (or <span class="ui">Deploy an app</span>) → <span class="ui">Deploy without Git</span>.</li>
+<li>Give the app a name, keep branch name <code>main</code>, choose <span class="ui">Drag and drop</span>, drop your zip, and choose <span class="ui">Save and deploy</span>.</li>
+<li>After a few seconds you get a URL like <code>https://main.d1a2b3c4d5.amplifyapp.com</code>. Open it: your site is live, with HTTPS.</li>
+</ol>
+<p>To update, upload a new zip to the same branch. That's the whole workflow.</p>
+
+<h3>Step by step: deploy from GitHub</h3>
+<ol class="steps">
+<li>Push your site (or your React/Vue project) to a GitHub repository.</li>
+<li>Amplify → <span class="ui">Create new app → GitHub</span>. Authorise AWS Amplify to access your GitHub account (you can limit it to one repository), then pick the repository and branch.</li>
+<li>Amplify detects common frameworks and fills in build settings: for a Vite/React app, build command <code>npm run build</code> and output directory <code>dist</code>. For plain HTML, no build command and the folder containing <code>index.html</code>.</li>
+<li>Save and deploy. From now on, every push to that branch rebuilds and redeploys the site; you can watch each build's logs in the console. Connecting other branches gives each its own preview URL.</li>
+</ol>
+<div class="cost"><strong>Cost</strong><p>Amplify Hosting charges for build minutes, storage and data served, with a free allowance that comfortably covers a personal site. Check the Amplify pricing page for current numbers.</p></div>
+
+<h2 id="option-2-s3-cloudfront-the-classic-way">Option 2: S3 + CloudFront, the classic way</h2>
+<p>Amplify is built from simpler pieces you can use directly: an S3 bucket holds the files, and <strong>Amazon CloudFront</strong>, AWS's content delivery network (CDN), serves them from hundreds of locations worldwide, close to each visitor, over HTTPS. Doing it yourself takes a few more steps but shows you how it works and gives you full control.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 680 170" role="img" aria-label="Visitors reach CloudFront edge locations, which fetch from a private S3 bucket">
+  <circle cx="60" cy="55" r="22" class="fl"/><text x="60" y="60" class="c sm">visitor</text>
+  <circle cx="60" cy="125" r="22" class="fl"/><text x="60" y="130" class="c sm">visitor</text>
+  <rect x="190" y="30" width="150" height="50" rx="10" class="acs"/><text x="265" y="52" class="c sm">CloudFront edge</text><text x="265" y="68" class="c sm mu">(Europe), cached</text>
+  <rect x="190" y="100" width="150" height="50" rx="10" class="acs"/><text x="265" y="122" class="c sm">CloudFront edge</text><text x="265" y="138" class="c sm mu">(Asia), cached</text>
+  <rect x="470" y="60" width="180" height="60" rx="10" class="bls"/><text x="560" y="84" class="c">S3 bucket (private)</text><text x="560" y="104" class="c sm">only CloudFront may read</text>
+  <path d="M82 55 H190 M82 125 H190" class="ln"/>
+  <path d="M340 55 L470 82 M340 125 L470 98" class="dash"/>
+  <text x="136" y="47" class="c sm">HTTPS</text><text x="405" y="52" class="c sm mu">on a cache miss</text>
+</svg>
+<figcaption><b>How a CDN serves a site.</b> Each visitor connects to a nearby edge location. If the edge has the file cached, it answers immediately; otherwise it fetches it once from the bucket. The bucket stays private: origin access control lets only your CloudFront distribution read it.</figcaption>
+</figure>
+
+<h3>Step by step</h3>
+<ol class="steps">
+<li>Create a new S3 bucket (lesson 6), for example <code>yourname-site-2026</code>, keeping <strong>Block all public access on</strong>.</li>
+<li>Upload the site: <code>aws s3 sync site/ s3://yourname-site-2026/</code></li>
+<li>Open <strong>CloudFront</strong> → <span class="ui">Create distribution</span>. For the origin, choose <span class="ui">Amazon S3</span> and pick your bucket (choose the bucket itself, <em>not</em> a “website endpoint”).</li>
+<li>When offered, choose to let CloudFront access the bucket with <strong>origin access control (OAC)</strong>, and allow it to update the bucket policy for you. If the console instead shows a policy to copy, paste it into the bucket's <span class="ui">Permissions → Bucket policy</span>.</li>
+<li>Viewer protocol policy: <span class="ui">Redirect HTTP to HTTPS</span>. Default root object: <code>index.html</code>. Leave the web application firewall off for now (it's a paid add-on).</li>
+<li>Create the distribution. Deployment to all edge locations takes a few minutes. Then open the distribution's domain name, like <code>https://d111111abcdef8.cloudfront.net</code>.</li>
+</ol>
+<p>The bucket policy that OAC sets up says, in effect, “allow <code>s3:GetObject</code> only when the request comes from the CloudFront service <em>on behalf of this specific distribution</em>”. That's why the bucket can stay fully private.</p>
+
+<h3>Updating the site and the cache</h3>
+<p>CloudFront caches files at the edges (by default for up to 24 hours), so after uploading a new version, visitors may still see the old one. Two fixes:</p>
+<ul>
+<li><strong>Invalidate</strong> after each deploy: <code>aws cloudfront create-invalidation --distribution-id E123EXAMPLE --paths "/*"</code>. A thousand invalidation paths a month are free; <code>/*</code> counts as one.</li>
+<li>Or use <strong>versioned file names</strong> for CSS and JavaScript (<code>app.3f9a1c.js</code>), which most build tools produce automatically, so new files have new names and only <code>index.html</code> needs invalidating.</li>
+</ul>
+
+<div class="aside"><strong>Single-page apps and deep links</strong><p>If your React app uses client-side routing, a visitor opening <code>/about</code> directly gets a 403 or 404 from S3, because there's no file called <code>about</code>. In CloudFront, add <span class="ui">Error pages</span> that return <code>/index.html</code> with status 200 for 403 and 404 errors. (Amplify handles this with a rewrite rule in the console.)</p></div>
+
+<h2 id="which-should-you-use">Which should you use?</h2>
+<table class="nums">
+<tr><th></th><th>Amplify Hosting</th><th>S3 + CloudFront</th></tr>
+<tr><td>Setup</td><td>minutes; no AWS networking knowledge</td><td>more steps; you see every piece</td></tr>
+<tr><td>Deploys from Git</td><td>built in, with preview branches</td><td>you build it (lesson 16)</td></tr>
+<tr><td>Control</td><td>good defaults, fewer knobs</td><td>every CloudFront and S3 option</td></tr>
+<tr><td>Typical use</td><td>personal sites, frontend apps, prototypes</td><td>when you need custom caching, multiple origins, or everything in code</td></tr>
+</table>
+<p>Both can use your own domain name with a free HTTPS certificate; that's lesson 15.</p>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<ul>
+<li><strong>Never put secrets in a static site.</strong> Everything you deploy, including JavaScript files and “hidden” config, can be read by any visitor. API keys for AWS or LLMs must live on a backend (lesson 23).</li>
+<li><strong>Don't make buckets public to host sites.</strong> The old “S3 static website hosting” feature requires a public bucket and serves HTTP only. CloudFront with OAC is the modern way.</li>
+<li><strong>CloudFront is global;</strong> its console isn't tied to a region. Certificates for it must be created in <code>us-east-1</code> (lesson 15).</li>
+</ul>
+
+<h2 id="clean-up">Clean up</h2>
+<ol class="steps">
+<li>Amplify: open the app → <span class="ui">App settings → General settings → Delete app</span>.</li>
+<li>CloudFront: <span class="ui">Disable</span> the distribution, wait until it's deployed as disabled (a few minutes), then <span class="ui">Delete</span>.</li>
+<li>Empty and delete the site bucket.</li>
+</ol>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>You updated <code>style.css</code> in the bucket, but the CloudFront site still shows the old styles. Give two ways to fix it, one for now and one for the future.</summary><div><p>Now: create an invalidation for <code>/style.css</code> (or <code>/*</code>). Future: give asset files content-hashed names so each new version has a new URL, and set a short cache time on <code>index.html</code>.</p></div></details>
+<details class="ex"><summary>A friend's tutorial says to untick Block Public Access and add a bucket policy allowing <code>s3:GetObject</code> to <code>"Principal": "*"</code>. What's the risk, and what would you do instead?</summary><div><p>Everything in the bucket becomes readable by anyone, including files uploaded there by mistake later, and the site is served over plain HTTP from one region. Instead, keep the bucket private and put CloudFront with origin access control in front of it, or use Amplify Hosting.</p></div></details>
+<details class="ex"><summary>Your React app calls an LLM provider's API directly from the browser using a key in <code>.env</code>. Why is that a problem for a static deployment?</summary><div><p>Build tools inline <code>.env</code> values into the JavaScript bundle, so the key is readable by every visitor, who can then use it at your expense. Calls that need secrets must go through a backend you control (for example a Lambda function, lesson 23), which holds the credentials and enforces limits.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 11 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="cloudwatch.html"><small>← Lesson 10</small>Watching Your Systems: CloudWatch and CloudTrail</a><a class="next" href="web-app-on-ec2.html"><small>Lesson 12 →</small>Deploying a Web App on a Server</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

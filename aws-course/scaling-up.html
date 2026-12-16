@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21. Scaling Up: GPUs, Spot Training and JumpStart — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="Deep learning needs bigger machines. Learn how to choose instance types and get GPU quota, cut training costs by up to 90% with Spot capacity and checkpoints, tune hyperparameters automatically, and start from pre-trained open models in SageMaker JumpStart instead of training from scratch.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:81%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a class="current" data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="scaling-up">
+<div class="crumb"><a href="index.html#ml" style="color:inherit;text-decoration:none">Part IV · Machine Learning with SageMaker AI</a> <span class="lnum">Lesson 21 of 26</span></div>
+<h1>Scaling Up: GPUs, Spot Training and JumpStart</h1>
+<p class="lede">Deep learning needs bigger machines. Learn how to choose instance types and get GPU quota, cut training costs by up to 90% with Spot capacity and checkpoints, tune hyperparameters automatically, and start from pre-trained open models in SageMaker JumpStart instead of training from scratch.</p>
+<div class="meta">About 8 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Read SageMaker AI instance type names and pick CPU or GPU sensibly</li><li>Request a quota increase for GPU instances</li><li>Run a training job on Spot capacity with checkpoints</li><li>Describe automatic hyperparameter tuning</li><li>Deploy or fine-tune a pre-trained model from JumpStart and know its costs</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#choosing-an-instance-type">Choosing an instance type</a></li><li><a href="#quotas-why-your-first-gpu-job-fails">Quotas: why your first GPU job fails</a></li><li><a href="#spot-training-same-work-much-cheaper">Spot training: same work, much cheaper</a></li><li><a href="#hyperparameter-tuning">Hyperparameter tuning</a></li><li><a href="#jumpstart-don-t-start-from-scratch">JumpStart: don't start from scratch</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="choosing-an-instance-type">Choosing an instance type</h2>
+<p>SageMaker AI instance types are EC2 types with an <code>ml.</code> prefix. The families you'll meet:</p>
+<table class="nums">
+<tr><th>Family</th><th>What it has</th><th>Use for</th></tr>
+<tr><td><code>ml.t3</code></td><td>small burstable CPU</td><td>notebooks</td></tr>
+<tr><td><code>ml.m5</code>, <code>ml.m6i</code>, <code>ml.m7i</code></td><td>balanced CPU and memory</td><td>classical ML (XGBoost, scikit-learn), small endpoints</td></tr>
+<tr><td><code>ml.c5</code>…<code>ml.c7i</code></td><td>more CPU per GB</td><td>CPU-heavy preprocessing and inference</td></tr>
+<tr><td><code>ml.r5</code>…</td><td>lots of memory</td><td>big in-memory datasets</td></tr>
+<tr><td><code>ml.g5</code>, <code>ml.g6</code>, <code>ml.g6e</code></td><td>one or more NVIDIA GPUs (A10G, L4, L40S)</td><td>training and serving small and medium neural networks, fine-tuning models up to roughly 10 billion parameters</td></tr>
+<tr><td><code>ml.p4d</code>, <code>ml.p5</code>…</td><td>8 high-end NVIDIA GPUs (A100, H100 and newer)</td><td>large-scale training; expensive (tens of dollars an hour and up)</td></tr>
+<tr><td><code>ml.trn1</code>, <code>ml.inf2</code></td><td>AWS's own Trainium and Inferentia chips</td><td>cheaper training and inference for supported models</td></tr>
+</table>
+<p>Rules of thumb: classical ML on tables almost never needs a GPU. Neural networks (images, audio, text) almost always do. Start with the smallest GPU instance that fits your model in memory (for example <code>ml.g5.xlarge</code> with a 24 GB GPU) and scale up only if training is too slow.</p>
+
+<h2 id="quotas-why-your-first-gpu-job-fails">Quotas: why your first GPU job fails</h2>
+<p>Every account has <strong>service quotas</strong>, limits on how many of each instance type you can use at once, separately for training jobs, endpoints and notebooks. New accounts often have <strong>zero</strong> for GPU types. The job then fails immediately with <code>ResourceLimitExceeded</code>.</p>
+<ol class="steps">
+<li>Open <strong>Service Quotas</strong> → <span class="ui">AWS services → Amazon SageMaker</span>.</li>
+<li>Search for the instance type and usage, for example <code>ml.g5.xlarge for training job usage</code> (or <code>for spot training job usage</code>, or <code>for endpoint usage</code>; they're separate).</li>
+<li>Choose <span class="ui">Request increase at account level</span> and ask for a small number, such as 1 or 2. Explain briefly what it's for.</li>
+<li>Small requests are often approved within hours to a couple of days. Plan ahead: request quota before the day you need it.</li>
+</ol>
+
+<h2 id="spot-training-same-work-much-cheaper">Spot training: same work, much cheaper</h2>
+<p>AWS sells its spare capacity as <strong>Spot</strong> at a large discount, often 60–90% off. The catch: AWS can take the capacity back with two minutes' notice. SageMaker's <strong>managed Spot training</strong> handles this for you: if the instance is reclaimed, it waits for capacity and restarts the job. If your code saves <strong>checkpoints</strong> (its progress) regularly, the restarted job resumes instead of starting over.</p>
+<pre class="file" data-file="train_spot.py"><code><span class="cm"># train_spot.py - the script-mode job from lesson 19, on Spot capacity with checkpoints</span>
+from sagemaker.core import image_uris
+from sagemaker.train import ModelTrainer
+from sagemaker.train.configs import (CheckpointConfig, Compute, InputData, SourceCode,
+                                     StoppingCondition)
+
+BUCKET = "yourname-cloud-course-2026"
+ROLE = "arn:aws:iam::123456789012:role/service-role/AmazonSageMaker-ExecutionRole-XXXX"
+
+trainer = ModelTrainer(
+    training_image=image_uris.retrieve(framework="sklearn", region="us-east-1",
+                                       version="1.4-2"),
+    source_code=SourceCode(source_dir="src", entry_script="sk_train.py"),
+    role=ROLE,
+    base_job_name="breast-cancer-rf-spot",
+    compute=Compute(instance_type="ml.m5.large", instance_count=1,
+                    enable_managed_spot_training=True),
+    stopping_condition=StoppingCondition(
+        max_runtime_in_seconds=1800,     <span class="cm"># longest the training itself may run</span>
+        max_wait_time_in_seconds=3600,   <span class="cm"># longest to wait in total, including for capacity</span>
+    ),
+    hyperparameters={"n_estimators": 300, "max_depth": 6},
+).with_checkpoint_config(CheckpointConfig(
+    s3_uri=f"s3://{BUCKET}/ml/checkpoints/rf/",   <span class="cm"># synced with /opt/ml/checkpoints</span>
+))
+
+trainer.train(input_data_config=[
+    InputData(channel_name="train", data_source=f"s3://{BUCKET}/ml/breast-cancer/train/"),
+    InputData(channel_name="validation",
+              data_source=f"s3://{BUCKET}/ml/breast-cancer/validation/"),
+])</code></pre>
+<ul>
+<li><code>enable_managed_spot_training=True</code> asks for Spot capacity.</li>
+<li><code>max_wait_time_in_seconds</code> is the total time you're willing to wait, including waiting for capacity; it must be at least the maximum run time.</li>
+<li>The checkpoint configuration syncs the container's <code>/opt/ml/checkpoints</code> folder with S3. Your training code saves there every epoch and, at start-up, loads the latest checkpoint if one exists. Most frameworks make this a few lines.</li>
+</ul>
+<p>When the job finishes, the console shows both “training time” and “billable time”, and the saving as a percentage. For anything longer than a few minutes, Spot should be your default.</p>
+
+<h2 id="hyperparameter-tuning">Hyperparameter tuning</h2>
+<p>Should <code>max_depth</code> be 3 or 8? Should the learning rate be 0.05 or 0.3? Rather than guessing, SageMaker AI's <strong>automatic model tuning</strong> runs many training jobs with different hyperparameters, using Bayesian optimisation to choose promising combinations, and reports the best by a metric you name (such as <code>validation:auc</code>). You set the ranges, the number of jobs, and how many run in parallel. Each is an ordinary training job, so the cost is the sum of the jobs: keep the total small (say 10–20 jobs on small instances) while learning.</p>
+
+<h2 id="jumpstart-don-t-start-from-scratch">JumpStart: don't start from scratch</h2>
+<p>Training a large neural network from scratch takes data and compute few people have. Usually you start from a <strong>pre-trained model</strong> and either use it directly or <strong>fine-tune</strong> it on your own examples. <strong>SageMaker JumpStart</strong>, in SageMaker Studio, is a catalogue of hundreds of open models (text, image, speech, and open-weight LLMs from several providers), each with a model card, licence and ready-made deploy and fine-tune settings.</p>
+<ol class="steps">
+<li>In Studio, open <span class="ui">JumpStart</span> (or <span class="ui">Models</span>) and browse or search, for example for a small text-classification or embedding model.</li>
+<li>Read the model card: licence, intended use, and the default instance type. Some models require you to accept an end-user licence agreement first.</li>
+<li>Choose <span class="ui">Deploy</span> to create a real-time endpoint with sensible defaults, or <span class="ui">Train</span>/<span class="ui">Fine-tune</span> to point it at your data in S3 (each model documents the expected format).</li>
+<li>Test the endpoint from the generated sample notebook, then <strong>delete the endpoint</strong> when done.</li>
+</ol>
+<div class="warn"><strong>Open LLMs on endpoints are expensive</strong><p>Deploying an open-weight language model from JumpStart usually creates a real-time GPU endpoint costing from about a dollar to tens of dollars <em>per hour</em>, billed until you delete it. If you just want to use an LLM, Amazon Bedrock (Part V) charges per token with nothing to keep running. Self-host on SageMaker AI when you need a model Bedrock doesn't offer, full control, or very high steady volume.</p></div>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<ul>
+<li><strong>Measure before scaling.</strong> Check GPU utilisation in the job's CloudWatch metrics; a GPU at 20% means the bottleneck is elsewhere (often data loading), and a bigger GPU won't help.</li>
+<li><strong>Distributed training</strong> across many GPUs and machines is possible (<code>instance_count</code> greater than 1 and a <code>distributed</code> setting on <code>ModelTrainer</code>), but it adds complexity. Use the biggest single machine that fits before going multi-node.</li>
+<li><strong>Warm pools</strong> (<code>keep_alive_period_in_seconds</code> in <code>Compute</code>) keep the instance alive briefly after a job so the next one starts in seconds; you pay for the kept-alive time. Useful when iterating quickly.</li>
+<li><strong>Read licences</strong> of pre-trained models before using them in a product.</li>
+</ul>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>A Spot training job of 3 hours costs $9 at on-demand prices and saved 70%. What did it cost, and what's the risk you accepted?</summary><div><p>About $2.70. The risk is interruption: the job may take longer than 3 hours of wall-clock time while it waits for capacity, and without checkpoints an interruption would restart training from the beginning. Setting a sensible <code>max_wait_time_in_seconds</code> bounds the waiting.</p></div></details>
+<details class="ex"><summary>Your PyTorch job on <code>ml.g5.2xlarge</code> fails instantly with ResourceLimitExceeded. Your colleague says “use a bigger instance”. What do you actually do?</summary><div><p>Request a quota increase for <code>ml.g5.2xlarge for training job usage</code> (or for spot training job usage, if you're using Spot) in Service Quotas. The error is about the account's limit, not the instance's power; a bigger instance would hit its own zero quota.</p></div></details>
+<details class="ex"><summary>You want a chatbot for your website. Compare deploying an open LLM from JumpStart with calling a model through Bedrock.</summary><div><p>JumpStart: you run a GPU endpoint, paying by the hour whether or not anyone chats, and manage scaling yourself; you get full control and can host any compatible open model. Bedrock: no infrastructure, pay per token, scales automatically, many models available. For a typical website chatbot, Bedrock is far cheaper and simpler.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 21 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="deploying-models.html"><small>← Lesson 20</small>Deploying a Model for Predictions</a><a class="next" href="bedrock-basics.html"><small>Lesson 22 →</small>Amazon Bedrock: Calling LLMs from Your Code</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

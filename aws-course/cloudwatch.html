@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Watching Your Systems: CloudWatch and CloudTrail — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="When something breaks, the first question is what happened. CloudWatch collects your apps&#x27; logs and metrics and can alarm when numbers cross a line; CloudTrail records every API call made in your account. Learn to find logs, read metrics, set an alarm, and answer “who deleted that?”.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:38%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a class="current" data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="cloudwatch">
+<div class="crumb"><a href="index.html#core" style="color:inherit;text-decoration:none">Part II · Core Building Blocks</a> <span class="lnum">Lesson 10 of 26</span></div>
+<h1>Watching Your Systems: CloudWatch and CloudTrail</h1>
+<p class="lede">When something breaks, the first question is what happened. CloudWatch collects your apps' logs and metrics and can alarm when numbers cross a line; CloudTrail records every API call made in your account. Learn to find logs, read metrics, set an alarm, and answer “who deleted that?”.</p>
+<div class="meta">About 5 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Find and search application logs in CloudWatch Logs</li><li>Read the built-in metrics for a service and build a simple dashboard</li><li>Create an alarm that emails you</li><li>Set log retention so logs don't cost money forever</li><li>Use CloudTrail to see who did what in your account</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#two-different-questions">Two different questions</a></li><li><a href="#cloudwatch-logs">CloudWatch Logs</a></li><li><a href="#metrics">Metrics</a></li><li><a href="#alarms">Alarms</a></li><li><a href="#cloudtrail-the-account-s-history">CloudTrail: the account's history</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="two-different-questions">Two different questions</h2>
+<ul>
+<li><strong>“What is my app doing?”</strong> is answered by <strong>Amazon CloudWatch</strong>: logs your code prints, metrics such as CPU usage and request counts, and alarms on those metrics.</li>
+<li><strong>“What has anyone done to my account?”</strong> is answered by <strong>AWS CloudTrail</strong>: a record of API calls (who launched that instance, who changed that security group, from what IP address, when).</li>
+</ul>
+
+<h2 id="cloudwatch-logs">CloudWatch Logs</h2>
+<p>Logs are organised in two levels:</p>
+<ul>
+<li>A <strong>log group</strong> per application or function, such as <code>/aws/lambda/my-function</code>.</li>
+<li>Inside it, <strong>log streams</strong>, usually one per running copy (one per Lambda instance, one per container).</li>
+</ul>
+<p>Many services send logs automatically: Lambda (anything your function prints, lesson 14), ECS containers (lesson 13), SageMaker training jobs (lesson 19), API Gateway if you turn it on. For EC2, you install the CloudWatch agent to ship log files.</p>
+
+<h3>Step by step: search logs</h3>
+<ol class="steps">
+<li>Open <strong>CloudWatch</strong> → <span class="ui">Logs → Log groups</span>. Pick a group (you'll have some after lesson 14).</li>
+<li>Choose <span class="ui">Search log group</span> to search all streams at once. Type a word like <code>ERROR</code>, or a phrase in quotes.</li>
+<li>For more powerful questions, use <span class="ui">Logs Insights</span>: select the log group and run a query such as:
+<pre><code>fields @timestamp, @message
+| filter @message like /ERROR/
+| sort @timestamp desc
+| limit 20</code></pre>
+Logs Insights charges per GB scanned, so narrow the time range for big log groups.</li>
+</ol>
+<p>From the terminal, <code>aws logs tail /aws/lambda/my-function --follow</code> streams new log lines as they arrive, which is very handy while testing.</p>
+
+<div class="warn"><strong>Set log retention</strong><p>By default, most log groups keep logs <em>forever</em>, and you pay for storage every month (about $0.03 per GB-month, after paying ~$0.50 per GB to ingest them). For each log group, choose <span class="ui">Actions → Edit retention setting</span> and pick something like 2 weeks or 1 month for experiments.</p></div>
+
+<h3>Writing useful logs</h3>
+<p>Your code's logs are only as good as what you print. A few habits make them far more useful:</p>
+<ul>
+<li>Log one line per event, with context: <code>order_id=123 status=paid amount=19.99</code> or, better, a JSON object, which Logs Insights can filter field by field.</li>
+<li>Log errors with the exception and stack trace.</li>
+<li>Never log secrets, passwords, tokens or full personal data.</li>
+</ul>
+
+<h2 id="metrics">Metrics</h2>
+<p>A <strong>metric</strong> is a number over time: an EC2 instance's <code>CPUUtilization</code>, a Lambda function's <code>Invocations</code>, <code>Errors</code> and <code>Duration</code>, a load balancer's request count. AWS services publish basic metrics automatically and free, usually every 1 or 5 minutes. They're grouped by <strong>namespace</strong> (<code>AWS/EC2</code>, <code>AWS/Lambda</code>…) and <strong>dimensions</strong> (which instance, which function).</p>
+<ol class="steps">
+<li>CloudWatch → <span class="ui">Metrics → All metrics</span>. Browse a namespace, tick a metric, and it's drawn on the graph above.</li>
+<li>Change the statistic (Average, Maximum, Sum) and period (1 minute, 5 minutes) in the <span class="ui">Graphed metrics</span> tab.</li>
+<li>To keep a set of graphs, <span class="ui">Actions → Add to dashboard</span>. A few dashboards are free; beyond that each costs a few dollars a month.</li>
+</ol>
+<p>Most service consoles also have a <span class="ui">Monitoring</span> tab showing that resource's key metrics, which is often the quickest place to look.</p>
+<p>Your code can publish its own metrics too (orders per minute, queue length). The simplest way is to print a log line in a special JSON format (CloudWatch “embedded metric format”), which CloudWatch turns into a metric automatically.</p>
+
+<h2 id="alarms">Alarms</h2>
+<p>An <strong>alarm</strong> watches one metric and changes state when it crosses a threshold for a number of periods. It can then send a notification through <strong>Amazon SNS</strong> (Simple Notification Service), which can email you, or take an action such as stopping an instance.</p>
+<ol class="steps">
+<li>CloudWatch → <span class="ui">Alarms → Create alarm → Select metric</span>. For example: <code>AWS/Lambda</code> → By Function Name → your function → <code>Errors</code>.</li>
+<li>Statistic <span class="ui">Sum</span>, period 5 minutes. Condition: greater than or equal to 1.</li>
+<li>Notification: <span class="ui">Create new topic</span>, enter your email. AWS sends a confirmation email; click the link in it or you won't receive alarms.</li>
+<li>Name the alarm (<code>my-function-errors</code>) and create it.</li>
+</ol>
+<p>Ten standard alarms are free each month, which is plenty while learning. Good first alarms: errors on a Lambda function, 5xx responses on a load balancer, high CPU on an instance, and a billing alarm if you prefer that to AWS Budgets.</p>
+
+<h2 id="cloudtrail-the-account-s-history">CloudTrail: the account's history</h2>
+<p>CloudTrail is on by default. Open the <strong>CloudTrail</strong> console → <span class="ui">Event history</span> to see 90 days of management events (actions that create, change or delete things) in the current region, free. Filter by event name (<code>TerminateInstances</code>), user name, or resource name.</p>
+<p>Each event shows who made the call (user or role), when, from which IP address, with what parameters, and whether it succeeded. If something disappears, or a strange resource appears, this is where you look.</p>
+<p>For longer retention, create a <strong>trail</strong> that writes events from all regions to an S3 bucket. The first trail's management events are free (you pay only for S3 storage). That's worth doing for any account that matters.</p>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<ul>
+<li><strong>Logs cost money at volume.</strong> Ingestion is the main cost. Don't log every request's full body in a busy app, and set retention on every log group.</li>
+<li><strong>Metrics have delay and resolution.</strong> Standard metrics arrive every 1–5 minutes; an alarm on a 5-minute period can't react faster than that.</li>
+<li><strong>Alarms need confirmed SNS subscriptions.</strong> “Pending confirmation” means no emails.</li>
+<li><strong>Region again:</strong> logs, metrics and CloudTrail Event history are per region. Look in the region where the resource lives.</li>
+</ul>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Write a Logs Insights query that counts log lines containing “ERROR” in 5-minute buckets.</summary><div><p><code>filter @message like /ERROR/ | stats count(*) by bin(5m)</code>. Logs Insights can show the result as a chart.</p></div></details>
+<details class="ex"><summary>Your EC2 instance was terminated overnight and nobody admits to it. How do you find out who or what did it?</summary><div><p>CloudTrail → Event history in the instance's region, filter Event name = <code>TerminateInstances</code> (or Resource name = the instance ID). The event shows the identity that called it, the time and source IP. It might turn out to be an automated process, such as an Auto Scaling group or a scheduled script running under a role.</p></div></details>
+<details class="ex"><summary>You set up an alarm with an SNS email notification, the alarm fired, but no email arrived. What's the most likely reason?</summary><div><p>The SNS email subscription was never confirmed. Check the topic's Subscriptions tab in the SNS console; if the status is “Pending confirmation”, request a new confirmation email and click the link.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 10 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="databases.html"><small>← Lesson 9</small>Databases: RDS and DynamoDB</a><a class="next" href="static-site.html"><small>Lesson 11 →</small>Deploying a Static Website</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

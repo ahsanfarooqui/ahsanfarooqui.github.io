@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19. Training a Model with SageMaker AI — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="Train a real classifier on AWS. Prepare a dataset and put it in S3, run a training job with SageMaker AI&#x27;s built-in XGBoost algorithm, then run your own scikit-learn script the same way. Learn where data goes in, where the model comes out, and how to read a job&#x27;s logs and metrics.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:73%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a class="current" data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="training-jobs">
+<div class="crumb"><a href="index.html#ml" style="color:inherit;text-decoration:none">Part IV · Machine Learning with SageMaker AI</a> <span class="lnum">Lesson 19 of 26</span></div>
+<h1>Training a Model with SageMaker AI</h1>
+<p class="lede">Train a real classifier on AWS. Prepare a dataset and put it in S3, run a training job with SageMaker AI's built-in XGBoost algorithm, then run your own scikit-learn script the same way. Learn where data goes in, where the model comes out, and how to read a job's logs and metrics.</p>
+<div class="meta">About 14 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Prepare and upload a dataset in the format a training job expects</li><li>Launch a training job with the built-in XGBoost algorithm using ModelTrainer</li><li>Run your own training script on SageMaker AI (script mode)</li><li>Explain input channels, hyperparameters and the model artifact</li><li>Find a job's logs, metrics and cost-relevant settings</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#the-problem">The problem</a></li><li><a href="#how-a-training-job-works">How a training job works</a></li><li><a href="#step-by-step-prepare-the-data">Step by step: prepare the data</a></li><li><a href="#step-by-step-train-with-built-in-xgboost">Step by step: train with built-in XGBoost</a></li><li><a href="#your-own-code-script-mode">Your own code: script mode</a></li><li><a href="#reading-the-results">Reading the results</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#clean-up">Clean up</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="the-problem">The problem</h2>
+<p>We'll use a small, well-known medical dataset that ships with scikit-learn: 569 breast tumour samples, each described by 30 measurements from a microscope image, labelled malignant (0) or benign (1). The task is <strong>binary classification</strong>: predict the label from the measurements. It's small enough to train in seconds, so the lessons are about the workflow, not the waiting, and the same workflow scales to datasets millions of times larger.</p>
+
+<h2 id="how-a-training-job-works">How a training job works</h2>
+<figure class="diagram">
+<svg viewBox="0 0 680 230" role="img" aria-label="Training job reads channels from S3, runs a container, writes model.tar.gz to S3">
+  <rect x="20" y="40" width="150" height="150" rx="12" class="bls"/><text x="95" y="64" class="c b">S3: your data</text>
+  <rect x="40" y="80" width="110" height="34" rx="6" class="fl"/><text x="95" y="102" class="c sm">train/</text>
+  <rect x="40" y="128" width="110" height="34" rx="6" class="fl"/><text x="95" y="150" class="c sm">validation/</text>
+  <rect x="240" y="30" width="200" height="170" rx="12" class="acs"/><text x="340" y="54" class="c">Training job</text>
+  <text x="340" y="80" class="c sm">ml.m5.large, started for you</text>
+  <rect x="260" y="92" width="160" height="40" rx="6" class="fl"/><text x="340" y="117" class="c sm">container + your code</text>
+  <text x="340" y="152" class="c sm mu">/opt/ml/input/data/train</text>
+  <text x="340" y="170" class="c sm mu">/opt/ml/model → saved</text>
+  <rect x="510" y="70" width="150" height="80" rx="12" class="bls"/><text x="585" y="100" class="c b">S3: output</text><text x="585" y="122" class="c sm">model.tar.gz</text>
+  <path d="M150 97 H240 M150 145 H240" class="ac"/><path d="M440 110 H510" class="ac"/>
+  <text x="340" y="222" class="c sm mu">logs and metrics → CloudWatch; machines shut down when the job ends</text>
+</svg>
+<figcaption><b>Anatomy of a training job.</b> Each <em>input channel</em> (an S3 prefix) is copied into the container. Whatever the code saves in <code>/opt/ml/model</code> is packed into <code>model.tar.gz</code> and uploaded to S3. You pay for the machine only from start to finish of the job.</figcaption>
+</figure>
+<p>Every job needs: a <strong>container image</strong> with the training software, optionally <strong>your code</strong>, <strong>input channels</strong> (named S3 locations), <strong>hyperparameters</strong> (settings for the algorithm), a <strong>compute</strong> choice (instance type and count), the <strong>execution role</strong>, and a <strong>stopping condition</strong> (a maximum run time, so a runaway job can't bill forever).</p>
+
+<h2 id="step-by-step-prepare-the-data">Step by step: prepare the data</h2>
+<p>Run this in your Studio notebook (or on your laptop). It splits the data 70/15/15 into training, validation and test sets and uploads them. Change <code>BUCKET</code> to your bucket.</p>
+<pre class="file" data-file="prepare_data.py"><code><span class="cm"># prepare_data.py - make train/validation/test CSVs and upload them to S3</span>
+import boto3
+import pandas as pd
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+
+BUCKET = "yourname-cloud-course-2026"   <span class="cm"># your bucket from lesson 6</span>
+PREFIX = "ml/breast-cancer"
+
+<span class="cm"># 569 tumour measurements (30 numeric features), label 1 = benign, 0 = malignant</span>
+X, y = load_breast_cancer(return_X_y=True, as_frame=True)
+df = pd.concat([y.rename("label"), X], axis=1)          <span class="cm"># label must be the FIRST column</span>
+
+train, rest = train_test_split(df, test_size=0.3, random_state=42, stratify=df["label"])
+validation, test = train_test_split(rest, test_size=0.5, random_state=42, stratify=rest["label"])
+
+for name, part in [("train", train), ("validation", validation), ("test", test)]:
+    part.to_csv(f"{name}.csv", header=False, index=False)  <span class="cm"># built-in XGBoost wants no header</span>
+    print(f"{name:&lt;10} {len(part):&gt;4} rows")
+
+s3 = boto3.client("s3")
+for name in ["train", "validation", "test"]:
+    s3.upload_file(f"{name}.csv", BUCKET, f"{PREFIX}/{name}/{name}.csv")
+print(f"Uploaded to s3://{BUCKET}/{PREFIX}/")</code></pre>
+<pre class="out">train       398 rows
+validation   85 rows
+test         86 rows
+Uploaded to s3://yourname-cloud-course-2026/ml/breast-cancer/</pre>
+<p>The built-in XGBoost algorithm expects CSV files with <strong>no header</strong> and the <strong>label in the first column</strong>; that's why the script reorders columns. Every algorithm documents its expected format, and most failed first jobs are a format mismatch.</p>
+<p>We keep the test set aside and never show it to training, so that lesson 20 can measure the deployed model honestly.</p>
+
+<h2 id="step-by-step-train-with-built-in-xgboost">Step by step: train with built-in XGBoost</h2>
+<p><strong>XGBoost</strong> (gradient-boosted decision trees) is one of the most effective algorithms for tabular data. SageMaker AI provides it as a ready-made container: you supply data and hyperparameters, no training code at all. Set <code>ROLE</code> to your execution role's ARN (lesson 18):</p>
+<pre class="file" data-file="train_xgboost.py"><code><span class="cm"># train_xgboost.py - train with SageMaker AI's built-in XGBoost (SageMaker Python SDK v3)</span>
+from sagemaker.core import image_uris
+from sagemaker.train import ModelTrainer
+from sagemaker.train.configs import Compute, InputData, StoppingCondition
+
+BUCKET = "yourname-cloud-course-2026"
+PREFIX = "ml/breast-cancer"
+ROLE = "arn:aws:iam::123456789012:role/service-role/AmazonSageMaker-ExecutionRole-XXXX"
+REGION = "us-east-1"
+
+trainer = ModelTrainer(
+    training_image=image_uris.retrieve(framework="xgboost", region=REGION, version="1.7-1"),
+    role=ROLE,
+    base_job_name="breast-cancer-xgb",
+    compute=Compute(instance_type="ml.m5.large", instance_count=1),
+    stopping_condition=StoppingCondition(max_runtime_in_seconds=1800),  <span class="cm"># safety limit</span>
+    hyperparameters={
+        "objective": "binary:logistic",   <span class="cm"># predict a probability between 0 and 1</span>
+        "eval_metric": "auc",
+        "num_round": 100,
+        "max_depth": 4,
+        "eta": 0.2,
+    },
+)
+
+trainer.train(input_data_config=[
+    InputData(channel_name="train", data_source=f"s3://{BUCKET}/{PREFIX}/train/",
+              content_type="text/csv"),
+    InputData(channel_name="validation", data_source=f"s3://{BUCKET}/{PREFIX}/validation/",
+              content_type="text/csv"),
+])  <span class="cm"># waits, streaming the job's logs to your terminal</span>
+
+job = trainer.latest_training_job
+print("Job:", job.training_job_name)
+print("Model:", job.model_artifacts.s3_model_artifacts)</code></pre>
+<p><code>ModelTrainer</code> is the training class in version 3 of the SageMaker Python SDK (older tutorials use “Estimator” classes from version 2, which no longer exist). <code>image_uris.retrieve</code> looks up the address of AWS's XGBoost container for your region. Run the script and you'll see the job's log in your terminal, including XGBoost's report for each round of training:</p>
+<pre class="out">[0]#011train-auc:0.98…#011validation-auc:0.97…
+…
+[99]#011train-auc:1.00000#011validation-auc:0.99…
+Job: breast-cancer-xgb-2026-12-16-14-02-11-123
+Model: s3://sagemaker-us-east-1-123456789012/breast-cancer-xgb/…/output/model.tar.gz</pre>
+<p>(<code>#011</code> is how a tab character appears in these logs. Your exact numbers will differ.) The validation AUC, a measure of how well the model separates the two classes where 1.0 is perfect, should be around 0.99: an excellent model for this easy dataset. The job takes three or four minutes in total, most of it starting the machine and downloading the container; training itself takes seconds.</p>
+<p>In the console, <span class="ui">SageMaker AI → Training → Training jobs</span> lists the job with its status, duration, billable seconds, hyperparameters, input and output locations, and a link to its CloudWatch logs.</p>
+
+<h2 id="your-own-code-script-mode">Your own code: script mode</h2>
+<p>Built-in algorithms are convenient, but usually you'll want to train with your own code: a scikit-learn pipeline, a PyTorch network, anything. In <strong>script mode</strong>, you write an ordinary Python training script, and SageMaker runs it inside a framework container (scikit-learn, PyTorch, TensorFlow, Hugging Face…) that already has the libraries installed.</p>
+<p>The script must follow three conventions, which the comments point out: read hyperparameters from command-line options, read data from the channel folders (given in <code>SM_CHANNEL_*</code> environment variables), and save the model in <code>SM_MODEL_DIR</code>.</p>
+<pre class="file" data-file="sk_train.py"><code><span class="cm"># sk_train.py - YOUR training script; SageMaker runs it inside the job's container</span>
+import argparse
+import json
+import os
+
+import joblib
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--n_estimators", type=int, default=100)   <span class="cm"># hyperparameters arrive</span>
+parser.add_argument("--max_depth", type=int, default=None)     <span class="cm"># as command-line options</span>
+args = parser.parse_args()
+
+<span class="cm"># SageMaker downloads each input channel to /opt/ml/input/data/&lt;channel&gt;</span>
+<span class="cm"># and uploads whatever you save in /opt/ml/model when the job ends.</span>
+train_dir = os.environ.get("SM_CHANNEL_TRAIN", "data/train")
+val_dir = os.environ.get("SM_CHANNEL_VALIDATION", "data/validation")
+model_dir = os.environ.get("SM_MODEL_DIR", "model")
+
+train = pd.read_csv(os.path.join(train_dir, "train.csv"), header=None)
+val = pd.read_csv(os.path.join(val_dir, "validation.csv"), header=None)
+X_train, y_train = train.iloc[:, 1:], train.iloc[:, 0]
+X_val, y_val = val.iloc[:, 1:], val.iloc[:, 0]
+
+model = RandomForestClassifier(n_estimators=args.n_estimators, max_depth=args.max_depth,
+                               random_state=0)
+model.fit(X_train, y_train)
+acc = accuracy_score(y_val, model.predict(X_val))
+print(f"validation_accuracy={acc:.4f}")          <span class="cm"># appears in CloudWatch Logs</span>
+
+os.makedirs(model_dir, exist_ok=True)
+joblib.dump(model, os.path.join(model_dir, "model.joblib"))
+with open(os.path.join(model_dir, "metrics.json"), "w") as f:
+    json.dump({"validation_accuracy": acc}, f)</code></pre>
+<p>Because of the fallbacks in <code>os.environ.get(…)</code>, you can run the same script on your own computer first, with local folders, which is the fastest way to find bugs:</p>
+<pre><code>python sk_train.py --n_estimators 300 --max_depth 6</code></pre>
+<pre class="out">validation_accuracy=0.9882</pre>
+<p>Then put it in a folder named <code>src/</code> and launch it as a job:</p>
+<pre class="file" data-file="train_sklearn.py"><code><span class="cm"># train_sklearn.py - run sk_train.py as a SageMaker training job ("script mode")</span>
+from sagemaker.core import image_uris
+from sagemaker.train import ModelTrainer
+from sagemaker.train.configs import Compute, InputData, SourceCode, StoppingCondition
+
+BUCKET = "yourname-cloud-course-2026"
+PREFIX = "ml/breast-cancer"
+ROLE = "arn:aws:iam::123456789012:role/service-role/AmazonSageMaker-ExecutionRole-XXXX"
+
+trainer = ModelTrainer(
+    <span class="cm"># AWS's ready-made scikit-learn container; your script runs inside it</span>
+    training_image=image_uris.retrieve(framework="sklearn", region="us-east-1",
+                                       version="1.4-2"),
+    source_code=SourceCode(source_dir="src", entry_script="sk_train.py"),
+    role=ROLE,
+    base_job_name="breast-cancer-rf",
+    compute=Compute(instance_type="ml.m5.large", instance_count=1),
+    stopping_condition=StoppingCondition(max_runtime_in_seconds=1800),
+    hyperparameters={"n_estimators": 300, "max_depth": 6},
+)
+trainer.train(input_data_config=[
+    InputData(channel_name="train", data_source=f"s3://{BUCKET}/{PREFIX}/train/"),
+    InputData(channel_name="validation", data_source=f"s3://{BUCKET}/{PREFIX}/validation/"),
+])
+print(trainer.latest_training_job.model_artifacts.s3_model_artifacts)</code></pre>
+<p><code>SourceCode</code> tells the SDK to upload the <code>src/</code> folder and run <code>sk_train.py</code>. If your script needs extra packages, list them in <code>src/requirements.txt</code> and add <code>requirements="requirements.txt"</code> to <code>SourceCode</code>. The hyperparameters dictionary arrives in the script as <code>--n_estimators 300 --max_depth 6</code>.</p>
+
+<h2 id="reading-the-results">Reading the results</h2>
+<ul>
+<li><strong>Logs</strong>: everything the script prints is in CloudWatch Logs, log group <code>/aws/sagemaker/TrainingJobs</code>, one stream per job instance. Errors (a typo, a missing file) appear here, and in the job's “Failure reason”.</li>
+<li><strong>The model artifact</strong>: download <code>model.tar.gz</code> from S3 and extract it to see what was saved (<code>model.joblib</code> and <code>metrics.json</code> for the script-mode job).</li>
+<li><strong>Metrics in the console</strong>: built-in algorithms publish metrics such as <code>validation:auc</code> to CloudWatch automatically. For your own scripts, <code>ModelTrainer.with_metric_definitions</code> takes regular expressions that pull numbers like <code>validation_accuracy=0.9882</code> out of the logs.</li>
+</ul>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<div class="cost"><strong>Cost</strong><p>You pay for the instance per second from when it starts until the job ends, plus storage. An <code>ml.m5.large</code> costs roughly $0.12 an hour, so this lesson's jobs cost a cent or two each. Always set <code>max_runtime_in_seconds</code>: a bug that makes training loop forever then costs at most that long.</p></div>
+<ul>
+<li><strong>Test locally first.</strong> Each job takes minutes to start; a bug found on your laptop takes seconds.</li>
+<li><strong>Keep test data out of training.</strong> Validation guides your choices; the test set gives the final, honest score.</li>
+<li><strong>Record what you did.</strong> Each job already records image, hyperparameters and data paths. Use descriptive <code>base_job_name</code>s and keep your scripts in Git.</li>
+<li><strong>Bigger data</strong>: for many gigabytes, use <code>FastFile</code> input mode (streams from S3 instead of copying first) and formats like Parquet.</li>
+</ul>
+
+<h2 id="clean-up">Clean up</h2>
+<p>Finished training jobs cost nothing. Their outputs in S3 cost a little storage; keep <code>model.tar.gz</code> for lesson 20. Stop your JupyterLab space when you're done.</p>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Your first XGBoost job fails with an error about the label or number of columns. What's the likely cause?</summary><div><p>The CSV doesn't match what built-in XGBoost expects: a header row, or the label not in the first column. Check the first line of the uploaded file: it should start with 0 or 1 and contain only numbers.</p></div></details>
+<details class="ex"><summary>Train the XGBoost model again with <code>max_depth</code> 2 and <code>num_round</code> 50. What do you expect to happen to validation AUC, and why might you prefer the smaller model anyway?</summary><div><p>Validation AUC will probably stay very close (this dataset is easy), perhaps slightly lower. A smaller model is faster to train and serve and is less likely to overfit. When two models score about the same on validation data, prefer the simpler one.</p></div></details>
+<details class="ex"><summary>In <code>sk_train.py</code>, why does the script read <code>SM_MODEL_DIR</code> instead of just writing to <code>/opt/ml/model</code>?</summary><div><p>Both work inside the job, but reading the environment variable (with a local fallback) lets the same script run unchanged on your laptop, in a local test, and in any SageMaker container, which is the main point of script mode.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 19 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="sagemaker-setup.html"><small>← Lesson 18</small>Machine Learning on AWS: Getting Set Up</a><a class="next" href="deploying-models.html"><small>Lesson 20 →</small>Deploying a Model for Predictions</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

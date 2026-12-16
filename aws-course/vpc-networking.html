@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8. Networking Basics: VPCs and Security Groups — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="Every server and database lives inside a VPC, your private network in AWS. Learn just enough networking to understand subnets, public versus private, internet and NAT gateways, and security groups, so you can open exactly the doors you need and recognise the expensive ones.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:31%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a class="current" data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="vpc-networking">
+<div class="crumb"><a href="index.html#core" style="color:inherit;text-decoration:none">Part II · Core Building Blocks</a> <span class="lnum">Lesson 8 of 26</span></div>
+<h1>Networking Basics: VPCs and Security Groups</h1>
+<p class="lede">Every server and database lives inside a VPC, your private network in AWS. Learn just enough networking to understand subnets, public versus private, internet and NAT gateways, and security groups, so you can open exactly the doors you need and recognise the expensive ones.</p>
+<div class="meta">About 6 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Explain what a VPC, subnet, route table and internet gateway are</li><li>Tell a public subnet from a private one</li><li>Write security group rules that open only what is needed</li><li>Use security groups that reference other security groups</li><li>Know when you need a NAT gateway and what it costs</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#your-private-network">Your private network</a></li><li><a href="#the-parts">The parts</a></li><li><a href="#security-groups-the-firewall-you-ll-use-most">Security groups: the firewall you'll use most</a></li><li><a href="#step-by-step-look-at-your-default-vpc">Step by step: look at your default VPC</a></li><li><a href="#building-your-own-vpc-when-you-need-one">Building your own VPC (when you need one)</a></li><li><a href="#network-acls-briefly">Network ACLs, briefly</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="your-private-network">Your private network</h2>
+<p>A <strong>VPC</strong> (Virtual Private Cloud) is a private network inside AWS that belongs to your account, in one region. Servers, databases, load balancers and containers are all placed inside a VPC. Nothing gets in or out unless you allow it.</p>
+<p>Every account comes with a <strong>default VPC</strong> in each region, already set up so that instances you launch can reach the internet. That's what you used in lesson 7, and it's fine for this whole course. This lesson explains what's inside it, so that settings like “subnet” and “security group” stop being mysterious, and so you can design your own when you need to.</p>
+
+<h2 id="the-parts">The parts</h2>
+<ul>
+<li><strong>CIDR block.</strong> A VPC has a range of private IP addresses, written like <code>10.0.0.0/16</code>. The <code>/16</code> means the first 16 bits are fixed, leaving about 65,000 addresses. The default VPC uses <code>172.31.0.0/16</code>.</li>
+<li><strong>Subnets.</strong> The VPC is divided into subnets, each a smaller range (say <code>10.0.1.0/24</code>, 256 addresses) in <em>one</em> availability zone. To use several zones, you make a subnet in each.</li>
+<li><strong>Route tables.</strong> Each subnet has a route table: rules for where traffic goes. Every route table can reach the rest of the VPC.</li>
+<li><strong>Internet gateway.</strong> The VPC's door to the internet. A subnet whose route table sends <code>0.0.0.0/0</code> (“everything else”) to the internet gateway is a <strong>public subnet</strong>.</li>
+<li><strong>Private subnet.</strong> A subnet with no route to the internet gateway. Things in it can't be reached from the internet at all, which is where databases belong.</li>
+<li><strong>NAT gateway.</strong> Lets things in private subnets make <em>outgoing</em> connections to the internet (to download updates, say) without being reachable from it.</li>
+</ul>
+
+<figure class="diagram">
+<svg viewBox="0 0 680 330" role="img" aria-label="A VPC with public and private subnets in two availability zones">
+  <rect x="20" y="40" width="560" height="270" rx="14" class="bls"/>
+  <text x="36" y="64" class="b lg">VPC 10.0.0.0/16</text>
+  <rect x="40" y="80" width="250" height="215" rx="10" class="thin"/><text x="165" y="100" class="c sm mu">Availability zone a</text>
+  <rect x="310" y="80" width="250" height="215" rx="10" class="thin"/><text x="435" y="100" class="c sm mu">Availability zone b</text>
+  <rect x="55" y="110" width="220" height="80" rx="8" class="acs"/><text x="165" y="130" class="c sm">Public subnet 10.0.1.0/24</text>
+  <rect x="325" y="110" width="220" height="80" rx="8" class="acs"/><text x="435" y="130" class="c sm">Public subnet 10.0.2.0/24</text>
+  <rect x="55" y="205" width="220" height="80" rx="8" class="fl"/><text x="165" y="225" class="c sm">Private subnet 10.0.11.0/24</text>
+  <rect x="325" y="205" width="220" height="80" rx="8" class="fl"/><text x="435" y="225" class="c sm">Private subnet 10.0.12.0/24</text>
+  <rect x="75" y="142" width="80" height="34" rx="5" class="fl2"/><text x="115" y="164" class="c sm">web server</text>
+  <rect x="175" y="142" width="80" height="34" rx="5" class="fl2"/><text x="215" y="164" class="c sm">NAT gw</text>
+  <rect x="345" y="142" width="80" height="34" rx="5" class="fl2"/><text x="385" y="164" class="c sm">web server</text>
+  <rect x="75" y="238" width="80" height="34" rx="5" class="fl2"/><text x="115" y="260" class="c sm">database</text>
+  <rect x="345" y="238" width="80" height="34" rx="5" class="fl2"/><text x="385" y="260" class="c sm">standby DB</text>
+  <rect x="600" y="140" width="70" height="60" rx="8" class="fl"/><text x="635" y="166" class="c sm">Internet</text><text x="635" y="182" class="c sm">gateway</text>
+  <path d="M545 150 H600" class="ac"/>
+  <path d="M155 255 C 190 255, 215 220, 215 176" class="dash"/>
+  <text x="300" y="26" class="c sm">Internet ↔ public subnets via the internet gateway; private subnets go out only via NAT</text>
+</svg>
+<figcaption><b>A typical two-zone VPC.</b> Public subnets (orange) route to the internet gateway, so servers there can have public IPs. Private subnets (grey) can't be reached from the internet; the dashed line shows a database reaching out through the NAT gateway. The default VPC has only public subnets.</figcaption>
+</figure>
+
+<h2 id="security-groups-the-firewall-you-ll-use-most">Security groups: the firewall you'll use most</h2>
+<p>A <strong>security group</strong> is a firewall attached to a resource (an instance, a database, a load balancer). It has <strong>inbound rules</strong> (what may connect in) and <strong>outbound rules</strong> (what it may connect to). Each rule names a protocol, a port and a source.</p>
+<ul>
+<li>Everything not explicitly allowed inbound is blocked.</li>
+<li>By default all outbound traffic is allowed.</li>
+<li>Security groups are <strong>stateful</strong>: if a connection is allowed in, the replies are allowed out automatically, and vice versa.</li>
+</ul>
+<table class="nums">
+<tr><th>Rule</th><th>Meaning</th><th>Verdict</th></tr>
+<tr><td>HTTP 80 from 0.0.0.0/0</td><td>anyone may load the website</td><td>fine for a public web server</td></tr>
+<tr><td>HTTPS 443 from 0.0.0.0/0</td><td>anyone may load the website securely</td><td>fine for a public web server or load balancer</td></tr>
+<tr><td>SSH 22 from 203.0.113.7/32</td><td>only your IP address may SSH in</td><td>acceptable; Session Manager is better</td></tr>
+<tr><td>SSH 22 from 0.0.0.0/0</td><td>anyone may try to log in</td><td><strong>avoid</strong></td></tr>
+<tr><td>PostgreSQL 5432 from 0.0.0.0/0</td><td>anyone may try your database</td><td><strong>never</strong></td></tr>
+<tr><td>PostgreSQL 5432 from sg-web</td><td>only resources in the web servers' security group</td><td><strong>the right way</strong></td></tr>
+</table>
+<div class="key"><strong>Reference groups, not addresses</strong><p>A rule's source can be another security group. “Allow port 5432 from <code>web-sg</code>” means any resource that has <code>web-sg</code> attached can connect, whatever its IP address and however many there are. This is how you connect tiers of an application: load balancer → app servers → database, each only reachable from the one before it.</p></div>
+
+<h2 id="step-by-step-look-at-your-default-vpc">Step by step: look at your default VPC</h2>
+<ol class="steps">
+<li>Open the <strong>VPC</strong> console. Under <span class="ui">Your VPCs</span> you'll see one VPC marked Default, with CIDR <code>172.31.0.0/16</code>.</li>
+<li>Under <span class="ui">Subnets</span>, there's one per availability zone, each <code>/20</code> (4,096 addresses), with “Auto-assign public IPv4” set to Yes.</li>
+<li>Under <span class="ui">Route tables</span>, the main table has two routes: <code>172.31.0.0/16 → local</code> and <code>0.0.0.0/0 → igw-…</code>. That second route is what makes the subnets public.</li>
+<li>Under <span class="ui">Security groups</span>, find <code>web-sg</code> from lesson 7 and read its rules.</li>
+</ol>
+
+<h2 id="building-your-own-vpc-when-you-need-one">Building your own VPC (when you need one)</h2>
+<p>For production apps, people usually create their own VPC with public and private subnets. The VPC console's <span class="ui">Create VPC → VPC and more</span> wizard draws the whole design and creates it in one go. Two settings matter for your bill:</p>
+<div class="warn"><strong>NAT gateways cost money every hour</strong><p>The wizard can create a NAT gateway in one or in every availability zone. Each costs about $0.045 an hour (~$33 a month) plus a charge per GB processed, whether used or not. For learning, choose <span class="ui">NAT gateways: None</span>. If private resources only need to reach AWS services such as S3 or DynamoDB, a free <strong>gateway VPC endpoint</strong> (the wizard's “S3 Gateway” option) does that without NAT.</p></div>
+<p>When you're done with a custom VPC, delete it from the VPC console; it removes subnets, route tables and gateways with it. Delete any NAT gateway first, and release the Elastic IP it used.</p>
+
+<h2 id="network-acls-briefly">Network ACLs, briefly</h2>
+<p>Subnets also have <strong>network ACLs</strong>: stateless allow/deny lists on whole subnets. The default ACL allows everything, and most people leave it that way and do all their filtering with security groups. If you ever see traffic mysteriously blocked despite correct security groups, check whether someone changed the ACL.</p>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<ul>
+<li><strong>Databases go in private subnets</strong> with security groups that only allow the app's security group. Not reachable from the internet means not attackable from the internet.</li>
+<li><strong>Public IPv4 addresses cost money</strong> (~$3.60/month each) and are a finite resource. Use them only where something must be reached directly from the internet.</li>
+<li><strong>Don't overlap CIDR ranges</strong> between VPCs you might connect later (for example two VPCs both using <code>10.0.0.0/16</code> can't be peered).</li>
+<li><strong>VPC Flow Logs</strong> can record accepted and rejected connections to CloudWatch or S3: useful for debugging “why can't A reach B”.</li>
+</ul>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>What makes a subnet “public”? Is it a setting on the subnet?</summary><div><p>Its route table has a route for <code>0.0.0.0/0</code> to an internet gateway. There's no “public” checkbox. (The “auto-assign public IPv4” setting only decides whether instances get a public address by default; without the route, that address wouldn't work.)</p></div></details>
+<details class="ex"><summary>Design security groups for: a load balancer open to the internet on 443, app servers that only the load balancer can reach on port 8000, and a database only the app servers can reach on 5432.</summary><div><p><code>lb-sg</code>: inbound 443 from <code>0.0.0.0/0</code>. <code>app-sg</code>: inbound 8000 from <code>lb-sg</code>. <code>db-sg</code>: inbound 5432 from <code>app-sg</code>. No rule anywhere mentions an IP address except the public entry point.</p></div></details>
+<details class="ex"><summary>A server in a private subnet needs to download software updates from the internet. Give two options and their costs.</summary><div><p>(1) A NAT gateway in a public subnet, with the private subnet's route table sending <code>0.0.0.0/0</code> to it: ~$33/month plus per-GB charges. (2) Pre-build an AMI with the software installed, or fetch packages from an S3 bucket via a free gateway endpoint, so no internet access is needed at all. (Amazon Linux's own package repositories are hosted in S3, which is why the S3 gateway endpoint can be enough for <code>dnf update</code>.)</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 8 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="ec2.html"><small>← Lesson 7</small>EC2: Virtual Servers</a><a class="next" href="databases.html"><small>Lesson 9 →</small>Databases: RDS and DynamoDB</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

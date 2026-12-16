@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>26. Capstone: Putting It All Together — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="Combine the course into one project: a document-answering assistant with a static front end, a serverless API, a knowledge base, a guardrail, automatic deployments and cost controls. Then work through the checklists every AWS project needs (security, cost and cleanup) and see where to go next.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:100%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a class="current" data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="capstone">
+<div class="crumb"><a href="index.html#llm" style="color:inherit;text-decoration:none">Part V · LLMs with Amazon Bedrock</a> <span class="lnum">Lesson 26 of 26</span></div>
+<h1>Capstone: Putting It All Together</h1>
+<p class="lede">Combine the course into one project: a document-answering assistant with a static front end, a serverless API, a knowledge base, a guardrail, automatic deployments and cost controls. Then work through the checklists every AWS project needs (security, cost and cleanup) and see where to go next.</p>
+<div class="meta">About 13 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Design a small production-style app from services you know</li><li>Extend the chat API with retrieval and a guardrail</li><li>Review a project against a security checklist</li><li>Find and remove everything that costs money</li><li>Choose next steps and certifications</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#the-project-ask-the-handbook">The project: “Ask the Handbook”</a></li><li><a href="#step-by-step">Step by step</a></li><li><a href="#security-checklist">Security checklist</a></li><li><a href="#cost-and-cleanup-checklist">Cost and cleanup checklist</a></li><li><a href="#which-service-when-a-cheat-sheet">Which service when? A cheat sheet</a></li><li><a href="#where-to-go-next">Where to go next</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="the-project-ask-the-handbook">The project: “Ask the Handbook”</h2>
+<p>You'll build an assistant that answers questions about a set of documents (a staff handbook, a product manual, your course notes) with citations, on a public web page, protected against abuse and runaway bills. Every piece is something you've already done once; the capstone is about joining them.</p>
+<figure class="diagram">
+<svg viewBox="0 0 680 290" role="img" aria-label="Architecture of the capstone project">
+  <rect x="20" y="30" width="130" height="60" rx="10" class="fl"/><text x="85" y="56" class="c">GitHub repo</text><text x="85" y="74" class="c sm mu">code + template</text>
+  <rect x="200" y="30" width="150" height="60" rx="10" class="bls"/><text x="275" y="56" class="c">GitHub Actions</text><text x="275" y="74" class="c sm">OIDC → sam deploy</text>
+  <path d="M150 60 H200" class="ac"/>
+  <rect x="20" y="150" width="130" height="70" rx="10" class="fl"/><text x="85" y="180" class="c">web page</text><text x="85" y="198" class="c sm mu">Amplify Hosting</text>
+  <rect x="200" y="150" width="130" height="70" rx="10" class="acs"/><text x="265" y="180" class="c">HTTP API</text><text x="265" y="198" class="c sm">CORS, throttling</text>
+  <rect x="380" y="150" width="120" height="70" rx="10" class="bls"/><text x="440" y="180" class="c">Lambda</text><text x="440" y="198" class="c sm">chat_api.py</text>
+  <path d="M150 185 H200 M330 185 H380" class="ac"/>
+  <path d="M275 90 V120 H440 V150" class="ac"/>
+  <rect x="525" y="110" width="140" height="50" rx="10" class="fl"/><text x="595" y="140" class="c">Knowledge base</text>
+  <rect x="525" y="175" width="140" height="50" rx="10" class="fl"/><text x="595" y="205" class="c">Claude + guardrail</text>
+  <rect x="525" y="240" width="140" height="40" rx="10" class="fl"/><text x="595" y="265" class="c sm">S3 docs folder</text>
+  <path d="M500 170 L525 140 M500 195 H525 M665 260 H674 V135 H665" class="ac"/>
+  <text x="440" y="258" class="c sm mu">CloudWatch logs, alarms</text>
+  <text x="85" y="258" class="c sm mu">Budget alerts</text>
+</svg>
+<figcaption><b>The capstone architecture.</b> One SAM template holds the API, function and permissions. The knowledge base and guardrail are created once in the console (or added to the template later). Pushing to GitHub deploys everything.</figcaption>
+</figure>
+
+<h2 id="step-by-step">Step by step</h2>
+<ol class="steps">
+<li><strong>Safety first (lessons 2 and 5).</strong> Confirm MFA is on for the root user, you're working as your admin user via <code>aws login</code>, and a monthly budget with email alerts exists. Set it low, for example $10.</li>
+<li><strong>Documents and knowledge base (lesson 24).</strong> Upload your documents to <code>s3://YOUR-BUCKET/docs/</code>, create a knowledge base with <strong>S3 Vectors</strong>, sync, and test in the console. Note the knowledge base ID.</li>
+<li><strong>Guardrail (lesson 25).</strong> Create a guardrail with the prompt-attack filter, a denied topic for anything your assistant must not discuss, and PII masking. Publish version 1.</li>
+<li><strong>The API (lesson 23).</strong> Start from the chat API project. Change the function so it retrieves passages for the latest question and calls the model with the guardrail. The core of the change:
+<pre><code>agent_rt = boto3.client("bedrock-agent-runtime")
+KB_ID = os.environ["KB_ID"]
+
+def build_prompt(question):
+    results = agent_rt.retrieve(
+        knowledgeBaseId=KB_ID, retrievalQuery={"text": question},
+        retrievalConfiguration={"vectorSearchConfiguration": {"numberOfResults": 4}},
+    )["retrievalResults"]
+    sources = "\n".join(f'&lt;source id="{i}"&gt;{r["content"]["text"]}&lt;/source&gt;'
+                        for i, r in enumerate(results, 1))
+    return (f"Answer using only these sources and cite them like [1]. "
+            f"If they don't contain the answer, say so.\n{sources}\n\nQuestion: {question}")
+
+# in the handler: replace the last user message's text with build_prompt(that text),
+# and add guardrailConfig={"guardrailIdentifier": ..., "guardrailVersion": "1"} to converse()</code></pre>
+</li>
+<li><strong>Permissions.</strong> In the template, add <code>KB_ID</code> and the guardrail ID as parameters and environment variables, and give the function's role <code>bedrock:Retrieve</code> on the knowledge base ARN and <code>bedrock:ApplyGuardrail</code> on the guardrail ARN, in addition to <code>bedrock:InvokeModel</code>. Nothing else.</li>
+<li><strong>Infrastructure as code and CI/CD (lessons 16 and 17).</strong> Put the template and code in a GitHub repository. Adapt <code>deploy.yml</code> so that every push to <code>main</code> runs your tests, then <code>sam build</code> and <code>sam deploy</code> using an OIDC role. No access keys anywhere.</li>
+<li><strong>Front end (lessons 11 and 23).</strong> Point <code>chat.html</code> at the new API, deploy it with Amplify Hosting, and set the API's allowed origin to the page's address.</li>
+<li><strong>Monitoring (lesson 10).</strong> Add a CloudWatch alarm on the function's <code>Errors</code> metric and one on API <code>5xx</code> errors, both notifying your email through SNS. Use Logs Insights on the token logs to see what a typical question costs.</li>
+<li><strong>Test like a stranger.</strong> Ask questions that are answered in the documents, ones that aren't (does it say it doesn't know?), off-topic and hostile ones (does the guardrail fire?), and very long ones (do you get a 400?).</li>
+<li><strong>Optional extensions.</strong> A custom domain with HTTPS (lesson 15); sign-in with Amazon Cognito so only your colleagues can use it; storing conversations in DynamoDB (lesson 9); a tool that calls the SageMaker model from Part IV so the assistant can make predictions.</li>
+</ol>
+
+<h2 id="security-checklist">Security checklist</h2>
+<p>Go through this for every project, not just this one.</p>
+<table>
+<tr><th>Check</th><th>Why</th><th>Lesson</th></tr>
+<tr><td>Root user has MFA and is never used day to day</td><td>The root user can do anything, including close the account</td><td>2</td></tr>
+<tr><td>No long-lived access keys on laptops or in code; <code>aws login</code>, roles and OIDC instead</td><td>Leaked keys are the most common way AWS accounts are compromised</td><td>3, 4, 16</td></tr>
+<tr><td>Every function, instance and pipeline has its own role with only the permissions it uses</td><td>A bug or a compromise can then only do a little damage</td><td>3, 14</td></tr>
+<tr><td>S3 Block Public Access is on; sites are served through CloudFront or Amplify</td><td>Accidentally public buckets leak data</td><td>6, 11</td></tr>
+<tr><td>Security groups open only the ports needed, and SSH not to the world (prefer Session Manager)</td><td>Open ports get scanned within minutes</td><td>8, 12</td></tr>
+<tr><td>Databases are in private subnets and not publicly accessible</td><td>Only your app should reach them</td><td>9</td></tr>
+<tr><td>Secrets are in Secrets Manager or Parameter Store, never in code or Git</td><td>Git history keeps secrets forever</td><td>9, 16</td></tr>
+<tr><td>Public APIs have throttling, input limits and a concurrency cap; LLM apps also have a guardrail and <code>maxTokens</code></td><td>An open endpoint is an open wallet</td><td>14, 23, 25</td></tr>
+<tr><td>Model output is shown as text, not inserted as HTML; tool arguments are validated</td><td>Models can be manipulated into producing malicious content</td><td>23, 25</td></tr>
+<tr><td>CloudTrail is on (it is by default for 90 days) and budget alerts reach a monitored inbox</td><td>You'll know who did what, and notice problems quickly</td><td>5, 10</td></tr>
+</table>
+
+<h2 id="cost-and-cleanup-checklist">Cost and cleanup checklist</h2>
+<p>When you finish an experiment, remove it, then verify. This script checks the usual suspects in a region:</p>
+<pre class="file" data-file="leftovers.py"><code><span class="cm"># leftovers.py - list things that commonly keep costing money after a tutorial</span>
+<span class="cm"># Usage: python leftovers.py            (checks us-east-1)</span>
+<span class="cm">#        python leftovers.py eu-west-2  (checks another region)</span>
+import sys
+
+import boto3
+from botocore.exceptions import ClientError
+
+region = sys.argv[1] if len(sys.argv) &gt; 1 else "us-east-1"
+found = 0
+
+def report(service, items):
+    global found
+    for item in items:
+        print(f"  {service:22} {item}")
+        found += 1
+
+def check(name, fn):
+    try:
+        fn()
+    except ClientError as e:
+        print(f"  {name:22} (could not check: {e.response['Error']['Code']})")
+
+def ec2():
+    c = boto3.client("ec2", region_name=region)
+    for r in c.describe_instances(Filters=[{"Name": "instance-state-name",
+                                            "Values": ["pending", "running", "stopped"]}])["Reservations"]:
+        report("EC2 instance", [f"{i['InstanceId']} ({i['State']['Name']}, {i['InstanceType']})"
+                                for i in r["Instances"]])
+    report("EBS volume", [f"{v['VolumeId']} {v['Size']} GiB ({v['State']})"
+                          for v in c.describe_volumes()["Volumes"]])
+    report("Elastic IP", [a.get("PublicIp", "?") for a in c.describe_addresses()["Addresses"]])
+    report("NAT gateway", [n["NatGatewayId"] for n in c.describe_nat_gateways(
+        Filters=[{"Name": "state", "Values": ["available", "pending"]}])["NatGateways"]])
+
+def elb():
+    c = boto3.client("elbv2", region_name=region)
+    report("Load balancer", [lb["LoadBalancerName"] for lb in c.describe_load_balancers()["LoadBalancers"]])
+
+def rds():
+    c = boto3.client("rds", region_name=region)
+    report("RDS database", [f"{d['DBInstanceIdentifier']} ({d['DBInstanceStatus']})"
+                            for d in c.describe_db_instances()["DBInstances"]])
+
+def ecs():
+    c = boto3.client("ecs", region_name=region)
+    for arn in c.list_clusters()["clusterArns"]:
+        services = c.list_services(cluster=arn)["serviceArns"]
+        report("ECS service", [s.split("/")[-1] for s in services])
+
+def sagemaker():
+    c = boto3.client("sagemaker", region_name=region)
+    report("SageMaker endpoint", [e["EndpointName"] for e in c.list_endpoints()["Endpoints"]])
+    report("SageMaker notebook", [n["NotebookInstanceName"] for n in c.list_notebook_instances(
+        StatusEquals="InService")["NotebookInstances"]])
+
+def opensearch_serverless():
+    c = boto3.client("opensearchserverless", region_name=region)
+    report("OpenSearch collection", [x["name"] for x in c.list_collections()["collectionSummaries"]])
+
+print(f"Checking {region} for resources that may be costing money...\n")
+for name, fn in [("EC2", ec2), ("ELB", elb), ("RDS", rds), ("ECS", ecs),
+                 ("SageMaker", sagemaker), ("OpenSearch", opensearch_serverless)]:
+    check(name, fn)
+
+print(f"\n{found} item(s) found." if found else "\nNothing found here.")
+print("Also check other regions you used, S3 buckets (aws s3 ls),")
+print("and the Billing console, which sees everything.")</code></pre>
+<pre class="out">Checking us-east-1 for resources that may be costing money...
+
+  EC2 instance           i-0abc123def4567890 (stopped, t3.micro)
+  EBS volume             vol-0123abcd4567ef890 8 GiB (in-use)
+  SageMaker endpoint     breast-cancer
+
+3 item(s) found.
+Also check other regions you used, S3 buckets (aws s3 ls),
+and the Billing console, which sees everything.</pre>
+<p>A <em>stopped</em> instance doesn't charge for compute, but its disk (EBS volume) and any Elastic IP still cost money. The things that most often surprise learners, roughly in order:</p>
+<ol>
+<li><strong>Endpoints and databases left running</strong>: SageMaker real-time endpoints (not serverless ones), RDS and Aurora instances.</li>
+<li><strong>NAT gateways and load balancers</strong>, which are charged per hour even with no traffic.</li>
+<li><strong>OpenSearch Serverless collections</strong> from knowledge base quick-create.</li>
+<li><strong>Elastic IPs and public IPv4 addresses</strong>, which are charged hourly.</li>
+<li><strong>EBS volumes and snapshots</strong> left behind after deleting instances.</li>
+<li><strong>Resources in another region</strong> that you forgot you switched to. The Billing console's <span class="ui">Bills</span> page lists charges by service <em>and region</em>.</li>
+</ol>
+<p>Stacks deployed with SAM or CloudFormation are the easy case: <code>sam delete</code> removes everything they created. That's one more reason to use infrastructure as code.</p>
+<div class="warn"><strong>Closing the account</strong><p>If you're completely done, you can close the account from <span class="ui">Account → Close account</span> as the root user. It stops all charges once resources are shut down, but deletes everything after a waiting period, so download anything you want to keep first.</p></div>
+
+<h2 id="which-service-when-a-cheat-sheet">Which service when? A cheat sheet</h2>
+<table>
+<tr><th>You want to…</th><th>Start with</th><th>Lesson</th></tr>
+<tr><td>Store files, images, backups, datasets</td><td>S3</td><td>6</td></tr>
+<tr><td>Host a static site or single-page app</td><td>Amplify Hosting (or S3 + CloudFront)</td><td>11</td></tr>
+<tr><td>Run a web app in a container</td><td>ECS Express Mode</td><td>13</td></tr>
+<tr><td>Run a small API or background job</td><td>Lambda + API Gateway</td><td>14</td></tr>
+<tr><td>Full control of a server</td><td>EC2</td><td>7, 12</td></tr>
+<tr><td>A relational database</td><td>RDS (PostgreSQL)</td><td>9</td></tr>
+<tr><td>Simple key-value data at any scale</td><td>DynamoDB</td><td>9</td></tr>
+<tr><td>Train or host your own ML model</td><td>SageMaker AI</td><td>18–21</td></tr>
+<tr><td>Use an LLM</td><td>Bedrock</td><td>22–23</td></tr>
+<tr><td>Answer questions from documents</td><td>Bedrock Knowledge Bases</td><td>24</td></tr>
+<tr><td>Describe infrastructure in code</td><td>SAM (or CloudFormation, CDK)</td><td>17</td></tr>
+</table>
+
+<h2 id="where-to-go-next">Where to go next</h2>
+<ul>
+<li><strong>Build something real and small</strong>, for yourself or a friend. You'll learn more from one app you maintain for a month than from ten tutorials.</li>
+<li><strong>Learn one area deeply</strong>: the AWS CDK (infrastructure in Python), containers with ECS and Fargate in detail, data pipelines (Glue, Athena), or agent frameworks on Bedrock AgentCore.</li>
+<li><strong>Read the AWS Well-Architected Framework</strong>, AWS's checklist of good practice under six headings: operational excellence, security, reliability, performance, cost and sustainability.</li>
+<li><strong>Certifications</strong>, if you want a structured goal or a line on your CV. Good first ones after this course: <em>AWS Certified Cloud Practitioner</em> (broad basics) and <em>AWS Certified AI Practitioner</em> (AI and ML concepts on AWS). Next steps: <em>Solutions Architect – Associate</em>, <em>Developer – Associate</em>, or <em>Machine Learning Engineer – Associate</em>. AWS Skill Builder has free preparation material.</li>
+</ul>
+<p>You started this course without cloud experience. You can now open an account safely, control costs, deploy websites, servers, containers and serverless APIs, train and serve machine learning models, and build LLM applications that answer from your own data, with guardrails. That's a solid foundation. Congratulations!</p>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Your capstone costs about $0.004 per question. A colleague shares the page on social media and 50,000 people try it in a day. What limits your bill, and what would you change before sharing it widely?</summary><div><p>Throttling (2 requests/second), reserved concurrency and <code>maxTokens</code> cap the rate, so the maximum is roughly 170,000 requests a day, at most about $700, and your budget alert would warn you early. Before sharing widely: require sign-in (Cognito) with per-user limits, lower the throttle further or add AWS WAF rate-based rules, and use a cheaper model if quality allows.</p></div></details>
+<details class="ex"><summary>Run <code>leftovers.py</code> against every region you've used in this course. Did it find anything? What did it <em>not</em> check?</summary><div><p>It doesn't check S3 buckets, CloudWatch log storage, ECR images, Route 53 hosted zones ($0.50 a month each), Secrets Manager secrets, knowledge bases or S3 vector buckets, Amplify apps, or anything in regions you didn't pass. The Billing console's Bills page is the definitive list of what you're paying for.</p></div></details>
+<details class="ex"><summary>Pick one row of the security checklist your capstone doesn't yet meet, and fix it.</summary><div><p>A common one: the API has no authentication. Add a Cognito user pool and a JWT authoriser to the HTTP API in the SAM template, and have the web page sign users in with Amplify's auth library. Another: the function role allows <code>foundation-model/*</code>; narrow it to the exact model.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 26 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="guardrails-tools-agents.html"><small>← Lesson 25</small>Guardrails, Tools and Agents</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

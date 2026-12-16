@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. Databases: RDS and DynamoDB — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="Apps need somewhere to keep data that outlives any one server. AWS runs databases for you: RDS for familiar relational databases like PostgreSQL, and DynamoDB for a serverless key-value store that costs almost nothing at small scale. Create one of each and learn when to choose which.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:35%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a class="current" data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="databases">
+<div class="crumb"><a href="index.html#core" style="color:inherit;text-decoration:none">Part II · Core Building Blocks</a> <span class="lnum">Lesson 9 of 26</span></div>
+<h1>Databases: RDS and DynamoDB</h1>
+<p class="lede">Apps need somewhere to keep data that outlives any one server. AWS runs databases for you: RDS for familiar relational databases like PostgreSQL, and DynamoDB for a serverless key-value store that costs almost nothing at small scale. Create one of each and learn when to choose which.</p>
+<div class="meta">About 8 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Explain what a managed database does for you</li><li>Create a private PostgreSQL database on RDS and connect to it from EC2</li><li>Create a DynamoDB table and read and write items from Python</li><li>Choose between RDS and DynamoDB for a given app</li><li>Avoid the common database security and cost mistakes</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#why-a-managed-database">Why a managed database?</a></li><li><a href="#rds-step-by-step-a-private-postgresql-database">RDS step by step: a private PostgreSQL database</a></li><li><a href="#dynamodb-step-by-step-a-serverless-table">DynamoDB step by step: a serverless table</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#clean-up">Clean up</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="why-a-managed-database">Why a managed database?</h2>
+<p>You could install PostgreSQL on an EC2 instance yourself. Then you'd also be responsible for backups, operating system and database upgrades, replacing failed disks, failing over to a standby, and monitoring. A <strong>managed database</strong> service does all of that; you get a connection address and a password, and AWS keeps it running.</p>
+<p>AWS has many database services. Two cover most needs:</p>
+<table class="nums">
+<tr><th></th><th>Amazon RDS</th><th>Amazon DynamoDB</th></tr>
+<tr><td>Kind</td><td>Relational (SQL): PostgreSQL, MySQL, MariaDB, SQL Server, Oracle; plus Aurora, AWS's compatible engine</td><td>Key-value / document (NoSQL)</td></tr>
+<tr><td>You query with</td><td>SQL: joins, aggregates, ad-hoc queries</td><td>API calls by key; queries must follow the keys you designed</td></tr>
+<tr><td>Runs as</td><td>An instance you size and pay for by the hour</td><td>Serverless; pay per request and per GB</td></tr>
+<tr><td>Networking</td><td>Inside your VPC, reached over the network</td><td>Over AWS's API, controlled by IAM</td></tr>
+<tr><td>Idle cost</td><td>~$12+/month for the smallest instance plus storage</td><td>Close to $0 (25 GB storage is always free)</td></tr>
+<tr><td>Choose it when</td><td>Your data is relational, you know SQL, or you're using a framework built around SQL (Django, Rails, most ORMs)</td><td>Access patterns are simple and known (look up by ID, list by user), or you want serverless with near-zero idle cost</td></tr>
+</table>
+
+<h2 id="rds-step-by-step-a-private-postgresql-database">RDS step by step: a private PostgreSQL database</h2>
+<p>We'll create a small PostgreSQL database that can only be reached from an EC2 instance, then connect to it. You'll need an instance running in the default VPC (launch one as in lesson 7, with <code>ec2-ssm-role</code>).</p>
+<ol class="steps">
+<li>Open the <strong>RDS</strong> console → <span class="ui">Create database</span>. Choose <span class="ui">Standard create</span> and engine <span class="ui">PostgreSQL</span>.</li>
+<li>Template: <span class="ui">Free tier</span> (or “Sandbox”/“Dev/Test” if Free tier isn't shown). This selects a small burstable instance such as <code>db.t4g.micro</code>, a single availability zone and 20 GB of storage.</li>
+<li>Identifier: <code>course-db</code>. Master username: <code>postgres</code>. Credentials management: <span class="ui">Self managed</span>, and let RDS auto-generate a password (it's shown once, after creation, so copy it then). The alternative, <span class="ui">Managed in AWS Secrets Manager</span>, stores and rotates the password for you for about $0.40 a month, and is the better habit for real apps.</li>
+<li>Connectivity: choose <span class="ui">Connect to an EC2 compute resource</span> and pick your instance. RDS then creates matching security groups so that only that instance can reach the database on port 5432. <span class="ui">Public access: No</span>.</li>
+<li>Under <span class="ui">Additional configuration</span>, set an initial database name: <code>app</code>. Keep automated backups (7 days is fine). Create the database; it takes 5–10 minutes.</li>
+<li>When it's “Available”, open it and copy the <span class="ui">Endpoint</span>, which looks like <code>course-db.abc123xyz.us-east-1.rds.amazonaws.com</code>.</li>
+<li>Connect to your EC2 instance with Session Manager and install the client, then connect:
+<pre><code>sudo dnf install -y postgresql17
+psql -h course-db.abc123xyz.us-east-1.rds.amazonaws.com -U postgres -d app</code></pre>
+(If that package name isn't found, run <code>dnf search postgresql</code> and pick the newest client.)</li>
+<li>Run some SQL:
+<pre><code>CREATE TABLE notes (id serial PRIMARY KEY, body text, created timestamptz DEFAULT now());
+INSERT INTO notes (body) VALUES ('my first cloud database row');
+SELECT * FROM notes;</code></pre></li>
+</ol>
+<p>Your laptop can't connect to this database, and nor can anyone on the internet: it has no public address and its security group only admits your instance. That's the design you want.</p>
+<div class="aside"><strong>Connecting from your laptop during development</strong><p>If you need a GUI tool on your laptop, don't make the database public. Use Session Manager port forwarding through your EC2 instance: <code>aws ssm start-session --target i-… --document-name AWS-StartPortForwardingSessionToRemoteHost --parameters host=&lt;endpoint&gt;,portNumber=5432,localPortNumber=5432</code>, then connect your tool to <code>localhost:5432</code>.</p></div>
+
+<h3>Things RDS does for you</h3>
+<ul>
+<li><strong>Automated backups</strong> with point-in-time restore to any second in the retention window. Restoring creates a <em>new</em> database.</li>
+<li><strong>Snapshots</strong> you take manually, kept until you delete them.</li>
+<li><strong>Multi-AZ</strong> (an option at creation): a standby copy in another zone, with automatic failover. Doubles the cost; worth it for production.</li>
+<li><strong>Minor version upgrades</strong> during a maintenance window you choose.</li>
+</ul>
+<p><strong>Aurora</strong> is AWS's own MySQL- and PostgreSQL-compatible engine. <strong>Aurora Serverless v2</strong> scales capacity up and down with load and can pause to zero capacity when idle, which suits spiky or development workloads. It's a good next step once standard RDS feels familiar.</p>
+
+<h2 id="dynamodb-step-by-step-a-serverless-table">DynamoDB step by step: a serverless table</h2>
+<p>DynamoDB stores <strong>items</strong> (like rows) in <strong>tables</strong>. Each item is a set of attributes (like a JSON object), and items in the same table don't need the same attributes. The only fixed part is the <strong>primary key</strong>:</p>
+<ul>
+<li>a <strong>partition key</strong> alone (each value unique), such as <code>user_id</code>; or</li>
+<li>a <strong>partition key plus a sort key</strong>, such as <code>user_id</code> + <code>created_at</code>, so one user can have many items, stored sorted and fetchable together.</li>
+</ul>
+<ol class="steps">
+<li>Open <strong>DynamoDB</strong> → <span class="ui">Tables → Create table</span>.</li>
+<li>Name: <code>notes</code>. Partition key: <code>user_id</code> (String). Sort key: <code>created_at</code> (String).</li>
+<li>Table settings: <span class="ui">Default settings</span> uses <strong>on-demand</strong> capacity: you pay per read and write, with no capacity to plan. Create the table; it's ready in seconds.</li>
+<li>Open the table → <span class="ui">Explore table items → Create item</span>, and add one by hand to see the structure.</li>
+</ol>
+<p>Then use it from Python:</p>
+<pre class="file" data-file="dynamo_notes.py"><code><span class="cm"># dynamo_notes.py - write and query a DynamoDB table</span>
+import boto3
+from boto3.dynamodb.conditions import Key
+
+table = boto3.resource("dynamodb").Table("notes")
+
+<span class="cm"># Write items: any attributes you like, but the key attributes are required</span>
+table.put_item(Item={"user_id": "alice", "created_at": "2026-12-16T10:00:00Z",
+                     "text": "Buy milk", "done": False})
+table.put_item(Item={"user_id": "alice", "created_at": "2026-12-16T10:05:00Z",
+                     "text": "Learn DynamoDB", "tags": ["aws", "course"]})
+table.put_item(Item={"user_id": "bob", "created_at": "2026-12-16T11:00:00Z",
+                     "text": "Bob's note"})
+
+<span class="cm"># Query: all of alice's notes, sorted by the sort key</span>
+resp = table.query(KeyConditionExpression=Key("user_id").eq("alice"))
+for item in resp["Items"]:
+    print(item["created_at"], "", item["text"])
+
+<span class="cm"># Newest first, at most 10: add ScanIndexForward=False, Limit=10</span>
+<span class="cm"># Update one attribute in place</span>
+table.update_item(
+    Key={"user_id": "alice", "created_at": "2026-12-16T10:00:00Z"},
+    UpdateExpression="SET done = :d",
+    ExpressionAttributeValues={":d": True},
+)</code></pre>
+<pre class="out">2026-12-16T10:00:00Z  Buy milk
+2026-12-16T10:05:00Z  Learn DynamoDB</pre>
+<p>Notice the difference from SQL: you can efficiently get “all notes for user alice, newest first” because <code>user_id</code> is the partition key and <code>created_at</code> the sort key. Asking “all notes containing the word milk, for any user” would need a full <strong>scan</strong> of the table, which is slow and expensive on big tables. With DynamoDB you design keys around the questions your app asks. If you need to query by another attribute, add a <strong>global secondary index</strong> on it.</p>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<div class="warn"><strong>Databases are never public</strong><p>Keep <span class="ui">Public access: No</span> on RDS and allow only your app's security group. For DynamoDB, there's no network exposure to manage, but IAM policies should name the specific table, not <code>dynamodb:*</code> on everything.</p></div>
+<ul>
+<li><strong>RDS costs money while it exists.</strong> You can stop an RDS instance for up to 7 days to save the compute charge, after which AWS starts it again automatically. If you won't need it for a while, take a snapshot and delete it.</li>
+<li><strong>Passwords don't belong in code.</strong> Store them in <strong>AWS Secrets Manager</strong> (or Systems Manager Parameter Store, which is free for standard parameters) and read them at startup with your app's role.</li>
+<li><strong>DynamoDB items are limited to 400 KB.</strong> Store large things in S3 and keep the S3 key in the item.</li>
+<li><strong>Turn on deletion protection</strong> for databases that matter. Both RDS and DynamoDB offer it.</li>
+<li><strong>Turn on point-in-time recovery</strong> for DynamoDB tables that matter (Backups tab). It's off by default.</li>
+</ul>
+
+<h2 id="clean-up">Clean up</h2>
+<ol class="steps">
+<li>RDS: select <code>course-db</code> → <span class="ui">Actions → Delete</span>. Untick “Create final snapshot” (it's a practice database), acknowledge, and delete. Check <span class="ui">Snapshots</span> for any manual snapshots you made.</li>
+<li>DynamoDB: you can keep the <code>notes</code> table (it costs nothing when idle and small), or delete it.</li>
+<li>Terminate the EC2 instance if you launched one for this lesson.</li>
+</ol>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>A to-do app stores users, lists and items, needs to show “all items in this list”, and is used by a dozen friends. Would you choose RDS or DynamoDB, and why?</summary><div><p>Either works. DynamoDB is the cheaper and simpler choice at this scale: a table with partition key <code>list_id</code> and sort key <code>item_id</code> answers the main query directly, and idle cost is near zero. If you're using a SQL-based framework or expect ad-hoc reporting queries, RDS (or Aurora Serverless v2) is more natural but costs money even when idle.</p></div></details>
+<details class="ex"><summary>Why does the RDS wizard's “Connect to an EC2 compute resource” option create two security groups?</summary><div><p>One for the database, allowing port 5432 only from the second; and one attached to the EC2 instance. That's the security-group-references-security-group pattern from lesson 8: any instance with the second group can connect, and nothing else can.</p></div></details>
+<details class="ex"><summary>Write the boto3 call to fetch exactly one note: user <code>alice</code>, created at <code>2026-12-16T10:00:00Z</code>.</summary><div><p><code>table.get_item(Key={"user_id": "alice", "created_at": "2026-12-16T10:00:00Z"})["Item"]</code>. Both parts of the primary key are required for <code>get_item</code>.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 9 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="vpc-networking.html"><small>← Lesson 8</small>Networking Basics: VPCs and Security Groups</a><a class="next" href="cloudwatch.html"><small>Lesson 10 →</small>Watching Your Systems: CloudWatch and CloudTrail</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

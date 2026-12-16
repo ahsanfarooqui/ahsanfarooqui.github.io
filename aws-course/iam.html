@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. IAM: Who Can Do What — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="Every request to AWS is checked by IAM, the Identity and Access Management service. This lesson explains users, groups, roles and policies in plain language, has you create the administrator identity you&#x27;ll use for the rest of the course, and shows how applications get permissions without passwords or keys.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:12%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a class="current" data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="iam">
+<div class="crumb"><a href="index.html#basics" style="color:inherit;text-decoration:none">Part I · Cloud Foundations</a> <span class="lnum">Lesson 3 of 26</span></div>
+<h1>IAM: Who Can Do What</h1>
+<p class="lede">Every request to AWS is checked by IAM, the Identity and Access Management service. This lesson explains users, groups, roles and policies in plain language, has you create the administrator identity you'll use for the rest of the course, and shows how applications get permissions without passwords or keys.</p>
+<div class="meta">About 8 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Explain users, groups, roles and policies and how they relate</li><li>Create an everyday admin user with MFA and stop using root</li><li>Read a simple IAM policy and say what it allows</li><li>Explain why roles beat access keys for applications</li><li>Apply the principle of least privilege</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#the-question-iam-answers">The question IAM answers</a></li><li><a href="#reading-a-policy">Reading a policy</a></li><li><a href="#step-by-step-your-everyday-admin-user">Step by step: your everyday admin user</a></li><li><a href="#roles-permissions-for-things-not-people">Roles: permissions for things, not people</a></li><li><a href="#what-about-access-keys-for-me">What about access keys for me?</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="the-question-iam-answers">The question IAM answers</h2>
+<p>Every single request to AWS, whether it's a click in the console, a CLI command or a line of Python, carries an identity, and AWS asks: <em>is this identity allowed to do this action on this resource?</em> The service that answers is <strong>IAM</strong>, Identity and Access Management. It's free, and it's global (not tied to a region).</p>
+<p>IAM has four nouns. Learn them once and the rest of AWS gets easier.</p>
+<table class="nums">
+<tr><th>Thing</th><th>What it is</th><th>Analogy</th></tr>
+<tr><td><strong>User</strong></td><td>A long-lived identity for one person (or, rarely, one program), with a password and/or access keys</td><td>An employee badge with your name on it</td></tr>
+<tr><td><strong>Group</strong></td><td>A collection of users that share permissions</td><td>“Everyone in the finance team”</td></tr>
+<tr><td><strong>Role</strong></td><td>An identity with permissions but no password. Someone or something <em>assumes</em> it and gets temporary credentials that expire.</td><td>A visitor's badge handed out at reception and returned at the end of the day</td></tr>
+<tr><td><strong>Policy</strong></td><td>A JSON document listing what's allowed or denied. Attached to users, groups or roles.</td><td>The list of doors a badge opens</td></tr>
+</table>
+<p>By default, a new identity can do <strong>nothing</strong>. Permissions only exist where a policy grants them. If any policy explicitly <em>denies</em> something, that wins over any allow.</p>
+
+<h2 id="reading-a-policy">Reading a policy</h2>
+<p>Policies look intimidating but have a simple shape. Here is one that lets someone read files from one S3 bucket and nothing else:</p>
+<pre class="file" data-file="policy_read_bucket.json"><code>{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:ListBucket"],
+      "Resource": [
+        "arn:aws:s3:::my-photos",
+        "arn:aws:s3:::my-photos/*"
+      ]
+    }
+  ]
+}</code></pre>
+<ul>
+<li><strong>Effect</strong>: <code>Allow</code> or <code>Deny</code>.</li>
+<li><strong>Action</strong>: which API operations, written <code>service:Operation</code>. Wildcards work: <code>s3:Get*</code> means every S3 operation starting with Get.</li>
+<li><strong>Resource</strong>: which things, identified by <strong>ARN</strong> (Amazon Resource Name), a unique ID for every resource. <code>arn:aws:s3:::my-photos/*</code> means every object inside the bucket <code>my-photos</code>.</li>
+</ul>
+<p>Why two resources? Listing is an action on the <em>bucket</em> (<code>arn:aws:s3:::my-photos</code>), while reading a file is an action on an <em>object</em> inside it (<code>…/my-photos/*</code>). Mismatches like this are the most common reason a policy “doesn't work”.</p>
+<p>AWS also provides hundreds of ready-made <strong>AWS managed policies</strong>, such as <code>AdministratorAccess</code> (everything), <code>ReadOnlyAccess</code> (look but don't touch) and <code>AmazonS3ReadOnlyAccess</code>. They're convenient for learning; for real applications, write narrow policies like the one above.</p>
+
+<div class="key"><strong>Least privilege</strong><p>Give every identity the smallest set of permissions it needs to do its job, and no more. If your app's credentials ever leak, least privilege decides whether the attacker can read one bucket or delete your whole account.</p></div>
+
+<h2 id="step-by-step-your-everyday-admin-user">Step by step: your everyday admin user</h2>
+<p>You'll now create an identity for yourself with administrator permissions, protected by MFA, and use it instead of root from now on. Sign in as root for this one last task.</p>
+<ol class="steps">
+<li>Open the <strong>IAM</strong> console (search “IAM”). Choose <span class="ui">User groups → Create group</span>. Name it <code>Admins</code>, tick the <code>AdministratorAccess</code> policy, and create it.</li>
+<li>Choose <span class="ui">Users → Create user</span>. Name it something like <code>yourname-admin</code>.</li>
+<li>Tick <span class="ui">Provide user access to the AWS Management Console</span>. If asked, choose <span class="ui">I want to create an IAM user</span>. Set a custom password (from your password manager) and untick “must create a new password at next sign-in”, since it's you.</li>
+<li>On the permissions page choose <span class="ui">Add user to group</span> and tick <code>Admins</code>. Create the user.</li>
+<li>The last page shows a <strong>console sign-in URL</strong> like <code>https://123456789012.signin.aws.amazon.com/console</code>. Bookmark it.</li>
+<li>Open the new user, go to <span class="ui">Security credentials</span>, and <span class="ui">Assign MFA device</span> exactly as you did for root.</li>
+<li>Optional but nice: on the IAM dashboard, create an <strong>account alias</strong> (for example <code>yourname-learning</code>) so the sign-in URL is memorable.</li>
+<li>Sign out of root. Sign in with the bookmarked URL as your admin user. From now on, this is you.</li>
+</ol>
+<p>Check that billing is visible to your new user (Billing and Cost Management in the console). If it says access denied, sign in as root once more and activate “IAM user and role access to Billing information” (lesson 2).</p>
+
+<div class="aside"><strong>IAM Identity Center</strong><p>AWS's recommended way to give <em>people</em> access, especially in organisations with several accounts, is <strong>IAM Identity Center</strong>: a single sign-on portal where you log in once and pick an account and permission set, with only temporary credentials involved. It's excellent for teams. For one person learning in one account, an IAM user with MFA and no access keys (as here) is simpler and still safe. If you later join or build a team, Identity Center is the next step.</p></div>
+
+<h2 id="roles-permissions-for-things-not-people">Roles: permissions for things, not people</h2>
+<p>Your web server needs to read files from S3. Your Lambda function needs to write to a database. How do they prove who they are?</p>
+<p>The bad answer is to create a user, generate an <strong>access key</strong> (a long-lived ID and secret, like a password for programs), and paste it into your code or a config file. Long-lived keys leak: into GitHub, into screenshots, into a laptop that gets stolen. Bots scan public GitHub for AWS keys within minutes of a push and use them to start expensive servers.</p>
+<p>The good answer is a <strong>role</strong>. You create a role with the permissions the server needs, and tell AWS which service may use it. The service assumes the role automatically and receives temporary credentials, which AWS rotates for you every hour or so. There is no secret in your code at all; boto3 finds the credentials by itself.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 680 220" role="img" aria-label="A service assumes a role and receives temporary credentials">
+  <rect x="20" y="70" width="150" height="70" rx="10" class="fl"/><text x="95" y="100" class="c">EC2 server or</text><text x="95" y="120" class="c">Lambda function</text>
+  <rect x="265" y="20" width="150" height="80" rx="10" class="acs"/><text x="340" y="50" class="c">IAM role</text><text x="340" y="70" class="c sm">trust: ec2 may assume</text><text x="340" y="86" class="c sm">policy: read bucket X</text>
+  <rect x="265" y="130" width="150" height="70" rx="10" class="bls"/><text x="340" y="158" class="c">temporary</text><text x="340" y="176" class="c">credentials (1 h)</text>
+  <rect x="510" y="70" width="150" height="70" rx="10" class="fl"/><text x="585" y="100" class="c">S3 bucket X</text><text x="585" y="120" class="c sm mu">checks the policy</text>
+  <path d="M170 90 L265 60" class="ac"/><text x="200" y="62" class="sm a">1. assume</text>
+  <path d="M340 100 V130" class="ln"/><text x="348" y="120" class="sm">2. issue</text>
+  <path d="M265 165 L170 125" class="bl"/><text x="186" y="168" class="sm b">3. receive</text>
+  <path d="M170 110 H510" class="dash"/><text x="380" y="124" class="sm">4. call S3 with them</text>
+</svg>
+<figcaption><b>How roles work.</b> The role's <em>trust policy</em> says who may assume it (here, the EC2 service); its <em>permissions policy</em> says what it can do. Credentials are temporary and rotated automatically, so there's nothing long-lived to leak.</figcaption>
+</figure>
+
+<p>You'll create roles throughout the course: an instance role for EC2 (lesson 7), an execution role for Lambda (lesson 14), a role GitHub Actions can assume (lesson 16), and an execution role for SageMaker AI (lesson 18). They all follow this picture.</p>
+
+<h2 id="what-about-access-keys-for-me">What about access keys for me?</h2>
+<p>You still need credentials for the CLI and for running Python on your laptop. In the past everyone created access keys for this. You don't need to: the AWS CLI's <code>aws login</code> command (lesson 4) signs you in through the browser, with your MFA, and gives the CLI and SDKs short-lived credentials that refresh automatically. If a tool truly requires access keys, create them for a user with narrow permissions, never for root, and delete them when you're done.</p>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<ul>
+<li><strong>Never create access keys for root.</strong> If you ever did, delete them now (root's Security credentials page).</li>
+<li><strong>Use groups for people, roles for applications.</strong> Attach policies to groups, not individual users, so changing a team's permissions is one edit.</li>
+<li><strong>“Access denied” is IAM working.</strong> The error message names the action and resource that were refused. Read it; it tells you what permission is missing.</li>
+<li><strong>IAM Access Analyzer</strong> (in the IAM console) can flag resources shared outside your account and suggest narrower policies based on what an identity actually used. It's worth a look once you've built something.</li>
+<li>Changes to IAM can take a few seconds to take effect everywhere. If a brand-new role fails with “cannot be assumed”, wait a minute and retry.</li>
+</ul>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Write the Action and Resource lines for a policy that lets a program upload (but not read or delete) files into the folder <code>uploads/</code> of the bucket <code>my-app-data</code>.</summary><div><p><code>"Action": "s3:PutObject"</code> and <code>"Resource": "arn:aws:s3:::my-app-data/uploads/*"</code>. Without <code>s3:GetObject</code> or <code>s3:DeleteObject</code>, the program can't read or delete anything, even in that folder.</p></div></details>
+<details class="ex"><summary>A user is in a group whose policy allows <code>s3:*</code> on everything, and also has a policy attached directly that denies <code>s3:DeleteBucket</code>. Can they delete a bucket?</summary><div><p>No. An explicit Deny always overrides any Allow, wherever the policies are attached.</p></div></details>
+<details class="ex"><summary>A teammate commits a file containing an access key to a public GitHub repository, then deletes the file in the next commit. Is the problem solved? What should they do?</summary><div><p>No: the key is still in the repository's history, and automated scanners may already have copied it. They should immediately deactivate and delete the key in IAM, check CloudTrail and the bill for unexpected activity, and switch the code to use a role or <code>aws login</code> credentials instead.</p></div></details>
+<details class="ex"><summary>What two policies does every role have, and what does each answer?</summary><div><p>The <strong>trust policy</strong> answers “who may assume this role?” (for example, the Lambda service, or a GitHub repository). The <strong>permissions policies</strong> answer “once assumed, what can it do?”.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 3 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="account-setup.html"><small>← Lesson 2</small>Creating Your AWS Account Safely</a><a class="next" href="cli-and-sdk.html"><small>Lesson 4 →</small>The Command Line and Python SDK</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. The Command Line and Python SDK — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="Clicking around the console is great for learning, but real work happens in the terminal and in code. Install the AWS CLI, sign in with aws login (no access keys needed), learn the shape of every CLI command, and make your first AWS call from Python with boto3.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:15%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a class="current" data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="cli-and-sdk">
+<div class="crumb"><a href="index.html#basics" style="color:inherit;text-decoration:none">Part I · Cloud Foundations</a> <span class="lnum">Lesson 4 of 26</span></div>
+<h1>The Command Line and Python SDK</h1>
+<p class="lede">Clicking around the console is great for learning, but real work happens in the terminal and in code. Install the AWS CLI, sign in with aws login (no access keys needed), learn the shape of every CLI command, and make your first AWS call from Python with boto3.</p>
+<div class="meta">About 8 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Install the AWS CLI version 2 and sign in with aws login</li><li>Read and write CLI commands and filter their output</li><li>Use profiles and regions correctly</li><li>Call AWS from Python with boto3</li><li>Use CloudShell when you can't install anything</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#why-bother-with-a-terminal">Why bother with a terminal?</a></li><li><a href="#step-by-step-install-the-aws-cli">Step by step: install the AWS CLI</a></li><li><a href="#the-shape-of-every-command">The shape of every command</a></li><li><a href="#shaping-the-output">Shaping the output</a></li><li><a href="#configuration-profiles-and-regions">Configuration, profiles and regions</a></li><li><a href="#python-and-boto3">Python and boto3</a></li><li><a href="#cloudshell-a-terminal-in-your-browser">CloudShell: a terminal in your browser</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="why-bother-with-a-terminal">Why bother with a terminal?</h2>
+<p>The console is a friendly view of your account, but it has limits. A sequence of twenty clicks can't be copied into a document for a teammate, can't be run again tomorrow exactly the same way, and can't be put in an automated deployment. A command can. Most AWS documentation and almost every tutorial on the internet give CLI commands, so being comfortable with them pays off quickly.</p>
+
+<h2 id="step-by-step-install-the-aws-cli">Step by step: install the AWS CLI</h2>
+<ol class="steps">
+<li>Search for “Install AWS CLI version 2” to reach AWS's install page. Download the installer for your system: an <code>.msi</code> for Windows, a <code>.pkg</code> for macOS, or a zip for Linux, and run it. (Don't use <code>pip install awscli</code>: that's the old version 1.)</li>
+<li>Open a new terminal and check the version. You need 2.32.0 or later for <code>aws login</code>:
+<pre><code>aws --version</code></pre>
+<pre class="out">aws-cli/2.3x.x Python/3.13.x Windows/11 exe/AMD64</pre></li>
+<li>Sign in. This opens your browser, where you sign in to the console as your admin user (with MFA) and confirm:
+<pre><code>aws login</code></pre>
+The first time, it asks for a default region. Type <code>us-east-1</code> (or your chosen region).</li>
+<li>Check who you are:
+<pre><code>aws sts get-caller-identity</code></pre>
+<pre class="out">{
+    "UserId": "AIDA2EXAMPLEEXAMPLE",
+    "Account": "123456789012",
+    "Arn": "arn:aws:iam::123456789012:user/yourname-admin"
+}</pre></li>
+</ol>
+<p>That's it: no access keys were created. The CLI stores short-lived credentials in <code>~/.aws/login/cache</code> and refreshes them automatically for up to 12 hours; after that, run <code>aws login</code> again. Run <code>aws logout</code> when you're done on a shared computer.</p>
+<div class="aside"><strong>If aws login is refused</strong><p>The identity signing in needs permission to use this feature. Administrators already have it. For a less privileged user, attach the AWS managed policy <code>SignInLocalDevelopmentAccess</code>. If your organisation uses IAM Identity Center, use <code>aws configure sso</code> and <code>aws sso login</code> instead; they work the same way from then on.</p></div>
+
+<h2 id="the-shape-of-every-command">The shape of every command</h2>
+<p>Every CLI command has the same form:</p>
+<pre><code>aws &lt;service&gt; &lt;operation&gt; [--option value ...]</code></pre>
+<p>The operations map one-to-one to API actions, the same names you saw in IAM policies, written in lowercase with hyphens: the API action <code>DescribeInstances</code> is <code>aws ec2 describe-instances</code>, and needs the IAM permission <code>ec2:DescribeInstances</code>. A few useful ones to try now (they only read, so they're safe):</p>
+<pre><code>aws ec2 describe-regions --output table   <span class="cm"># all regions you can use</span>
+aws s3 ls                                  <span class="cm"># your S3 buckets (probably none yet)</span>
+aws iam list-users                         <span class="cm"># users in your account</span>
+aws ec2 describe-instances --region eu-west-1   <span class="cm"># override the region once</span></code></pre>
+<p>Help is built in, and good: <code>aws help</code>, <code>aws s3 help</code>, <code>aws ec2 describe-instances help</code>. Press <code>q</code> to leave the help viewer.</p>
+
+<h2 id="shaping-the-output">Shaping the output</h2>
+<p>Commands return JSON by default, which can be long. Two options help:</p>
+<ul>
+<li><code>--output</code> chooses the format: <code>json</code>, <code>table</code> (readable), <code>text</code> (good for scripts) or <code>yaml</code>.</li>
+<li><code>--query</code> picks out just the parts you want, using a small language called JMESPath.</li>
+</ul>
+<pre><code><span class="cm"># Only the region names, one per line</span>
+aws ec2 describe-regions --query "Regions[].RegionName" --output text
+
+<span class="cm"># ID, type and state of every server in the current region</span>
+aws ec2 describe-instances \
+  --query "Reservations[].Instances[].[InstanceId,InstanceType,State.Name]" \
+  --output table</code></pre>
+<p>Read <code>Regions[].RegionName</code> as “for each item in the Regions list, take its RegionName”. That pattern covers most of what you'll need.</p>
+
+<h2 id="configuration-profiles-and-regions">Configuration, profiles and regions</h2>
+<p>The CLI keeps its settings in a plain text file, <code>~/.aws/config</code> (on Windows, <code>C:\Users\you\.aws\config</code>). After <code>aws login</code> it looks like this:</p>
+<pre class="file" data-file="~/.aws/config"><code>[default]
+login_session = arn:aws:iam::123456789012:user/yourname-admin
+region = us-east-1</code></pre>
+<p>A <strong>profile</strong> is a named block of settings. You might have one for your learning account and one for work. Create and use them with <code>--profile</code>, or set the <code>AWS_PROFILE</code> environment variable for the whole terminal session:</p>
+<pre><code>aws login --profile work
+aws s3 ls --profile work
+export AWS_PROFILE=work      <span class="cm"># every later command in this terminal uses it</span>
+aws configure set region eu-west-1 --profile work</code></pre>
+<p>Where does the region come from? In order: the <code>--region</code> option, then the <code>AWS_REGION</code> environment variable, then the profile's <code>region</code> setting. If a command says it can't find something you know exists, it's usually looking in the wrong region or profile.</p>
+
+<h2 id="python-and-boto3">Python and boto3</h2>
+<p><strong>boto3</strong> is the AWS SDK for Python. It talks to the same API as the CLI, finds credentials the same way (so <code>aws login</code> works for it too), and reads the same config file. Install it in a virtual environment:</p>
+<pre><code>python -m venv .venv
+source .venv/bin/activate        <span class="cm"># Windows: .venv\Scripts\activate</span>
+pip install --upgrade boto3</code></pre>
+<p>Then make your first call:</p>
+<pre class="file" data-file="whoami.py"><code><span class="cm"># whoami.py - your first boto3 program</span>
+import boto3
+
+session = boto3.session.Session()          <span class="cm"># reads ~/.aws/config and credentials</span>
+sts = session.client("sts")
+me = sts.get_caller_identity()
+print(f"Account {me['Account']}, identity {me['Arn']}")
+print("Region:", session.region_name)
+
+s3 = session.client("s3")
+buckets = s3.list_buckets()["Buckets"]
+print("Buckets:", len(buckets))
+for b in buckets:
+    print(" -", b["Name"])</code></pre>
+<pre class="out">Account 123456789012, identity arn:aws:iam::123456789012:user/yourname-admin
+Region: us-east-1
+Buckets: 0</pre>
+<p>Three patterns you'll use constantly:</p>
+<ul>
+<li><code>boto3.client("service")</code> creates a client for one service. Its methods are the API actions in <code>snake_case</code>: <code>DescribeInstances</code> becomes <code>describe_instances()</code>.</li>
+<li>Parameters are keyword arguments with the API's exact names, in <code>CamelCase</code>: <code>Bucket=</code>, <code>Key=</code>, <code>MaxResults=</code>.</li>
+<li>Responses are plain Python dictionaries. Print one to see its shape, or look it up in the boto3 documentation for that method.</li>
+</ul>
+<p>Errors arrive as exceptions. Catch <code>botocore.exceptions.ClientError</code> and read its error code:</p>
+<pre class="file" data-file="handle_errors.py"><code>import boto3
+from botocore.exceptions import ClientError
+
+s3 = boto3.client("s3")
+try:
+    s3.head_bucket(Bucket="a-bucket-that-probably-does-not-exist-12345")
+except ClientError as err:
+    code = err.response["Error"]["Code"]
+    print("AWS said:", code)   <span class="cm"># e.g. 404 (not found) or 403 (exists, not yours)</span></code></pre>
+<div class="aside"><strong>Older SDKs and aws login</strong><p>Very old versions of boto3 don't understand <code>aws login</code> credentials and fail with “Unable to locate credentials”. Upgrade boto3 first. If a tool still can't use them, the CLI can share its credentials through a profile with <code>credential_process = aws configure export-credentials --profile default --format process</code>.</p></div>
+
+<h2 id="cloudshell-a-terminal-in-your-browser">CloudShell: a terminal in your browser</h2>
+<p>If you can't install anything (on a work laptop, say), use <strong>AWS CloudShell</strong>. Click the terminal icon in the console's top bar. You get a Linux shell with the AWS CLI, Python, boto3, git and more already installed, already signed in as you, at no extra charge. Your home directory keeps up to 1 GB of files between sessions in each region. It's a fine place to run every command in this course.</p>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<ul>
+<li><strong>Commands do exactly what they say, immediately.</strong> There's no “are you sure?” on <code>aws s3 rm --recursive</code>. Read destructive commands twice; many support <code>--dryrun</code> or <code>--dry-run</code>.</li>
+<li><strong>Never put credentials in code.</strong> Let boto3 find them: from <code>aws login</code> on your laptop, from a role on AWS (lessons 7 and 14). If you see <code>aws_access_key_id=</code> in code, that's a bug.</li>
+<li><strong>Check identity and region</strong> with <code>aws sts get-caller-identity</code> and <code>aws configure get region</code> before doing anything important.</li>
+<li>Keep the CLI updated; new services and features need new versions.</li>
+</ul>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Write the CLI command that lists the names of your S3 buckets as plain text, one line, using the low-level <code>s3api</code> commands and a query.</summary><div><p><code>aws s3api list-buckets --query "Buckets[].Name" --output text</code>. (<code>aws s3</code> is a friendly high-level set of commands; <code>aws s3api</code> maps directly to the S3 API, like every other service.)</p></div></details>
+<details class="ex"><summary>What boto3 method corresponds to the API action <code>ListFunctions</code> in Lambda, and how would you create the client?</summary><div><p><code>boto3.client("lambda").list_functions()</code>. The action name converts from CamelCase to snake_case.</p></div></details>
+<details class="ex"><summary>You run <code>aws ec2 describe-instances</code> and get an empty list, but you're sure you launched a server yesterday. Give two likely reasons.</summary><div><p>The CLI is using a different region from the one you launched in (check <code>aws configure get region</code> or add <code>--region</code>), or a different profile/account (check <code>aws sts get-caller-identity</code>). Less likely: the instance was terminated (terminated instances disappear from the list after about an hour).</p></div></details>
+<details class="ex"><summary>Modify <code>whoami.py</code> to print the names of all regions available to your account.</summary><div><p><code>ec2 = boto3.client("ec2")</code> then <code>for r in ec2.describe_regions()["Regions"]: print(r["RegionName"])</code>.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 4 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="iam.html"><small>← Lesson 3</small>IAM: Who Can Do What</a><a class="next" href="costs.html"><small>Lesson 5 →</small>Understanding and Controlling Costs</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13. Containers: Docker, ECR and ECS Express Mode — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="A container packages your app with everything it needs, so it runs the same on your laptop and in the cloud. Build a Docker image of the Flask app, store it in Amazon ECR, and run it on ECS Express Mode, which gives you HTTPS, a load balancer and auto scaling from a single command.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:50%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a class="current" data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="containers">
+<div class="crumb"><a href="index.html#deploy" style="color:inherit;text-decoration:none">Part III · Deploying Apps</a> <span class="lnum">Lesson 13 of 26</span></div>
+<h1>Containers: Docker, ECR and ECS Express Mode</h1>
+<p class="lede">A container packages your app with everything it needs, so it runs the same on your laptop and in the cloud. Build a Docker image of the Flask app, store it in Amazon ECR, and run it on ECS Express Mode, which gives you HTTPS, a load balancer and auto scaling from a single command.</p>
+<div class="meta">About 11 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Explain what a container image is and why it solves “works on my machine”</li><li>Write a Dockerfile and build and run an image locally</li><li>Push an image to a private ECR repository</li><li>Deploy and update a container service with ECS Express Mode</li><li>Know what the service creates and what it costs</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#why-containers">Why containers</a></li><li><a href="#step-by-step-build-the-image-locally">Step by step: build the image locally</a></li><li><a href="#step-by-step-push-to-ecr">Step by step: push to ECR</a></li><li><a href="#step-by-step-run-it-with-ecs-express-mode">Step by step: run it with ECS Express Mode</a></li><li><a href="#updating-the-app">Updating the app</a></li><li><a href="#configuration-and-secrets">Configuration and secrets</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#clean-up">Clean up</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="why-containers">Why containers</h2>
+<p>In lesson 12, the server's setup lived in a shell script: install Python, create a virtual environment, install packages, configure services. If the script and your laptop disagree about a Python version, the app breaks in one place and not the other.</p>
+<p>A <strong>container image</strong> fixes this by packaging the app <em>with</em> its runtime: the operating system libraries, the Python version, the packages and your code, all in one file-system snapshot. A <strong>container</strong> is a running copy of an image, isolated from other containers on the same machine. The same image runs identically on your laptop, a colleague's laptop and AWS. <strong>Docker</strong> is the standard tool for building and running them.</p>
+<p>On AWS, two services handle containers for beginners:</p>
+<ul>
+<li><strong>Amazon ECR</strong> (Elastic Container Registry) stores your images privately.</li>
+<li><strong>Amazon ECS</strong> (Elastic Container Service) runs them. With <strong>Fargate</strong>, ECS runs each container on AWS-managed capacity, so you never see a server. <strong>ECS Express Mode</strong> goes one step further: from an image and two roles, it creates the whole service, including an HTTPS address, a load balancer, auto scaling and logs.</li>
+</ul>
+<div class="aside"><strong>What about App Runner?</strong><p>Older tutorials use AWS App Runner for this job. App Runner stopped accepting new customers on 30 April 2026, and AWS recommends ECS Express Mode instead. If you already use App Runner it keeps working, but new projects should start with Express Mode.</p></div>
+
+<h2 id="step-by-step-build-the-image-locally">Step by step: build the image locally</h2>
+<ol class="steps">
+<li>Install <strong>Docker Desktop</strong> (Windows, macOS) or Docker Engine (Linux) and check it runs: <code>docker run hello-world</code>.</li>
+<li>Make a folder with <code>app.py</code> from lesson 12, this <code>requirements.txt</code>, and the <code>Dockerfile</code> below:
+<pre class="file" data-file="requirements.txt"><code>flask==3.1.*
+gunicorn==23.*</code></pre>
+<pre class="file" data-file="Dockerfile"><code><span class="cm"># Dockerfile - package the Flask app as a container image</span>
+FROM python:3.13-slim
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py .
+
+<span class="cm"># Don't run as root inside the container</span>
+RUN useradd --create-home appuser
+USER appuser
+
+EXPOSE 8000
+CMD ["gunicorn", "--workers", "2", "--bind", "0.0.0.0:8000", "app:app"]</code></pre></li>
+<li>Build the image and run a container from it, mapping port 8000 on your computer to port 8000 in the container:
+<pre><code>docker build -t flask-app:v1 .
+docker run --rm -p 8000:8000 flask-app:v1</code></pre></li>
+<li>Open <code>http://localhost:8000/api/greet/docker</code>. Press Ctrl+C to stop the container.</li>
+</ol>
+<p>Each line of the Dockerfile adds a <strong>layer</strong>. Copying <code>requirements.txt</code> and installing packages <em>before</em> copying the code means that when you change only the code, Docker reuses the cached package layer and rebuilds in seconds.</p>
+
+<h2 id="step-by-step-push-to-ecr">Step by step: push to ECR</h2>
+<p>This script creates a private repository, logs Docker in to it, and pushes the image. Run it from the folder with the Dockerfile:</p>
+<pre class="file" data-file="push_to_ecr.sh"><code><span class="cm">#!/bin/bash</span>
+<span class="cm"># push_to_ecr.sh - build the image and push it to your ECR repository</span>
+set -euo pipefail
+REGION=us-east-1
+ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+REPO=flask-app
+REGISTRY=$ACCOUNT.dkr.ecr.$REGION.amazonaws.com
+
+<span class="cm"># 1. Create the repository (only needed once; ignore the error if it exists)</span>
+aws ecr create-repository --repository-name $REPO --region $REGION \
+  --image-scanning-configuration scanOnPush=true || true
+
+<span class="cm"># 2. Let Docker log in to your private registry (the password lasts 12 hours)</span>
+aws ecr get-login-password --region $REGION |
+  docker login --username AWS --password-stdin $REGISTRY
+
+<span class="cm"># 3. Build for the CPU type Fargate will run (x86_64), tag, and push</span>
+docker build --platform linux/amd64 -t $REPO:v1 .
+docker tag $REPO:v1 $REGISTRY/$REPO:v1
+docker push $REGISTRY/$REPO:v1
+
+echo "Image: $REGISTRY/$REPO:v1"</code></pre>
+<p>The image address looks like <code>123456789012.dkr.ecr.us-east-1.amazonaws.com/flask-app:v1</code>: registry, repository, and a <strong>tag</strong> (<code>v1</code>). Use a new tag for every version (<code>v2</code>, or the Git commit ID) rather than reusing <code>latest</code>; then you always know exactly what's running, and rolling back means deploying the old tag.</p>
+<div class="warn"><strong>Apple Silicon and ARM laptops</strong><p>Images built on an M-series Mac are ARM images by default. The <code>--platform linux/amd64</code> flag builds an x86 image to match Fargate's default. Forgetting it produces containers that exit immediately with “exec format error”. (Alternatively, run on ARM by setting the service's CPU architecture to <code>ARM64</code>, which is also a little cheaper.)</p></div>
+
+<h2 id="step-by-step-run-it-with-ecs-express-mode">Step by step: run it with ECS Express Mode</h2>
+<ol class="steps">
+<li>Create the two roles Express Mode needs (once per account). The <em>execution role</em> lets tasks pull your image and write logs; the <em>infrastructure role</em> lets ECS create the load balancer and networking for you:
+<pre class="file" data-file="create_ecs_roles.sh"><code><span class="cm">#!/bin/bash</span>
+<span class="cm"># create_ecs_roles.sh - the two roles ECS Express Mode needs (run once)</span>
+set -euo pipefail
+
+<span class="cm"># Role 1: lets ECS tasks pull your image from ECR and write logs</span>
+aws iam create-role --role-name ecsTaskExecutionRole \
+  --assume-role-policy-document '{
+    "Version": "2012-10-17",
+    "Statement": [{"Effect": "Allow",
+                   "Principal": {"Service": "ecs-tasks.amazonaws.com"},
+                   "Action": "sts:AssumeRole"}]}'
+aws iam attach-role-policy --role-name ecsTaskExecutionRole \
+  --policy-arn arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy
+
+<span class="cm"># Role 2: lets ECS create the load balancer, scaling and networking for you</span>
+aws iam create-role --role-name ecsInfrastructureRoleForExpressServices \
+  --assume-role-policy-document '{
+    "Version": "2012-10-17",
+    "Statement": [{"Effect": "Allow",
+                   "Principal": {"Service": "ecs.amazonaws.com"},
+                   "Action": "sts:AssumeRole"}]}'
+aws iam attach-role-policy --role-name ecsInfrastructureRoleForExpressServices \
+  --policy-arn arn:aws:iam::aws:policy/service-role/AmazonECSInfrastructureRoleforExpressGatewayServices</code></pre></li>
+<li>Create the service. Replace the account ID, and note that the app listens on port 8000:
+<pre><code>ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+IMAGE=$ACCOUNT.dkr.ecr.us-east-1.amazonaws.com/flask-app:v1
+
+aws ecs create-express-gateway-service \
+  --service-name flask-app \
+  --primary-container "{\"image\":\"$IMAGE\",\"containerPort\":8000}" \
+  --execution-role-arn arn:aws:iam::$ACCOUNT:role/ecsTaskExecutionRole \
+  --infrastructure-role-arn arn:aws:iam::$ACCOUNT:role/ecsInfrastructureRoleForExpressServices \
+  --health-check-path /health \
+  --monitor-resources</code></pre>
+If it fails with an error about assuming a role, the new roles haven't spread through AWS yet: wait a minute and run it again.</li>
+<li><code>--monitor-resources</code> shows progress as ECS creates the cluster, task definition, load balancer, security groups and scaling policy. After a few minutes the status becomes <code>ACTIVE</code>. Press Ctrl+C to stop watching (the service keeps running).</li>
+<li>Get the URL and try it:
+<pre><code>SERVICE_ARN=$(aws ecs list-services --cluster default --query "serviceArns[?contains(@, 'flask-app')] | [0]" --output text)
+aws ecs describe-express-gateway-service --service-arn $SERVICE_ARN \
+  --query "service.activeConfigurations[0].ingressPaths[0].endpoint" --output text</code></pre>
+<pre class="out">flask-app.ecs.us-east-1.on.aws</pre>
+Open <code>https://flask-app.ecs.us-east-1.on.aws/api/greet/fargate</code> (your exact address will differ). It's HTTPS, with a certificate AWS manages.</li>
+</ol>
+<p>You'll also find the service in the <strong>ECS</strong> console, under the <code>default</code> cluster, where you can see its tasks (running containers), their logs (sent to CloudWatch Logs automatically), metrics and deployments.</p>
+
+<h2 id="updating-the-app">Updating the app</h2>
+<p>Build and push a new tag, then point the service at it:</p>
+<pre><code>docker build --platform linux/amd64 -t flask-app:v2 .
+docker tag flask-app:v2 $ACCOUNT.dkr.ecr.us-east-1.amazonaws.com/flask-app:v2
+docker push $ACCOUNT.dkr.ecr.us-east-1.amazonaws.com/flask-app:v2
+
+aws ecs update-express-gateway-service --service-arn $SERVICE_ARN \
+  --primary-container "{\"image\":\"$ACCOUNT.dkr.ecr.us-east-1.amazonaws.com/flask-app:v2\",\"containerPort\":8000}" \
+  --monitor-resources</code></pre>
+<p>ECS starts containers from the new image, waits until they pass the health check, shifts traffic to them, and only then stops the old ones. If the new version fails its health checks or causes a burst of server errors, the deployment rolls back automatically. That's the “replace the server” update strategy from lesson 12, done for you.</p>
+
+<h2 id="configuration-and-secrets">Configuration and secrets</h2>
+<ul>
+<li><strong>Environment variables</strong> go in the container definition: <code>"environment":[{"name":"GREETING","value":"Salaam"}]</code>.</li>
+<li><strong>Secrets</strong> (database passwords, API keys) go in Secrets Manager or Parameter Store and are referenced with <code>"secrets":[{"name":"DB_PASSWORD","valueFrom":"arn:aws:secretsmanager:…"}]</code>. ECS injects them as environment variables at start-up; the execution role needs permission to read them.</li>
+<li>If your <em>code</em> calls AWS services (S3, DynamoDB, Bedrock), create a <strong>task role</strong> with those permissions and pass it with <code>--task-role-arn</code>. boto3 in the container picks it up automatically. Don't confuse it with the execution role, which ECS itself uses.</li>
+</ul>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<div class="cost"><strong>Cost</strong><p>You pay for the Fargate tasks (by vCPU and memory per second; the default 1 vCPU and 2 GB is roughly $35–40 a month per task running continuously) plus the Application Load Balancer (from about $16 a month) and CloudWatch logs. Unlike Lambda, this costs money while idle. Scale down or delete services you're not using.</p></div>
+<ul>
+<li><strong>Containers are disposable.</strong> Anything written to the container's disk disappears when it's replaced. Keep data in S3 or a database.</li>
+<li><strong>Health checks matter.</strong> A <code>/health</code> endpoint that returns 200 quickly is how ECS knows a container is ready, and how it decides to roll back a bad deployment.</li>
+<li><strong>Scan your images.</strong> The repository was created with scan-on-push, so ECR checks images for known vulnerabilities; findings appear in the ECR console. Rebuild regularly to pick up security fixes in the base image.</li>
+<li><strong>ECR storage costs</strong> about $0.10 per GB-month. A lifecycle policy on the repository can delete old untagged images automatically.</li>
+</ul>
+
+<h2 id="clean-up">Clean up</h2>
+<pre><code>aws ecs delete-express-gateway-service --service-arn $SERVICE_ARN --monitor-resources
+aws ecr delete-repository --repository-name flask-app --force</code></pre>
+<p>Deleting the service also removes the load balancer and other resources Express Mode created for it. The two IAM roles are free; keep them for later. Check the EC2 console's <span class="ui">Load Balancers</span> page a few minutes later to confirm nothing is left.</p>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Your container works locally but on ECS the tasks keep stopping with “exec format error”. What happened?</summary><div><p>The image was built for a different CPU architecture (ARM on an Apple Silicon Mac) than the one ECS runs (x86_64). Rebuild with <code>--platform linux/amd64</code>, or set the service's CPU architecture to ARM64.</p></div></details>
+<details class="ex"><summary>Explain the difference between the task execution role and the task role, with an example of a permission that belongs in each.</summary><div><p>The <em>execution role</em> is used by ECS to start the task: pulling the image from ECR (<code>ecr:BatchGetImage</code>), writing logs, reading secrets to inject. The <em>task role</em> is used by your application code while it runs: for example <code>s3:GetObject</code> on your bucket, or <code>bedrock:InvokeModel</code>.</p></div></details>
+<details class="ex"><summary>Why should you tag images <code>v1</code>, <code>v2</code>… (or with commit IDs) instead of always pushing <code>latest</code>?</summary><div><p>A unique tag tells you exactly which code is running, makes deployments explicit (the service changes because the tag changed), and makes rollback trivial: redeploy the previous tag. With <code>latest</code>, two containers could be running different code under the same name.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 13 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="web-app-on-ec2.html"><small>← Lesson 12</small>Deploying a Web App on a Server</a><a class="next" href="serverless.html"><small>Lesson 14 →</small>Serverless: Lambda and API Gateway</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

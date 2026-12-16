@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22. Amazon Bedrock: Calling LLMs from Your Code — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="Amazon Bedrock gives you large language models from Anthropic, Amazon, Meta, Mistral and others through one API, billed per token, with nothing to host. Get access, try models in the playground, then call them from Python with the Converse API: a single question, a multi-turn chat, and streaming replies.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:85%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a class="current" data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="bedrock-basics">
+<div class="crumb"><a href="index.html#llm" style="color:inherit;text-decoration:none">Part V · LLMs with Amazon Bedrock</a> <span class="lnum">Lesson 22 of 26</span></div>
+<h1>Amazon Bedrock: Calling LLMs from Your Code</h1>
+<p class="lede">Amazon Bedrock gives you large language models from Anthropic, Amazon, Meta, Mistral and others through one API, billed per token, with nothing to host. Get access, try models in the playground, then call them from Python with the Converse API: a single question, a multi-turn chat, and streaming replies.</p>
+<div class="meta">About 11 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Explain what Bedrock provides and how it is priced</li><li>Get access to models, including the one-time form for Anthropic models</li><li>Choose a model and use the right model ID or inference profile</li><li>Call a model from Python with Converse and ConverseStream</li><li>Manage conversation history and token costs</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#what-bedrock-is">What Bedrock is</a></li><li><a href="#tokens-and-prices">Tokens and prices</a></li><li><a href="#step-by-step-get-access">Step by step: get access</a></li><li><a href="#step-by-step-the-playground">Step by step: the playground</a></li><li><a href="#model-ids-and-inference-profiles">Model IDs and inference profiles</a></li><li><a href="#step-by-step-your-first-api-call">Step by step: your first API call</a></li><li><a href="#conversations-and-streaming">Conversations and streaming</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="what-bedrock-is">What Bedrock is</h2>
+<p>A <strong>large language model</strong> (LLM) is a model trained on enormous amounts of text that can follow instructions, answer questions, write and summarise, reason through problems, write code, and (for multimodal models) read images and documents. Training or even hosting a frontier model is far beyond a normal budget.</p>
+<p><strong>Amazon Bedrock</strong> is AWS's managed service for using such models. Model providers (Anthropic's Claude, Amazon's Nova, Meta's Llama, Mistral, and others) make their models available inside AWS; you call them through an API, pay per token, and never see a server. Your prompts and outputs stay within AWS's security boundary and aren't used to train the models.</p>
+<p>Around the models, Bedrock adds the tools the rest of this part uses: Knowledge Bases for answering from your documents (lesson 24), Guardrails for safety filters, and agents and tool use (lesson 25).</p>
+
+<h2 id="tokens-and-prices">Tokens and prices</h2>
+<p>Models read and write <strong>tokens</strong>: chunks of text, roughly three-quarters of an English word each on average. Prices are quoted per million input tokens (what you send: instructions, conversation history, documents) and per million output tokens (what the model writes), and output usually costs several times more than input.</p>
+<p>Prices differ hugely between models, by a factor of a hundred or more from the smallest to the most capable. Check the <strong>Amazon Bedrock pricing</strong> page for the models you use. As a feel for scale: a short question and a paragraph of answer is around a thousand tokens, so even with a top-tier model it costs a few cents at most, and with a small model, a small fraction of a cent.</p>
+<div class="key"><strong>Pick the model for the job</strong><p>Use the most capable model while you develop and judge quality. Then try cheaper, faster models on the same examples; for simple jobs (classification, extraction, short answers) a small model is often just as good at a fraction of the price. In the Claude family, Opus is the most capable of the general models, Sonnet balances speed and capability, and Haiku is the fastest and cheapest.</p></div>
+
+<h2 id="step-by-step-get-access">Step by step: get access</h2>
+<ol class="steps">
+<li>Open <strong>Amazon Bedrock</strong> in <code>us-east-1</code>. Model availability varies by region; us-east-1 and us-west-2 have the most.</li>
+<li>Go to <span class="ui">Model catalog</span>. Serverless models from most providers are enabled for your account automatically; you don't need to request each one.</li>
+<li><strong>Anthropic models need a one-time use-case form.</strong> Select a Claude model in the catalog (or open it in the playground) and fill in the short form describing your use. It's usually approved immediately.</li>
+<li>Some models show their own access requirements on their catalog page. Read them before choosing a model.</li>
+</ol>
+<div class="aside"><strong>The Free plan</strong><p>Third-party models on Bedrock are sold through AWS Marketplace, which accounts on the Free plan (lesson 2) may not be able to use. If a model refuses with an access or subscription error, upgrade the account to the Paid plan; your remaining credits still apply. Amazon's own Nova models are a good alternative to experiment with.</p></div>
+
+<h2 id="step-by-step-the-playground">Step by step: the playground</h2>
+<ol class="steps">
+<li>In Bedrock, open <span class="ui">Playgrounds → Chat / Text</span> and choose a model.</li>
+<li>Type a question and send it. Try a <strong>system prompt</strong> (instructions that apply to the whole conversation), such as “You are a patient teacher. Answer in at most three sentences.”</li>
+<li>Compare models: the playground can show two side by side on the same prompt, with the number of tokens and the time each took.</li>
+</ol>
+<p>The playground is the fastest way to try prompts before writing code. It's billed like any other use, per token.</p>
+
+<h2 id="model-ids-and-inference-profiles">Model IDs and inference profiles</h2>
+<p>Every model has an ID such as <code>anthropic.claude-opus-5-5</code> or <code>amazon.nova-lite-v1:0</code>. Most current models are called through an <strong>inference profile</strong>: the same ID with a prefix saying where AWS may route the request to find capacity:</p>
+<ul>
+<li><code>global.anthropic.claude-opus-5-5</code>: any region worldwide that has capacity. Most available, and (for Claude) priced without a premium.</li>
+<li><code>us.anthropic.claude-opus-5-5</code> (or <code>eu.</code>, <code>jp.</code>, <code>au.</code>…): only regions in that geography, for data-residency requirements. For Claude, these geographic profiles cost about 10% more.</li>
+</ul>
+<p>Calling a model with its bare ID often fails with an error saying on-demand throughput isn't supported and asking for an inference profile. List what you can use with:</p>
+<pre><code>aws bedrock list-inference-profiles --query "inferenceProfileSummaries[].inferenceProfileId" --output text</code></pre>
+<p>This course uses Claude Opus 5.5 (<code>global.anthropic.claude-opus-5-5</code>) in examples. Swap in <code>global.anthropic.claude-sonnet-5-5</code> or <code>global.anthropic.claude-haiku-5-5</code> to trade capability for speed and price, or any other model your account can use: the code doesn't change.</p>
+
+<h2 id="step-by-step-your-first-api-call">Step by step: your first API call</h2>
+<p>The <strong>Converse API</strong> is Bedrock's common interface for chat models: the same request shape works for every provider. A request has a model ID, optional system prompt, a list of messages (alternating <code>user</code> and <code>assistant</code>), and settings such as the maximum number of tokens to generate.</p>
+<pre class="file" data-file="bedrock_hello.py"><code><span class="cm"># bedrock_hello.py - one question to a model with the Converse API</span>
+import boto3
+
+MODEL_ID = "global.anthropic.claude-opus-5-5"   <span class="cm"># an inference profile ID (see the lesson)</span>
+
+bedrock = boto3.client("bedrock-runtime", region_name="us-east-1")
+
+response = bedrock.converse(
+    modelId=MODEL_ID,
+    system=[{"text": "You are a patient teacher. Answer in at most three sentences."}],
+    messages=[
+        {"role": "user", "content": [{"text": "What is an AWS availability zone?"}]},
+    ],
+    inferenceConfig={"maxTokens": 1024},
+)
+
+<span class="cm"># The reply is a list of content blocks; keep the text ones</span>
+blocks = response["output"]["message"]["content"]
+print("".join(b["text"] for b in blocks if "text" in b))
+
+usage = response["usage"]
+print(f"\n[{usage['inputTokens']} tokens in, {usage['outputTokens']} out, "
+      f"stop reason: {response['stopReason']}]")</code></pre>
+<pre class="out">An availability zone is one or more data centres within an AWS region, with independent power, cooling and networking. Zones in a region are a few kilometres apart and linked by fast private connections, so an application can run in several at once and keep working if one fails.
+
+[38 tokens in, 71 out, stop reason: end_turn]</pre>
+<p>(Your wording and token counts will differ: models don't give identical answers twice.) Your identity needs permission to call the model; as an administrator you have it. For applications, the role needs <code>bedrock:InvokeModel</code> (and <code>bedrock:InvokeModelWithResponseStream</code> for streaming), as lesson 23 shows.</p>
+<p>A few things to notice:</p>
+<ul>
+<li>The reply's <code>content</code> is a list of <strong>blocks</strong>. Besides text, a model can return reasoning blocks (current Claude models think before answering), tool requests (lesson 25), and more. Always pick out the block types you need rather than assuming the first block is the text.</li>
+<li><code>stopReason</code> tells you why the model stopped: <code>end_turn</code> (finished), <code>max_tokens</code> (cut off by your limit: raise <code>maxTokens</code>), <code>tool_use</code>, or a safety-related reason. Check it before trusting a reply.</li>
+<li><code>usage</code> gives the tokens you're billed for. Log it.</li>
+<li>Settings like <code>temperature</code> are accepted by some models and rejected by others; current Claude models don't accept them. Steer behaviour with the system prompt instead.</li>
+</ul>
+
+<h2 id="conversations-and-streaming">Conversations and streaming</h2>
+<p>Models have no memory between calls. A “conversation” is your code sending the <em>whole</em> history each time: every previous user message and assistant reply, plus the new question. This terminal chat does exactly that, and uses <code>converse_stream</code> to print the reply word by word as it's generated, which makes long answers feel much faster:</p>
+<pre class="file" data-file="bedrock_chat.py"><code><span class="cm"># bedrock_chat.py - a terminal chat that remembers the conversation and streams replies</span>
+import boto3
+
+MODEL_ID = "global.anthropic.claude-opus-5-5"
+SYSTEM = [{"text": "You are a friendly assistant helping a beginner learn AWS. "
+                   "Be concise. If you're not sure about a price or limit, say so."}]
+
+bedrock = boto3.client("bedrock-runtime", region_name="us-east-1")
+messages = []   <span class="cm"># the whole conversation; the model itself remembers nothing</span>
+
+while True:
+    question = input("\nYou: ").strip()
+    if question.lower() in {"", "quit", "exit"}:
+        break
+    messages.append({"role": "user", "content": [{"text": question}]})
+
+    stream = bedrock.converse_stream(modelId=MODEL_ID, system=SYSTEM, messages=messages,
+                                     inferenceConfig={"maxTokens": 2048})
+    reply = ""
+    print("Assistant: ", end="", flush=True)
+    for event in stream["stream"]:
+        delta = event.get("contentBlockDelta", {}).get("delta", {})
+        if "text" in delta:                       <span class="cm"># print text as it arrives</span>
+            print(delta["text"], end="", flush=True)
+            reply += delta["text"]
+        if "metadata" in event:
+            u = event["metadata"]["usage"]
+            print(f"\n[{u['inputTokens']} in / {u['outputTokens']} out]")
+
+    messages.append({"role": "assistant", "content": [{"text": reply}]})</code></pre>
+<pre class="out">You: What's the cheapest way to host a static website on AWS?
+Assistant: For most personal sites, Amplify Hosting or an S3 bucket behind CloudFront…
+[52 in / 118 out]
+
+You: Which of those is easier?
+Assistant: Amplify Hosting: you upload a zip or connect a GitHub repository…
+[183 in / 96 out]</pre>
+<p>Notice the input tokens grow with each turn, because the history is resent. Long conversations get more expensive per message, so real apps trim or summarise old turns.</p>
+
+<div class="aside"><strong>The Anthropic SDK on Bedrock</strong><p>For Claude models specifically, you can also use Anthropic's own Python SDK against Bedrock (<code>pip install "anthropic[bedrock]"</code>, then <code>AnthropicBedrockMantle(aws_region="us-east-1")</code> with model <code>anthropic.claude-opus-5-5</code>). It uses your normal AWS credentials and gives access to Claude-specific features in Anthropic's request format. The Converse API used here has the advantage of working unchanged with every model provider on Bedrock.</p></div>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<ul>
+<li><strong>Never call Bedrock directly from a browser or mobile app</strong> with AWS credentials embedded. Put a backend in between (lesson 23).</li>
+<li><strong>Set <code>maxTokens</code></strong> to a sensible limit; it caps the cost of each reply.</li>
+<li><strong>Quotas</strong>: each model has tokens-per-minute and requests-per-minute limits for your account. A <code>ThrottlingException</code> means you've hit one; boto3 retries a few times automatically, and you can request increases in Service Quotas.</li>
+<li><strong>Models are deprecated</strong> over time. Keep the model ID in configuration, not scattered through code, so switching is one change. Bedrock's model lifecycle page lists retirement dates.</li>
+<li><strong>Logs</strong>: Bedrock can log every prompt and response to CloudWatch or S3 (<span class="ui">Settings → Model invocation logging</span>). Useful for debugging, but those logs contain your users' data, so treat them accordingly.</li>
+</ul>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Change <code>bedrock_hello.py</code> to use a Haiku model and compare the answer, the token counts and the time taken.</summary><div><p>Set <code>MODEL_ID = "global.anthropic.claude-haiku-5-5"</code>. For a simple factual question, the answers are usually similarly good; Haiku is faster and much cheaper per token. Timing: wrap the call with <code>time.perf_counter()</code>, or read <code>response["metrics"]["latencyMs"]</code>.</p></div></details>
+<details class="ex"><summary>The reply ends mid-sentence and <code>stopReason</code> is <code>max_tokens</code>. What happened and what do you do?</summary><div><p>The model hit your <code>maxTokens</code> limit before finishing. Raise <code>maxTokens</code>, or ask for a shorter answer in the prompt. Remember that thinking counts towards output tokens, so leave room for it.</p></div></details>
+<details class="ex"><summary>After 30 turns, each message in your chat costs much more than the first. Why, and give two fixes.</summary><div><p>Every request resends the full history, so input tokens grow with each turn. Fixes: keep only the last N turns; or periodically ask the model to summarise the conversation so far and replace old turns with the summary. (Prompt caching, which Bedrock supports for some models, also cuts the cost of repeated history.)</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 22 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="scaling-up.html"><small>← Lesson 21</small>Scaling Up: GPUs, Spot Training and JumpStart</a><a class="next" href="chat-api.html"><small>Lesson 23 →</small>Building a Chat API with Bedrock and Lambda</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

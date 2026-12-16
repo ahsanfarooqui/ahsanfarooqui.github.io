@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20. Deploying a Model for Predictions — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="A trained model is a file in S3; to be useful it has to answer questions. Put the XGBoost model behind a serverless SageMaker AI endpoint, call it from Python, compare serverless, real-time and batch options, and delete it all cleanly, because endpoints are where ML bills come from.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:77%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a class="current" data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="deploying-models">
+<div class="crumb"><a href="index.html#ml" style="color:inherit;text-decoration:none">Part IV · Machine Learning with SageMaker AI</a> <span class="lnum">Lesson 20 of 26</span></div>
+<h1>Deploying a Model for Predictions</h1>
+<p class="lede">A trained model is a file in S3; to be useful it has to answer questions. Put the XGBoost model behind a serverless SageMaker AI endpoint, call it from Python, compare serverless, real-time and batch options, and delete it all cleanly, because endpoints are where ML bills come from.</p>
+<div class="meta">About 10 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Explain the model, endpoint configuration and endpoint objects</li><li>Deploy a model to a serverless endpoint and invoke it</li><li>Choose between serverless, real-time, asynchronous and batch inference</li><li>Call an endpoint from an app through Lambda</li><li>Delete endpoints and confirm nothing is left running</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#three-objects">Three objects</a></li><li><a href="#choosing-how-to-serve">Choosing how to serve</a></li><li><a href="#step-by-step-deploy-to-a-serverless-endpoint">Step by step: deploy to a serverless endpoint</a></li><li><a href="#step-by-step-get-predictions">Step by step: get predictions</a></li><li><a href="#calling-the-model-from-an-app">Calling the model from an app</a></li><li><a href="#batch-transform-no-endpoint-at-all">Batch transform: no endpoint at all</a></li><li><a href="#updating-a-model">Updating a model</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#clean-up">Clean up</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="three-objects">Three objects</h2>
+<p>Hosting a model on SageMaker AI involves three objects, created in order:</p>
+<ol>
+<li>A <strong>model</strong>: which container image serves predictions, plus the <code>model.tar.gz</code> to load into it, plus the execution role.</li>
+<li>An <strong>endpoint configuration</strong>: how to host it: on which instance type and how many, or serverless with how much memory.</li>
+<li>An <strong>endpoint</strong>: the running HTTPS API built from a configuration. Updating an endpoint means pointing it at a new configuration; SageMaker swaps over without downtime.</li>
+</ol>
+<p>We'll create them directly with boto3, so you can see every piece. (The SageMaker Python SDK can also do it in fewer lines, but hides what's happening.)</p>
+
+<h2 id="choosing-how-to-serve">Choosing how to serve</h2>
+<table class="nums">
+<tr><th>Option</th><th>How it runs</th><th>You pay for</th><th>Good for</th></tr>
+<tr><td><strong>Serverless</strong></td><td>Starts capacity on demand, scales to zero</td><td>compute time per request, and data processed</td><td>low or unpredictable traffic, demos, CPU models up to a few GB</td></tr>
+<tr><td><strong>Real-time</strong></td><td>One or more instances always running</td><td>every hour the instances exist</td><td>steady traffic, low latency, GPUs, large models</td></tr>
+<tr><td><strong>Asynchronous</strong></td><td>Queues requests, writes results to S3; can scale to zero</td><td>instance time while processing</td><td>large inputs or slow predictions (minutes)</td></tr>
+<tr><td><strong>Batch transform</strong></td><td>A job that runs a model over a whole S3 dataset, then stops</td><td>instance time for the job</td><td>scoring files overnight; no endpoint at all</td></tr>
+</table>
+<p>For learning, <strong>serverless</strong> is ideal: an idle serverless endpoint costs nothing. The trade-off is a <strong>cold start</strong> of several seconds when a request arrives after a quiet period.</p>
+
+<h2 id="step-by-step-deploy-to-a-serverless-endpoint">Step by step: deploy to a serverless endpoint</h2>
+<p>Run this with the model location printed at the end of lesson 19's XGBoost job. The image address is the same XGBoost container used for training (for another region, look it up with <code>image_uris.retrieve</code> as in lesson 19).</p>
+<pre class="file" data-file="deploy_endpoint.py"><code><span class="cm"># deploy_endpoint.py - put the trained model behind a serverless endpoint (boto3)</span>
+import sys
+import time
+
+import boto3
+
+REGION = "us-east-1"
+ROLE = "arn:aws:iam::123456789012:role/service-role/AmazonSageMaker-ExecutionRole-XXXX"
+MODEL_DATA = sys.argv[1]        <span class="cm"># the s3://.../model.tar.gz printed by train_xgboost.py</span>
+IMAGE = "683313688378.dkr.ecr.us-east-1.amazonaws.com/sagemaker-xgboost:1.7-1"
+NAME = "breast-cancer-xgb-" + time.strftime("%Y%m%d-%H%M%S")
+
+sm = boto3.client("sagemaker", region_name=REGION)
+
+<span class="cm"># 1. A "model" = which container to run + where the trained weights are</span>
+sm.create_model(
+    ModelName=NAME,
+    ExecutionRoleArn=ROLE,
+    PrimaryContainer={"Image": IMAGE, "ModelDataUrl": MODEL_DATA},
+)
+
+<span class="cm"># 2. An endpoint configuration = how to host it. Serverless: no instances to manage,</span>
+<span class="cm">#    pay only while requests are processed, scales to zero when idle.</span>
+sm.create_endpoint_config(
+    EndpointConfigName=NAME,
+    ProductionVariants=[{
+        "VariantName": "main",
+        "ModelName": NAME,
+        "ServerlessConfig": {"MemorySizeInMB": 2048, "MaxConcurrency": 2},
+    }],
+)
+
+<span class="cm"># 3. The endpoint itself: an HTTPS API that runs predictions</span>
+sm.create_endpoint(EndpointName="breast-cancer", EndpointConfigName=NAME)
+print("Creating endpoint 'breast-cancer' (takes a few minutes)...")
+sm.get_waiter("endpoint_in_service").wait(EndpointName="breast-cancer")
+print("InService")</code></pre>
+<pre><code>python deploy_endpoint.py s3://sagemaker-us-east-1-123456789012/breast-cancer-xgb/…/output/model.tar.gz</code></pre>
+<pre class="out">Creating endpoint 'breast-cancer' (takes a few minutes)...
+InService</pre>
+<p>In the console, <span class="ui">SageMaker AI → Inference → Endpoints</span> shows <code>breast-cancer</code> as <em>InService</em>, with links to its configuration, metrics and logs.</p>
+
+<h2 id="step-by-step-get-predictions">Step by step: get predictions</h2>
+<p>This sends the 86 held-out test rows (from lesson 19's <code>test.csv</code>) in one request and scores the answers:</p>
+<pre class="file" data-file="predict.py"><code><span class="cm"># predict.py - send the held-out test rows to the endpoint and score the answers</span>
+import boto3
+import pandas as pd
+
+runtime = boto3.client("sagemaker-runtime", region_name="us-east-1")
+
+test = pd.read_csv("test.csv", header=None)
+labels, features = test.iloc[:, 0], test.iloc[:, 1:]
+
+<span class="cm"># The built-in XGBoost container accepts CSV rows (features only, no label)</span>
+body = features.to_csv(header=False, index=False)
+resp = runtime.invoke_endpoint(EndpointName="breast-cancer",
+                               ContentType="text/csv", Body=body)
+text = resp["Body"].read().decode()
+probs = [float(p) for p in text.replace("\n", ",").split(",") if p.strip()]
+
+predicted = [1 if p &gt;= 0.5 else 0 for p in probs]
+accuracy = sum(int(p == y) for p, y in zip(predicted, labels)) / len(labels)
+print(f"{len(probs)} predictions, first five: {[round(p, 3) for p in probs[:5]]}")
+print(f"Test accuracy: {accuracy:.3f}")</code></pre>
+<pre class="out">86 predictions, first five: [0.998, 0.004, 0.011, 0.002, 0.987]
+Test accuracy: 0.965</pre>
+<p>Your numbers will differ slightly; anything around 0.93–0.98 is typical for this dataset. The XGBoost container returns one probability per input row: the model's estimate that the tumour is benign. Turning a probability into a decision means choosing a <strong>threshold</strong>. 0.5 is the default, but in medicine you might lower the threshold for calling something malignant, accepting more false alarms in exchange for fewer missed cancers.</p>
+<p>The request is a normal HTTPS call signed with your credentials, made by <code>sagemaker-runtime</code>'s <code>invoke_endpoint</code>. Only identities with <code>sagemaker:InvokeEndpoint</code> permission on this endpoint can call it.</p>
+
+<h2 id="calling-the-model-from-an-app">Calling the model from an app</h2>
+<p>Endpoints aren't public web addresses. To use the model from a website or mobile app, put a small Lambda function in front of it (lesson 14): API Gateway receives the request, the function validates the input and calls <code>invoke_endpoint</code>, and its execution role has <code>sagemaker:InvokeEndpoint</code> on <code>arn:aws:sagemaker:us-east-1:123456789012:endpoint/breast-cancer</code>. The same pattern, a thin authenticated API in front of a model, is how you'll expose LLMs in lesson 23.</p>
+
+<h2 id="batch-transform-no-endpoint-at-all">Batch transform: no endpoint at all</h2>
+<p>If you only need predictions for a file now and then (score last night's data, say), skip the endpoint. A <strong>batch transform job</strong> starts instances, runs the model over every file under an S3 prefix, writes results to another prefix, and shuts down:</p>
+<pre><code>aws sagemaker create-transform-job \
+  --transform-job-name breast-cancer-batch-1 \
+  --model-name breast-cancer-xgb-20261216-140211 \
+  --transform-input '{"DataSource":{"S3DataSource":{"S3DataType":"S3Prefix","S3Uri":"s3://yourname-cloud-course-2026/ml/to-score/"}},"ContentType":"text/csv","SplitType":"Line"}' \
+  --transform-output '{"S3OutputPath":"s3://yourname-cloud-course-2026/ml/scored/"}' \
+  --transform-resources '{"InstanceType":"ml.m5.large","InstanceCount":1}'</code></pre>
+<p>The input files must contain features only (no label column). Each input file produces a matching <code>.out</code> file of predictions.</p>
+
+<h2 id="updating-a-model">Updating a model</h2>
+<p>To deploy a retrained model: create a new model object and a new endpoint configuration, then <code>sm.update_endpoint(EndpointName="breast-cancer", EndpointConfigName=new_name)</code>. SageMaker brings up the new version, shifts traffic, and removes the old one. Keep the old configuration around until the new one has proved itself, so rolling back is one call.</p>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<div class="warn"><strong>Real-time endpoints bill every hour until deleted</strong><p>A real-time endpoint on <code>ml.m5.large</code> costs roughly $85 a month even if nobody calls it, and GPU endpoints cost many times that. Serverless endpoints don't bill while idle, but delete them anyway when you're done. Check <span class="ui">Endpoints</span> in every region you've used before you close your laptop.</p></div>
+<ul>
+<li><strong>Serverless limits</strong>: CPU only, memory up to 6 GB, and a cold-start delay. Large models and GPUs need real-time or asynchronous endpoints.</li>
+<li><strong>Monitor</strong>: each endpoint publishes invocations, errors and latency to CloudWatch. Over time, real-world data drifts away from the training data; retrain when accuracy drops.</li>
+<li><strong>Validate inputs</strong> before sending them: the endpoint will happily score nonsense and return a confident-looking number.</li>
+</ul>
+
+<h2 id="clean-up">Clean up</h2>
+<p>Delete in reverse order of creation:</p>
+<pre class="file" data-file="cleanup_endpoint.py"><code><span class="cm"># cleanup_endpoint.py - delete the endpoint, its configuration and the model</span>
+import boto3
+
+sm = boto3.client("sagemaker", region_name="us-east-1")
+endpoint = sm.describe_endpoint(EndpointName="breast-cancer")
+config = endpoint["EndpointConfigName"]
+models = [v["ModelName"] for v in
+          sm.describe_endpoint_config(EndpointConfigName=config)["ProductionVariants"]]
+
+sm.delete_endpoint(EndpointName="breast-cancer")         <span class="cm"># this is what stops billing</span>
+sm.delete_endpoint_config(EndpointConfigName=config)
+for name in models:
+    sm.delete_model(ModelName=name)
+print("Deleted endpoint, config", config, "and models", models)</code></pre>
+<p>Then confirm in the console that <span class="ui">Endpoints</span> is empty. Models and endpoint configurations cost nothing on their own, but tidying them avoids confusion.</p>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>A hospital app needs a prediction about twice an hour during the day and none at night. Which inference option would you choose?</summary><div><p>Serverless: traffic is low and sporadic, and the model is small and CPU-based. It costs almost nothing when idle. The occasional cold start of a few seconds is acceptable for this use; if not, provisioned concurrency for serverless endpoints keeps some capacity warm for a fee.</p></div></details>
+<details class="ex"><summary>Why does <code>predict.py</code> send all 86 rows in one request instead of 86 separate requests?</summary><div><p>One request means one round trip and one invocation's overhead instead of 86, which is faster and cheaper. Endpoints accept batches up to a payload size limit (a few MB); for much larger jobs, batch transform is the better tool.</p></div></details>
+<details class="ex"><summary>Write the IAM policy statement a Lambda function needs to call this endpoint and nothing else.</summary><div><p><code>{"Effect": "Allow", "Action": "sagemaker:InvokeEndpoint", "Resource": "arn:aws:sagemaker:us-east-1:123456789012:endpoint/breast-cancer"}</code></p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 20 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="training-jobs.html"><small>← Lesson 19</small>Training a Model with SageMaker AI</a><a class="next" href="scaling-up.html"><small>Lesson 21 →</small>Scaling Up: GPUs, Spot Training and JumpStart</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

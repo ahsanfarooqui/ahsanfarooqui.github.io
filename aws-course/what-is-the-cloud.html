@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. What the Cloud Actually Is — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="The cloud is other people&#x27;s computers, rented by the second through an API. This lesson explains what that means, why it changed how software is built, how AWS is organised into regions and zones, and how you will talk to it throughout this course.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:4%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a class="current" data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="what-is-the-cloud">
+<div class="crumb"><a href="index.html#basics" style="color:inherit;text-decoration:none">Part I · Cloud Foundations</a> <span class="lnum">Lesson 1 of 26</span></div>
+<h1>What the Cloud Actually Is</h1>
+<p class="lede">The cloud is other people's computers, rented by the second through an API. This lesson explains what that means, why it changed how software is built, how AWS is organised into regions and zones, and how you will talk to it throughout this course.</p>
+<div class="meta">About 8 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Explain in plain words what a cloud provider rents you</li><li>Describe the difference between regions and availability zones</li><li>Say what you are responsible for and what AWS is responsible for</li><li>Name the three ways to use AWS: the console, the CLI and the SDKs</li><li>Know which services this course covers and why</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#renting-computers-by-the-second">Renting computers by the second</a></li><li><a href="#services-not-servers">Services, not servers</a></li><li><a href="#regions-and-availability-zones">Regions and availability zones</a></li><li><a href="#who-is-responsible-for-what">Who is responsible for what</a></li><li><a href="#paying-for-it">Paying for it</a></li><li><a href="#three-ways-to-talk-to-aws">Three ways to talk to AWS</a></li><li><a href="#the-road-ahead">The road ahead</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="renting-computers-by-the-second">Renting computers by the second</h2>
+<p>Imagine you have written a small web app and want other people to use it. Before the cloud, you had two options. You could buy a server, put it somewhere with power, cooling and a fast internet line, install an operating system, and look after it forever. Or you could rent a server by the month from a hosting company, and still have to guess how big it should be.</p>
+<p>A cloud provider such as <strong>Amazon Web Services (AWS)</strong> offers a third option. It owns enormous data centres full of computers, disks and network equipment, and rents them to you in small pieces, for as long as you need them, controlled entirely by software:</p>
+<ul>
+<li>You ask for a computer with 2 CPUs and 4 GB of memory. It's ready in about a minute. You pay for each second it runs, and nothing once you switch it off.</li>
+<li>You ask for storage. You pay per gigabyte per month for what you actually store, and it never “fills up”.</li>
+<li>You ask for a database, a load balancer or access to a large language model. AWS runs it for you; you just use it.</li>
+</ul>
+<p>Everything is requested through an <strong>API</strong> (application programming interface): a web address that accepts requests like “start a server of this size”. The buttons you click in the AWS website, the commands you type in a terminal and the code you write all end up calling the same API.</p>
+
+<div class="key"><strong>The key idea</strong><p>The cloud turns hardware into something you request with a command and pay for by usage. That gives you three superpowers: you can start small and grow, you can experiment cheaply and throw things away, and you can automate everything, because everything is an API call.</p></div>
+
+<h2 id="services-not-servers">Services, not servers</h2>
+<p>AWS started in 2006 with two services: S3 for storing files and EC2 for renting virtual servers. Today it has more than two hundred. They sit on a spectrum from “you manage almost everything” to “you manage almost nothing”:</p>
+<table class="nums">
+<tr><th>Kind</th><th>You look after</th><th>AWS looks after</th><th>Example in this course</th></tr>
+<tr><td>Infrastructure</td><td>operating system, software, updates, scaling</td><td>hardware, network, data centre</td><td>EC2 virtual servers (lesson 7)</td></tr>
+<tr><td>Containers</td><td>your container image</td><td>servers that run it</td><td>ECS Express Mode (lesson 13)</td></tr>
+<tr><td>Serverless</td><td>just your code</td><td>everything that runs it, including scaling to zero</td><td>Lambda (lesson 14)</td></tr>
+<tr><td>Managed services</td><td>your data and settings</td><td>the whole software stack</td><td>RDS databases, SageMaker AI, Bedrock</td></tr>
+</table>
+<p>A useful rule for beginners: <strong>pick the most managed option that does what you need.</strong> Every layer you hand to AWS is one less thing to patch, back up and wake up for at 3 a.m. You will see this rule applied again and again in the course.</p>
+
+<h2 id="regions-and-availability-zones">Regions and availability zones</h2>
+<p>AWS's data centres are grouped by geography. Two words matter:</p>
+<ul>
+<li>A <strong>region</strong> is a geographical area, such as <code>us-east-1</code> (Northern Virginia), <code>eu-west-1</code> (Ireland) or <code>ap-south-1</code> (Mumbai). There are more than thirty. Regions are independent: resources you create in one region don't appear in another, and prices differ slightly between them.</li>
+<li>An <strong>availability zone</strong> (AZ) is one or more data centres inside a region, with its own power and networking, a few kilometres from the others. Most regions have three or more, named like <code>us-east-1a</code>, <code>us-east-1b</code>. If a fire or flood takes out one zone, the others keep running.</li>
+</ul>
+
+<figure class="diagram">
+<svg viewBox="0 0 680 250" role="img" aria-label="A region contains several availability zones, each with data centres">
+  <rect x="20" y="20" width="420" height="210" rx="14" class="bls"/>
+  <text x="40" y="46" class="lg b">Region: us-east-1 (N. Virginia)</text>
+  <rect x="40" y="66" width="120" height="146" rx="10" class="fl"/><text x="100" y="88" class="c sm">AZ us-east-1a</text>
+  <rect x="178" y="66" width="120" height="146" rx="10" class="fl"/><text x="238" y="88" class="c sm">AZ us-east-1b</text>
+  <rect x="316" y="66" width="104" height="146" rx="10" class="fl"/><text x="368" y="88" class="c sm">AZ us-east-1c</text>
+  <g class="fl2">
+    <rect x="58" y="104" width="38" height="44" rx="3"/><rect x="104" y="104" width="38" height="44" rx="3"/><rect x="80" y="156" width="38" height="44" rx="3"/>
+    <rect x="196" y="104" width="38" height="44" rx="3"/><rect x="242" y="104" width="38" height="44" rx="3"/><rect x="219" y="156" width="38" height="44" rx="3"/>
+    <rect x="330" y="104" width="34" height="44" rx="3"/><rect x="372" y="104" width="34" height="44" rx="3"/><rect x="350" y="156" width="34" height="44" rx="3"/>
+  </g>
+  <path d="M160 140 H178 M298 140 H316" class="ac"/>
+  <rect x="480" y="40" width="180" height="78" rx="12" class="fl"/>
+  <text x="570" y="70" class="c">Region: eu-west-1</text><text x="570" y="92" class="c sm mu">(Ireland), its own AZs</text>
+  <rect x="480" y="140" width="180" height="78" rx="12" class="fl"/>
+  <text x="570" y="170" class="c">Region: ap-south-1</text><text x="570" y="192" class="c sm mu">(Mumbai), its own AZs</text>
+  <path d="M440 100 H480 M440 180 H480" class="dash"/>
+</svg>
+<figcaption><b>Regions contain availability zones; zones contain data centres.</b> Zones in a region are joined by fast private links (orange), so an app can run in two zones at once and survive the loss of one. Regions are far apart and independent.</figcaption>
+</figure>
+
+<p>Choosing a region comes down to three questions: Where are your users? (closer means faster.) Are there rules about where your data may live? And is the service you need available there? New services usually appear first in <code>us-east-1</code> and <code>us-west-2</code>. This course uses <code>us-east-1</code> everywhere so that every example works; if you choose another region, use it consistently.</p>
+
+<div class="warn"><strong>The most common beginner confusion</strong><p>“My server disappeared!” Almost always, it didn't: the console is showing a different region. The region selector is in the top-right corner of every console page. When something you created seems to be missing, check the region first.</p></div>
+
+<p>A few services are <strong>global</strong> rather than regional: IAM (who can do what, lesson 3), Route 53 (domain names, lesson 15), CloudFront (the content delivery network, lesson 11) and billing. Their console pages show “Global” in place of a region.</p>
+
+<h2 id="who-is-responsible-for-what">Who is responsible for what</h2>
+<p>AWS describes security as a <strong>shared responsibility</strong>. AWS secures the buildings, the hardware, the network and the software that runs its services: the security <em>of</em> the cloud. You are responsible for what you put <em>in</em> the cloud: who has access to your account, how your resources are configured, and your data.</p>
+<p>In practice almost every cloud security incident you will read about is on the customer side: a password without MFA, an access key pushed to GitHub, a storage bucket made public by accident, a server with every port open to the internet. This course shows you the safe default each time, and tells you why.</p>
+
+<h2 id="paying-for-it">Paying for it</h2>
+<p>AWS charges by usage, with each service measuring something different: hours a server runs, gigabytes stored, requests made, tokens sent to a language model. The bill arrives monthly, charged to the card you register. Three consequences shape how you should work:</p>
+<ol>
+<li><strong>Things you forget about keep costing money.</strong> A server you started for an experiment last month is still running unless you stopped it. Lesson 5 is entirely about controlling costs.</li>
+<li><strong>Experimenting is cheap if you clean up.</strong> Running a small server for an hour costs about a cent. The habit to build is: create, learn, delete.</li>
+<li><strong>New accounts get credits.</strong> AWS's Free Tier gives new accounts credits to spend while learning (lesson 2). Nearly everything in this course fits inside them if you clean up as you go.</li>
+</ol>
+
+<h2 id="three-ways-to-talk-to-aws">Three ways to talk to AWS</h2>
+<ul>
+<li><strong>The AWS Management Console</strong> is the website at <code>console.aws.amazon.com</code>. It's the best way to explore and to see what you've got. We start every service here.</li>
+<li><strong>The AWS CLI</strong> (command-line interface) lets you do the same things from a terminal: <code>aws s3 ls</code> lists your storage buckets. Commands can be copied, repeated and put in scripts, which makes them more reliable than clicking (lesson 4).</li>
+<li><strong>The SDKs</strong> are libraries for programming languages. In Python it's called <strong>boto3</strong>. Your applications use it to call AWS services: upload a file, write to a database, ask a language model a question.</li>
+</ul>
+<p>Later in the course you'll meet a fourth way: <strong>infrastructure as code</strong>, where you describe all your resources in a file and a tool creates them for you (lesson 17).</p>
+
+<h2 id="the-road-ahead">The road ahead</h2>
+<p>The course has three goals: deploy apps, train machine learning models, and use large language models. Each needs the foundations first:</p>
+<figure class="diagram">
+<svg viewBox="0 0 680 180" role="img" aria-label="The five parts of the course">
+  <path d="M40 80 H640" class="dash"/>
+  <circle cx="80" cy="80" r="36" class="fl"/><text x="80" y="76" class="c sm">Part I</text><text x="80" y="92" class="c sm">Foundations</text>
+  <circle cx="210" cy="80" r="36" class="fl"/><text x="210" y="76" class="c sm">Part II</text><text x="210" y="92" class="c sm">Building blocks</text>
+  <circle cx="340" cy="80" r="36" class="bls"/><text x="340" y="76" class="c sm">Part III</text><text x="340" y="92" class="c sm">Deploy apps</text>
+  <circle cx="470" cy="80" r="36" class="bls"/><text x="470" y="76" class="c sm">Part IV</text><text x="470" y="92" class="c sm">Train ML</text>
+  <circle cx="600" cy="80" r="36" class="acs"/><text x="600" y="76" class="c sm">Part V</text><text x="600" y="92" class="c sm">Use LLMs</text>
+  <text x="80" y="140" class="c sm mu">account, IAM,</text><text x="80" y="156" class="c sm mu">CLI, costs</text>
+  <text x="210" y="140" class="c sm mu">S3, EC2, VPC,</text><text x="210" y="156" class="c sm mu">databases, logs</text>
+  <text x="340" y="140" class="c sm mu">Amplify, ECS, Lambda,</text><text x="340" y="156" class="c sm mu">Route 53, CI/CD</text>
+  <text x="470" y="140" class="c sm mu">SageMaker AI:</text><text x="470" y="156" class="c sm mu">train, deploy</text>
+  <text x="600" y="140" class="c sm mu">Bedrock: chat,</text><text x="600" y="156" class="c sm mu">RAG, guardrails</text>
+  <text x="80" y="30" class="c sm">lessons 1–5</text><text x="210" y="30" class="c sm">6–10</text><text x="340" y="30" class="c sm">11–17</text><text x="470" y="30" class="c sm">18–21</text><text x="600" y="30" class="c sm">22–26</text>
+</svg>
+<figcaption><b>The route.</b> Parts I and II are needed by everything after them. Parts III, IV and V can be read in any order once you have the foundations.</figcaption>
+</figure>
+<p>Each service lesson follows the same pattern: <strong>what it is for</strong>, <strong>how to set it up</strong> step by step, <strong>how to work with it</strong> day to day, and <strong>what to keep in mind</strong>: the costs, limits and security settings that trip people up.</p>
+
+<div class="aside"><strong>The console changes; the ideas don't</strong><p>AWS redesigns console pages regularly, so a button may have moved or been renamed since this was written. When that happens, look for the same idea under a nearby name. The concepts, the CLI commands and the code change far more slowly.</p></div>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Your users are mostly in Germany. Which region would you probably pick, and what would make you choose a different one?</summary><div><p>A European region such as <code>eu-central-1</code> (Frankfurt) for low latency and to keep data in the EU. You might choose another if a service you need isn't available there yet (check the service's “Regional availability” page), or if a different region is noticeably cheaper and the extra latency doesn't matter, for example for overnight batch jobs.</p></div></details>
+<details class="ex"><summary>You run your app on one server in us-east-1a. The data centre loses power. What happens, and how would AWS's design let you avoid it?</summary><div><p>Your app goes down until the zone recovers. Running a second copy in another zone (say us-east-1b) behind a load balancer means one zone can fail while the other keeps serving. This is why managed services such as load balancers, RDS Multi-AZ and Lambda spread across zones automatically.</p></div></details>
+<details class="ex"><summary>Classify each as AWS's responsibility or yours: (a) replacing a failed disk in the data centre; (b) turning on MFA for your account; (c) patching the operating system of your EC2 server; (d) patching the operating system under Lambda.</summary><div><p>(a) AWS. (b) You. (c) You: on EC2 you manage the OS. (d) AWS: with serverless, the OS is part of what AWS manages. This is exactly the “more managed means less to look after” trade-off.</p></div></details>
+<details class="ex"><summary>A colleague says: “I made a database yesterday but it's gone today.” What's the first thing you check?</summary><div><p>The region selector in the top-right of the console. Resources are regional, and the console remembers the last region you used, which may not be the one you created the database in.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 1 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="next" href="account-setup.html"><small>Lesson 2 →</small>Creating Your AWS Account Safely</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

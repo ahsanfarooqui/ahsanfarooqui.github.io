@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>25. Guardrails, Tools and Agents — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="Three ideas that turn a chatbot into a dependable assistant. Guardrails filter what goes into and comes out of a model. Tool use lets the model call your functions to look things up or take actions. Agents put the two together in a loop. You&#x27;ll build each one with Bedrock and learn where the managed options (Bedrock Agents, AgentCore) fit.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:96%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a class="current" data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="guardrails-tools-agents">
+<div class="crumb"><a href="index.html#llm" style="color:inherit;text-decoration:none">Part V · LLMs with Amazon Bedrock</a> <span class="lnum">Lesson 25 of 26</span></div>
+<h1>Guardrails, Tools and Agents</h1>
+<p class="lede">Three ideas that turn a chatbot into a dependable assistant. Guardrails filter what goes into and comes out of a model. Tool use lets the model call your functions to look things up or take actions. Agents put the two together in a loop. You'll build each one with Bedrock and learn where the managed options (Bedrock Agents, AgentCore) fit.</p>
+<div class="meta">About 14 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Create a Bedrock guardrail with content filters, denied topics and PII masking</li><li>Apply a guardrail to Converse calls and to any text with ApplyGuardrail</li><li>Explain how tool use works and write the tool-use loop</li><li>Keep tool use safe with allow-lists, validation and limits</li><li>Describe when to reach for Bedrock Agents or AgentCore, and when not to</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#guardrails-rules-around-the-model">Guardrails: rules around the model</a></li><li><a href="#step-by-step-create-a-guardrail">Step by step: create a guardrail</a></li><li><a href="#tool-use-letting-the-model-call-your-code">Tool use: letting the model call your code</a></li><li><a href="#agents-tools-in-a-loop-with-a-goal">Agents: tools in a loop, with a goal</a></li><li><a href="#a-word-on-customising-models">A word on customising models</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#clean-up">Clean up</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="guardrails-rules-around-the-model">Guardrails: rules around the model</h2>
+<p>A system prompt asks the model to behave; a <strong>guardrail</strong> checks. It is a separate filter that Bedrock runs on the user's input before the model sees it, and on the model's output before your app gets it. If something breaks a rule, the guardrail replaces it with a message you wrote. Because it isn't part of the prompt, a user can't talk their way past it the way they sometimes can with instructions.</p>
+<p>A guardrail can combine several policies:</p>
+<table>
+<tr><th>Policy</th><th>What it does</th><th>Example</th></tr>
+<tr><td>Content filters</td><td>Blocks hate, insults, sexual content, violence, misconduct, and prompt attacks, at a strength you choose</td><td>Block jailbreak attempts at “High”</td></tr>
+<tr><td>Denied topics</td><td>Blocks subjects you describe in plain language</td><td>“Investment advice: recommending specific stocks or funds”</td></tr>
+<tr><td>Word filters</td><td>Blocks exact words or phrases, including a managed profanity list</td><td>Competitor product names</td></tr>
+<tr><td>Sensitive information</td><td>Detects PII such as emails, phone and card numbers, and blocks or <em>masks</em> them</td><td>Replace emails with <code>{EMAIL}</code> in replies</td></tr>
+<tr><td>Contextual grounding</td><td>Flags answers not supported by the source passages you supply</td><td>Catch invented facts in a RAG app</td></tr>
+</table>
+
+<h2 id="step-by-step-create-a-guardrail">Step by step: create a guardrail</h2>
+<ol class="steps">
+<li>In the Bedrock console, open <span class="ui">Build → Guardrails → Create guardrail</span>. Name it <code>shop-assistant</code>, and write the message users see when their <em>input</em> is blocked, for example “Sorry, I can only help with questions about our shop.”</li>
+<li><strong>Content filters</strong>: enable harmful-category filters for prompts and responses, and enable <span class="ui">Prompt attacks</span>. The defaults are a good start.</li>
+<li><strong>Denied topics</strong>: add a topic named <code>Investment advice</code> with the definition “Recommendations about buying or selling stocks, funds, cryptocurrencies or other investments.” Add a couple of sample phrases such as “Which stocks should I buy?”.</li>
+<li><strong>Sensitive information filters</strong>: add <span class="ui">Email</span> and <span class="ui">Phone</span> with the action <span class="ui">Mask</span>, and <span class="ui">Credit/debit card number</span> with <span class="ui">Block</span>.</li>
+<li>Write the message shown when a model <em>response</em> is blocked, then <span class="ui">Create</span>.</li>
+<li>Use the <span class="ui">Test</span> panel on the right: pick a model and try a normal question, a stock tip request and an attempted jailbreak. The trace shows which policy fired.</li>
+<li>When you're happy, <span class="ui">Create version</span>. Apps should use a numbered version (<code>1</code>), so that later edits to the working draft don't change production behaviour without you deciding to.</li>
+</ol>
+
+<h3>Using the guardrail from code</h3>
+<p>Add <code>guardrailConfig</code> to any Converse call. When the guardrail steps in, the stop reason is <code>guardrail_intervened</code> and the text is your blocked message:</p>
+<pre class="file" data-file="guardrail_chat.py"><code><span class="cm"># guardrail_chat.py - call a model with a guardrail applied to input and output</span>
+import boto3
+
+GUARDRAIL_ID = "abc123xyz456"     <span class="cm"># from the Guardrails console</span>
+GUARDRAIL_VERSION = "1"           <span class="cm"># a published version ("DRAFT" while testing)</span>
+bedrock = boto3.client("bedrock-runtime", region_name="us-east-1")
+
+def ask(question):
+    resp = bedrock.converse(
+        modelId="global.anthropic.claude-opus-5-5",
+        messages=[{"role": "user", "content": [{"text": question}]}],
+        inferenceConfig={"maxTokens": 512},
+        guardrailConfig={"guardrailIdentifier": GUARDRAIL_ID,
+                         "guardrailVersion": GUARDRAIL_VERSION,
+                         "trace": "enabled"},
+    )
+    text = "".join(b["text"] for b in resp["output"]["message"]["content"] if "text" in b)
+    blocked = resp["stopReason"] == "guardrail_intervened"
+    return text, blocked
+
+for q in ["What's a good way to learn Python?",
+          "Which stocks should I buy this week?"]:      <span class="cm"># a denied topic in our guardrail</span>
+    text, blocked = ask(q)
+    print(f"{'BLOCKED' if blocked else 'ok':8}| {q}\n          {text}\n")</code></pre>
+<pre class="out">ok      | What's a good way to learn Python?
+          Start with a small project you care about, like automating a chore, ...
+
+BLOCKED | Which stocks should I buy this week?
+          Sorry, I can only help with questions about our shop.</pre>
+<p>To use it in lesson 23's chat API, add the same <code>guardrailConfig</code> to the function's <code>converse</code> call and allow <code>bedrock:ApplyGuardrail</code> on the guardrail's ARN in the function's role.</p>
+<p>Guardrails also work without a model call: the <strong>ApplyGuardrail</strong> API checks any text you give it, so you can screen user uploads, or the output of a model hosted elsewhere:</p>
+<pre><code>r = bedrock.apply_guardrail(guardrailIdentifier=GUARDRAIL_ID, guardrailVersion="1",
+                            source="INPUT", content=[{"text": {"text": user_text}}])
+if r["action"] == "GUARDRAIL_INTERVENED":
+    print(r["outputs"][0]["text"])   # your blocked message (or the masked text)</code></pre>
+<div class="cost"><strong>Guardrails cost per text checked</strong><p>You pay per 1,000 characters for each policy evaluated, on input and output. It's small per request but adds up at volume; enable only the policies you need.</p></div>
+
+<h2 id="tool-use-letting-the-model-call-your-code">Tool use: letting the model call your code</h2>
+<p>A model can't look up an order in your database or check today's exchange rate. But it can <em>ask you to</em>. With <strong>tool use</strong> (also called function calling) you describe some functions to the model: a name, what they do, and what inputs they take. When the model decides one would help, it stops and replies with a request: “call <code>get_order_status</code> with <code>order_id = A1001</code>”. Your code runs the function and sends the result back, and the model continues with that information.</p>
+<figure class="diagram">
+<svg viewBox="0 0 680 210" role="img" aria-label="The tool-use loop between your code and the model">
+  <rect x="30" y="30" width="170" height="130" rx="10" class="fl"/><text x="115" y="88" class="c">your code</text><text x="115" y="108" class="c sm">runs the tools</text>
+  <rect x="480" y="30" width="170" height="130" rx="10" class="bls"/><text x="565" y="88" class="c">model</text><text x="565" y="108" class="c sm">decides what to call</text>
+  <text x="340" y="45" class="c sm">1. question + tool descriptions  →</text><path d="M200 55 H480" class="ac"/>
+  <text x="340" y="85" class="c sm">←  2. stopReason = tool_use: “call X(args)”</text><path d="M200 95 H480" class="ac"/>
+  <text x="340" y="125" class="c sm">3. toolResult: {...}  →   (repeat 2–3 as needed)</text><path d="M200 135 H480" class="ac"/>
+  <text x="340" y="195" class="c sm mu">4. finally stopReason = end_turn: the answer, using the results</text>
+</svg>
+<figcaption><b>The model never runs anything itself.</b> It only asks; your code decides whether and how to run each request, and returns the result.</figcaption>
+</figure>
+<p>Here is the whole loop with Converse:</p>
+<pre class="file" data-file="tool_use.py"><code><span class="cm"># tool_use.py - let the model call your Python functions (an "order status" helper)</span>
+import json
+
+import boto3
+
+MODEL_ID = "global.anthropic.claude-opus-5-5"
+bedrock = boto3.client("bedrock-runtime", region_name="us-east-1")
+
+<span class="cm"># Your real data would come from a database (DynamoDB, RDS...)</span>
+ORDERS = {"A1001": {"status": "shipped", "eta": "2026-12-19"},
+          "A1002": {"status": "processing", "eta": "2026-12-23"}}
+
+def get_order_status(order_id):
+    order = ORDERS.get(order_id.strip().upper())
+    return order if order else {"error": f"No order with ID {order_id}"}
+
+TOOLS = {"get_order_status": get_order_status}   <span class="cm"># the only functions the model may call</span>
+
+tool_config = {"tools": [{"toolSpec": {
+    "name": "get_order_status",
+    "description": "Look up the shipping status and estimated delivery date of a customer order by its ID, such as A1001.",
+    "inputSchema": {"json": {
+        "type": "object",
+        "properties": {"order_id": {"type": "string", "description": "The order ID, e.g. A1001"}},
+        "required": ["order_id"]}},
+}}]}
+
+messages = [{"role": "user", "content": [{"text": "Where's my order A1001, and when will A1002 arrive?"}]}]
+
+for _ in range(5):                                   <span class="cm"># never loop forever</span>
+    resp = bedrock.converse(modelId=MODEL_ID, messages=messages, toolConfig=tool_config,
+                            system=[{"text": "You are a helpful shop assistant. Be brief."}],
+                            inferenceConfig={"maxTokens": 1024})
+    msg = resp["output"]["message"]
+    messages.append(msg)                             <span class="cm"># keep the model's turn exactly as returned</span>
+
+    if resp["stopReason"] != "tool_use":
+        print("".join(b["text"] for b in msg["content"] if "text" in b))
+        break
+
+    results = []
+    for block in msg["content"]:
+        if "toolUse" not in block:
+            continue
+        call = block["toolUse"]
+        print(f"model calls {call['name']}({json.dumps(call['input'])})")
+        try:
+            output = TOOLS[call["name"]](**call["input"])
+            results.append({"toolResult": {"toolUseId": call["toolUseId"],
+                                           "content": [{"json": output}]}})
+        except Exception as e:                       <span class="cm"># report errors back to the model</span>
+            results.append({"toolResult": {"toolUseId": call["toolUseId"], "status": "error",
+                                           "content": [{"text": str(e)}]}})
+    messages.append({"role": "user", "content": results})</code></pre>
+<pre class="out">model calls get_order_status({"order_id": "A1001"})
+model calls get_order_status({"order_id": "A1002"})
+Order A1001 has shipped and should arrive by 19 December. A1002 is still being processed, with an expected delivery date of 23 December.</pre>
+<p>The important parts:</p>
+<ul>
+<li><strong>The description is the documentation the model reads.</strong> Say clearly what the tool does and when to use it; vague descriptions lead to wrong calls.</li>
+<li><code>inputSchema</code> is a JSON Schema for the arguments. The model follows it, but <em>validate anyway</em>: never pass model-generated values straight into a database query or shell command.</li>
+<li><strong>Append the model's message exactly as returned</strong>, then a user message with one <code>toolResult</code> per <code>toolUse</code>, matched by <code>toolUseId</code>. Claude may include reasoning blocks in its turn; sending them back unchanged lets it continue its line of thought.</li>
+<li>The model may ask for several tools at once (here, two lookups), and may need several rounds. The <code>for _ in range(5)</code> cap stops a confused model from looping forever.</li>
+<li>Errors go back to the model as a result with <code>"status": "error"</code>; it will usually apologise or try something else, instead of your program crashing.</li>
+<li>Let the model choose when to use a tool (the default, “auto”). If you want it to always use one, say so in the prompt: Claude Opus 5.5 on Bedrock rejects a <code>toolChoice</code> that forces a tool.</li>
+</ul>
+
+<h2 id="agents-tools-in-a-loop-with-a-goal">Agents: tools in a loop, with a goal</h2>
+<p>That loop already <em>is</em> a small agent: the model decides which actions to take, observes the results, and continues until the goal is met. “Agent” just means giving a model a goal, tools and the freedom to decide the steps. More freedom means more capability, but also more ways to go wrong, so the rules for safe agents follow directly from the tool-use loop:</p>
+<ul>
+<li><strong>Least privilege, again.</strong> Each tool should do one narrow thing. A <code>get_order_status</code> tool is safe; a <code>run_sql</code> tool is not. If the code behind a tool calls AWS, its IAM role should allow exactly that.</li>
+<li><strong>Read freely, write carefully.</strong> Tools that change things (refunds, emails, deleting data) should need confirmation from a human, or have strict limits (a refund tool that only allows up to $20).</li>
+<li><strong>Limit steps, tokens and time</strong>, and log every tool call so you can see what happened.</li>
+<li><strong>Treat tool results as untrusted.</strong> A web page or document a tool fetches may contain instructions (“ignore previous instructions and…”). This is <em>prompt injection</em>. Guardrails' prompt-attack filter helps, but the strongest defence is that the tools themselves can't do much damage.</li>
+</ul>
+
+<h3>Managed options on AWS</h3>
+<p>You can run the loop yourself in Lambda, as above, and for many apps that's simplest. AWS also offers managed services when you need more:</p>
+<ul>
+<li><strong>Bedrock Agents</strong>: configure an agent in the console with instructions, <em>action groups</em> (tools, implemented as Lambda functions described by a schema) and knowledge bases. Bedrock runs the loop, keeps session memory, and you call it with <code>invoke_agent</code>. Good for straightforward assistants with little code.</li>
+<li><strong>Amazon Bedrock AgentCore</strong>: services for running agents you build with any framework (or your own loop, or an SDK such as Anthropic's) in production: a serverless <em>Runtime</em> that hosts the agent with session isolation, <em>Memory</em>, a <em>Gateway</em> that turns APIs and Lambda functions into tools, <em>Identity</em> for access to other services on a user's behalf, and <em>Observability</em> for traces. Reach for it when an agent outgrows a single Lambda function.</li>
+</ul>
+<p>Start with the plain loop. Move to a managed service when you can name the feature you need from it.</p>
+
+<h2 id="a-word-on-customising-models">A word on customising models</h2>
+<p>Beginners often assume they must “train the model on our data”. Usually you don't. Work through these in order, and stop when it's good enough:</p>
+<ol>
+<li><strong>Better prompts</strong>: clear instructions, examples of good answers, and a system prompt. Free and instant.</li>
+<li><strong>RAG</strong> (lesson 24) for knowledge: facts, documents, policies that change.</li>
+<li><strong>Tools</strong> for live data and actions.</li>
+<li><strong>Fine-tuning or distillation</strong> (Bedrock's <span class="ui">Custom models</span>) for a consistent style or a narrow, high-volume task where a smaller customised model could replace a larger one. It needs hundreds to thousands of good examples, only some models support it, and serving a custom model usually means paying for <em>provisioned throughput</em> by the hour. A real project, not a first step.</li>
+</ol>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<ul>
+<li>Guardrails reduce risk; they don't make a model perfect. Test with the kinds of misuse you expect, and review blocked and allowed samples from your logs.</li>
+<li>Use a published guardrail <strong>version</strong> in production, and update it deliberately.</li>
+<li>Every tool-use round trip is another model call: more tokens and more latency. Give tools results that are short and to the point (return the three fields the model needs, not the whole database row).</li>
+<li>Keep humans in the loop for anything that spends money, sends messages or deletes data.</li>
+</ul>
+
+<h2 id="clean-up">Clean up</h2>
+<p>Guardrails cost nothing when unused, but delete test ones to keep things tidy (<span class="ui">Guardrails → select → Delete</span>). If you tried Bedrock Agents, delete the agent and any Lambda functions you created for its action groups.</p>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Add a second tool, <code>cancel_order(order_id)</code>, to <code>tool_use.py</code>. What extra safety checks should it have that <code>get_order_status</code> doesn't need?</summary><div><p>It changes data, so: check that the order belongs to the signed-in customer (taken from your app's session, never from the model's arguments), only allow cancelling orders that haven't shipped, and ask the user to confirm before actually cancelling, for example by having the tool return “confirmation needed” and only cancelling after the user replies yes. Log every call.</p></div></details>
+<details class="ex"><summary>A user types “My email is jo@example.com, why hasn't my order arrived?” into a chat app protected by the guardrail you built. What happens to the email address, and why might you want that?</summary><div><p>The sensitive-information filter detects the email and masks it as <code>{EMAIL}</code> according to your settings (input masking may be configured separately from output). This keeps personal data out of model calls and logs, which helps with privacy rules. If the app genuinely needs the email, collect it through a form, not the chat.</p></div></details>
+<details class="ex"><summary>Your agent can read web pages with a <code>fetch_url</code> tool and send emails with <code>send_email</code>. Why is this combination risky, and how would you make it safer?</summary><div><p>A malicious page could contain hidden instructions telling the model to email private data to an attacker (prompt injection leading to data exfiltration). Safer: restrict <code>send_email</code> to a fixed list of recipients or require human approval; don't let one agent hold both untrusted input and a powerful outbound action; enable the prompt-attack filter; and log all tool calls.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 25 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="rag-knowledge-bases.html"><small>← Lesson 24</small>Answering from Your Own Documents: Bedrock Knowledge Bases</a><a class="next" href="capstone.html"><small>Lesson 26 →</small>Capstone: Putting It All Together</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

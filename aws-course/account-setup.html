@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. Creating Your AWS Account Safely — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="Sign up, choose between the Free and Paid plans, lock down the all-powerful root user with multi-factor authentication, and set up the budget alerts that will email you before a mistake becomes a bill. Twenty minutes here prevents most beginner disasters.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:8%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a class="current" data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="account-setup">
+<div class="crumb"><a href="index.html#basics" style="color:inherit;text-decoration:none">Part I · Cloud Foundations</a> <span class="lnum">Lesson 2 of 26</span></div>
+<h1>Creating Your AWS Account Safely</h1>
+<p class="lede">Sign up, choose between the Free and Paid plans, lock down the all-powerful root user with multi-factor authentication, and set up the budget alerts that will email you before a mistake becomes a bill. Twenty minutes here prevents most beginner disasters.</p>
+<div class="meta">About 7 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Create an AWS account and understand the Free plan, the Paid plan and the credits</li><li>Explain why the root user is special and protect it with MFA</li><li>Create a zero-spend budget and a monthly budget that email you</li><li>Turn on the billing settings every new account should have</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#what-you-need-before-you-start">What you need before you start</a></li><li><a href="#step-by-step-sign-up">Step by step: sign up</a></li><li><a href="#the-free-plan-the-paid-plan-and-credits">The Free plan, the Paid plan and credits</a></li><li><a href="#the-root-user-and-why-you-ll-stop-using-it">The root user, and why you'll stop using it</a></li><li><a href="#step-by-step-mfa-for-root">Step by step: MFA for root</a></li><li><a href="#step-by-step-budgets-that-email-you">Step by step: budgets that email you</a></li><li><a href="#three-more-settings-worth-a-minute">Three more settings worth a minute</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="what-you-need-before-you-start">What you need before you start</h2>
+<ul>
+<li><strong>An email address</strong> that you will keep for years. It becomes the login for the most powerful identity in your account. A personal address you control is better than a work address you might lose.</li>
+<li><strong>A payment card.</strong> AWS asks for one even if you only plan to use free credits, to verify your identity and to bill anything beyond them.</li>
+<li><strong>A phone</strong> for a verification call or text, and for an authenticator app (or a passkey or security key) for multi-factor authentication.</li>
+</ul>
+
+<h2 id="step-by-step-sign-up">Step by step: sign up</h2>
+<ol class="steps">
+<li>Go to <code>aws.amazon.com</code> and choose <span class="ui">Create an AWS account</span>.</li>
+<li>Enter your email and an <strong>account name</strong> (for example “yourname-learning”). AWS emails you a verification code; enter it.</li>
+<li>Create a <strong>root user password</strong>: long and unique. Store it in a password manager.</li>
+<li>Fill in contact information. Choose “Personal” unless this is for a company.</li>
+<li>Choose your <strong>plan</strong> (explained below) and enter your payment card.</li>
+<li>Verify your phone number, then choose the free <span class="ui">Basic support</span> plan. Paid support plans are for businesses.</li>
+<li>Wait for the “account is ready” email (usually minutes, occasionally a few hours), then sign in to the console as the <strong>root user</strong> with your email and password.</li>
+</ol>
+
+<h2 id="the-free-plan-the-paid-plan-and-credits">The Free plan, the Paid plan and credits</h2>
+<p>Since July 2025, new AWS accounts get <strong>Free Tier credits</strong>: US$100 when you sign up, plus up to US$100 more for completing introductory activities (such as launching a small server or setting up a budget). The credits are spent automatically on almost any service, and they expire 12 months after you open the account. On top of that, many services have an <strong>always free</strong> monthly allowance, such as a million Lambda requests, that doesn't touch your credits.</p>
+<p>At sign-up you choose a plan:</p>
+<table class="nums">
+<tr><th></th><th>Free plan</th><th>Paid plan</th></tr>
+<tr><td>Cost to you</td><td>Nothing, guaranteed. You are never charged.</td><td>Credits are used first; beyond them you pay normal prices.</td></tr>
+<tr><td>Services</td><td>Most common services, with some expensive services and options restricted</td><td>Everything</td></tr>
+<tr><td>How long</td><td>Up to 6 months, or until the credits run out, whichever is first. Then you must upgrade or the account is closed.</td><td>Indefinitely</td></tr>
+</table>
+<p>For this course, <strong>start on the Free plan</strong>. You can't be charged while you learn Parts I to III. If a later lesson needs something the Free plan doesn't allow (some machine learning instance types or model marketplace subscriptions may be restricted), upgrade to the Paid plan from the Billing console; your unused credits carry over. You can't switch back from Paid to Free, so don't upgrade until you need to.</p>
+
+<div class="aside"><strong>Older accounts</strong><p>Accounts opened before 15 July 2025 have the older Free Tier: 12 months of fixed free allowances per service (such as 750 hours a month of a small server) instead of credits. Everything in this course still applies; just check the older allowances on the AWS Free Tier page.</p></div>
+
+<h2 id="the-root-user-and-why-you-ll-stop-using-it">The root user, and why you'll stop using it</h2>
+<p>The email and password you signed up with belong to the <strong>root user</strong>. Root can do anything at all: delete everything, change the payment card, close the account. Its permissions can't be limited. If someone steals it, they own your account.</p>
+<p>So the plan is:</p>
+<ol>
+<li>Protect root with multi-factor authentication (now).</li>
+<li>Set up billing alerts while you're signed in as root (this lesson).</li>
+<li>Create an everyday administrator identity (lesson 3) and use that from then on.</li>
+<li>Sign in as root only for the handful of tasks that require it, such as changing the account's email or closing it.</li>
+</ol>
+
+<h2 id="step-by-step-mfa-for-root">Step by step: MFA for root</h2>
+<p><strong>Multi-factor authentication</strong> (MFA) means signing in needs something you know (the password) <em>and</em> something you have (your phone or a security key). A stolen password alone is then useless. AWS requires MFA on root users and will prompt you to set it up; do it now rather than later.</p>
+<ol class="steps">
+<li>Click your account name in the top-right of the console, then <span class="ui">Security credentials</span>.</li>
+<li>Under <span class="ui">Multi-factor authentication (MFA)</span>, choose <span class="ui">Assign MFA device</span>.</li>
+<li>Pick a type. A <strong>passkey or security key</strong> (your phone's or laptop's built-in passkey, or a hardware key) is the most phishing-resistant. An <strong>authenticator app</strong> (such as Google Authenticator, Microsoft Authenticator or 1Password) is fine too.</li>
+<li>Follow the prompts: scan the QR code with the app and enter two consecutive codes, or register the passkey.</li>
+<li>Sign out and back in to check that it asks for the second factor.</li>
+</ol>
+<div class="warn"><strong>Don't lock yourself out</strong><p>Register a second MFA device if you can (AWS allows several), or keep your authenticator app backed up. Recovering a root user without its MFA device involves identity checks with AWS support and can take days.</p></div>
+
+<h2 id="step-by-step-budgets-that-email-you">Step by step: budgets that email you</h2>
+<p>A <strong>budget</strong> watches your spending and emails you when it crosses a threshold. It doesn't stop anything; it tells you. That's usually enough, because surprise bills come from things left running that you'd happily delete if you knew about them. Creating these budgets is free.</p>
+<ol class="steps">
+<li>Search for <strong>Budgets</strong> in the console's top search bar and open <span class="ui">Billing and Cost Management → Budgets</span>.</li>
+<li>Choose <span class="ui">Create budget</span>, then <span class="ui">Use a template</span>, then <span class="ui">Zero spend budget</span>. Enter your email. This emails you the moment you spend even one cent beyond your credits and free allowances.</li>
+<li>Create a second budget from the <span class="ui">Monthly cost budget</span> template. Set an amount you'd be uncomfortable exceeding, say $10. You'll get emails at 85% and 100% of actual spend, and when the forecast says you'll exceed it.</li>
+<li>Check your inbox for a confirmation if AWS asks you to confirm notifications.</li>
+</ol>
+<p>New accounts also get <strong>Cost Anomaly Detection</strong> switched on automatically: AWS learns your normal spending and emails you about unusual jumps. You'll find it under Billing and Cost Management; make sure it has your email address.</p>
+
+<h2 id="three-more-settings-worth-a-minute">Three more settings worth a minute</h2>
+<ul>
+<li><strong>Free Tier usage alerts.</strong> In <span class="ui">Billing and Cost Management → Billing preferences</span>, turn on alerts for Free Tier usage, so you hear when you're close to a limit.</li>
+<li><strong>IAM access to billing.</strong> On the root user's <span class="ui">Account</span> page, find <span class="ui">IAM user and role access to Billing information</span> and activate it. Without this, the admin user you create in lesson 3 can't see the bill, even with full administrator permissions.</li>
+<li><strong>Alternate contacts.</strong> On the same Account page, add a security contact (it can be your own email). AWS uses it if it notices something suspicious, such as leaked credentials.</li>
+</ul>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<div class="key"><strong>Three rules from day one</strong><p>1. Root has MFA and is used almost never. 2. Budgets email you, so you hear about costs within a day, not at the end of the month. 3. After every experiment, delete what you created. The rest of the course will remind you how.</p></div>
+<ul>
+<li>AWS will never ask for your password or MFA code by email or phone. Phishing emails pretending to be AWS billing are common; sign in by typing the address yourself.</li>
+<li>If you ever see charges you don't recognise, check the Bills page to see which service and region they come from, then open a (free) billing support case from the Support Center. AWS is often understanding about honest beginner mistakes, especially if you act quickly.</li>
+<li>Your <strong>12-digit account ID</strong> is shown in the account menu. It isn't secret, but you don't need to publish it either.</li>
+</ul>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Why is a budget not enough on its own to protect you from a large bill?</summary><div><p>Budgets alert; they don't stop resources (unless you configure budget actions, which is an advanced feature). Billing data also lags by several hours. If something expensive is left running for a weekend while you ignore email, you still pay. The protection is the combination: alerts plus the habit of deleting things and checking promptly.</p></div></details>
+<details class="ex"><summary>You signed up on the Free plan. Three months later you need a service the plan doesn't allow. What are your options, and what happens to your credits?</summary><div><p>Upgrade the account to the Paid plan in the Billing console. The remaining credits carry over and are used first; you only pay once they run out (or expire 12 months after sign-up). Alternatively, skip that lesson's hands-on part until you're ready. You can't go back to the Free plan once you upgrade.</p></div></details>
+<details class="ex"><summary>Your friend shares a single AWS root login with three classmates so they can all work on a project. List two things wrong with this and what to do instead.</summary><div><p>Root can't be limited, so everyone can delete everything or change billing; and there's no way to tell who did what, or to remove one person's access without changing the password for all. Instead, each person gets their own identity with only the permissions they need (lesson 3), and root stays locked away with MFA.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 2 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="what-is-the-cloud.html"><small>← Lesson 1</small>What the Cloud Actually Is</a><a class="next" href="iam.html"><small>Lesson 3 →</small>IAM: Who Can Do What</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>

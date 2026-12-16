@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. EC2: Virtual Servers — Cloud from Zero</title>
+<meta name="claude:search" content="A free beginner course of 26 lessons on Amazon Web Services (AWS) for people with no cloud experience. It covers creating an account safely, IAM users and roles, the AWS CLI and boto3, avoiding surprise bills with budgets, then S3, EC2, VPC networking, RDS and DynamoDB, CloudWatch. It shows how to deploy apps (static sites with Amplify and CloudFront, a Flask app on EC2, Docker containers on ECS Express Mode, serverless APIs with Lambda, custom domains with Route 53 and HTTPS, CI/CD with GitHub Actions and OIDC, infrastructure as code with AWS SAM), how to train and deploy machine learning models with SageMaker AI, and how to use large language models with Amazon Bedrock: the Converse API, a chat API, retrieval-augmented generation with Knowledge Bases, Guardrails and tool use. Every lesson has step-by-step instructions, things to watch out for, and exercises with answers.">
+<meta name="description" content="EC2 rents you a virtual computer in minutes. Launch a Linux server, connect to it from your browser without SSH keys or open ports, run a web server on it, and learn instance types, disks, user data, roles, and the difference between stopping and terminating.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 24h15a6 6 0 0 0 0-12 8 8 0 0 0-15.3-2A6.5 6.5 0 0 0 9 24z' fill='none' stroke='%230e7490' stroke-width='2.2'/%3E%3Cpath d='M10 27h13' stroke='%23c2410c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Cloud <span>from</span> Zero</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:27%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Cloud Foundations</h4><ul><li><a data-slug="what-is-the-cloud" href="what-is-the-cloud.html"><i><span>1</span></i>What the Cloud Actually Is</a></li><li><a data-slug="account-setup" href="account-setup.html"><i><span>2</span></i>Creating Your AWS Account Safely</a></li><li><a data-slug="iam" href="iam.html"><i><span>3</span></i>IAM: Who Can Do What</a></li><li><a data-slug="cli-and-sdk" href="cli-and-sdk.html"><i><span>4</span></i>The Command Line and Python SDK</a></li><li><a data-slug="costs" href="costs.html"><i><span>5</span></i>Understanding and Controlling Costs</a></li></ul><h4>Part II · Core Building Blocks</h4><ul><li><a data-slug="s3" href="s3.html"><i><span>6</span></i>S3: Storage for Everything</a></li><li><a class="current" data-slug="ec2" href="ec2.html"><i><span>7</span></i>EC2: Virtual Servers</a></li><li><a data-slug="vpc-networking" href="vpc-networking.html"><i><span>8</span></i>Networking Basics: VPCs and Security Groups</a></li><li><a data-slug="databases" href="databases.html"><i><span>9</span></i>Databases: RDS and DynamoDB</a></li><li><a data-slug="cloudwatch" href="cloudwatch.html"><i><span>10</span></i>Watching Your Systems: CloudWatch and CloudTrail</a></li></ul><h4>Part III · Deploying Apps</h4><ul><li><a data-slug="static-site" href="static-site.html"><i><span>11</span></i>Deploying a Static Website</a></li><li><a data-slug="web-app-on-ec2" href="web-app-on-ec2.html"><i><span>12</span></i>Deploying a Web App on a Server</a></li><li><a data-slug="containers" href="containers.html"><i><span>13</span></i>Containers: Docker, ECR and ECS Express Mode</a></li><li><a data-slug="serverless" href="serverless.html"><i><span>14</span></i>Serverless: Lambda and API Gateway</a></li><li><a data-slug="domains-https" href="domains-https.html"><i><span>15</span></i>Domain Names and HTTPS</a></li><li><a data-slug="ci-cd" href="ci-cd.html"><i><span>16</span></i>Automatic Deployments with GitHub Actions</a></li><li><a data-slug="infrastructure-as-code" href="infrastructure-as-code.html"><i><span>17</span></i>Infrastructure as Code with AWS SAM</a></li></ul><h4>Part IV · Machine Learning with SageMaker AI</h4><ul><li><a data-slug="sagemaker-setup" href="sagemaker-setup.html"><i><span>18</span></i>Machine Learning on AWS: Getting Set Up</a></li><li><a data-slug="training-jobs" href="training-jobs.html"><i><span>19</span></i>Training a Model with SageMaker AI</a></li><li><a data-slug="deploying-models" href="deploying-models.html"><i><span>20</span></i>Deploying a Model for Predictions</a></li><li><a data-slug="scaling-up" href="scaling-up.html"><i><span>21</span></i>Scaling Up: GPUs, Spot Training and JumpStart</a></li></ul><h4>Part V · LLMs with Amazon Bedrock</h4><ul><li><a data-slug="bedrock-basics" href="bedrock-basics.html"><i><span>22</span></i>Amazon Bedrock: Calling LLMs from Your Code</a></li><li><a data-slug="chat-api" href="chat-api.html"><i><span>23</span></i>Building a Chat API with Bedrock and Lambda</a></li><li><a data-slug="rag-knowledge-bases" href="rag-knowledge-bases.html"><i><span>24</span></i>Answering from Your Own Documents: Bedrock Knowledge Bases</a></li><li><a data-slug="guardrails-tools-agents" href="guardrails-tools-agents.html"><i><span>25</span></i>Guardrails, Tools and Agents</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>26</span></i>Capstone: Putting It All Together</a></li></ul></aside>
+<article data-slug="ec2">
+<div class="crumb"><a href="index.html#core" style="color:inherit;text-decoration:none">Part II · Core Building Blocks</a> <span class="lnum">Lesson 7 of 26</span></div>
+<h1>EC2: Virtual Servers</h1>
+<p class="lede">EC2 rents you a virtual computer in minutes. Launch a Linux server, connect to it from your browser without SSH keys or open ports, run a web server on it, and learn instance types, disks, user data, roles, and the difference between stopping and terminating.</p>
+<div class="meta">About 7 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Launch an EC2 instance with a sensible type, image and security group</li><li>Connect securely with Session Manager instead of open SSH ports</li><li>Give an instance permissions with an IAM role</li><li>Use user data to set up a server automatically at boot</li><li>Stop, start and terminate instances knowing what each costs</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#what-ec2-is-for">What EC2 is for</a></li><li><a href="#step-by-step-a-role-for-connecting">Step by step: a role for connecting</a></li><li><a href="#step-by-step-launch-an-instance">Step by step: launch an instance</a></li><li><a href="#connecting-to-your-server">Connecting to your server</a></li><li><a href="#roles-give-your-server-permissions">Roles give your server permissions</a></li><li><a href="#stop-start-reboot-terminate">Stop, start, reboot, terminate</a></li><li><a href="#disks-snapshots-and-images">Disks, snapshots and images</a></li><li><a href="#what-to-keep-in-mind">What to keep in mind</a></li><li><a href="#clean-up">Clean up</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="what-ec2-is-for">What EC2 is for</h2>
+<p><strong>Amazon EC2</strong> (Elastic Compute Cloud) gives you virtual machines, called <strong>instances</strong>. Each one is a computer you control completely: you choose the operating system, install whatever you like, and it runs until you stop it. It's the most flexible way to run software on AWS, and the one where you look after the most yourself (updates, security, restarts).</p>
+<p>Later lessons show more managed ways to run apps. But EC2 is underneath many of them, and knowing it makes everything else less mysterious.</p>
+<p>Four choices define an instance:</p>
+<ul>
+<li><strong>AMI</strong> (Amazon Machine Image): the starting disk image, which sets the operating system. We'll use <strong>Amazon Linux 2023</strong>, AWS's own Linux, maintained and free. Ubuntu, Debian, Windows and many others are available.</li>
+<li><strong>Instance type</strong>: the size. Names read like <code>t3.micro</code>: family <code>t</code> (burstable, good for light workloads), generation <code>3</code>, size <code>micro</code>. A trailing <code>g</code> as in <code>t4g</code> means an ARM-based Graviton processor, usually cheaper for the same work. <code>c</code> is compute-optimised, <code>m</code> general purpose, <code>r</code> memory-optimised, <code>g</code> and <code>p</code> have GPUs (lesson 21).</li>
+<li><strong>Storage</strong>: an <strong>EBS volume</strong>, a network-attached disk that exists separately from the instance.</li>
+<li><strong>Network and security group</strong>: which network it's in (lesson 8) and which ports are open.</li>
+</ul>
+
+<h2 id="step-by-step-a-role-for-connecting">Step by step: a role for connecting</h2>
+<p>We'll connect with <strong>Session Manager</strong>, part of AWS Systems Manager. It gives you a terminal in the browser through AWS's API, so the server needs <em>no open SSH port and no key file</em>. It needs a role that lets the server talk to Systems Manager. Create it once:</p>
+<ol class="steps">
+<li>IAM console → <span class="ui">Roles → Create role</span>.</li>
+<li>Trusted entity: <span class="ui">AWS service</span>, use case <span class="ui">EC2</span>.</li>
+<li>Attach the managed policy <code>AmazonSSMManagedInstanceCore</code>.</li>
+<li>Name it <code>ec2-ssm-role</code> and create it. (The console also creates a matching <em>instance profile</em>, the wrapper EC2 uses to hand a role to an instance.)</li>
+</ol>
+
+<h2 id="step-by-step-launch-an-instance">Step by step: launch an instance</h2>
+<ol class="steps">
+<li>EC2 console (check the region!) → <span class="ui">Launch instance</span>. Name: <code>course-web-1</code>.</li>
+<li>AMI: <span class="ui">Amazon Linux 2023</span>, 64-bit (x86).</li>
+<li>Instance type: <code>t3.micro</code> (marked “Free tier eligible”).</li>
+<li>Key pair: <span class="ui">Proceed without a key pair</span>. We'll use Session Manager.</li>
+<li>Network settings: choose <span class="ui">Edit</span>. Keep the default VPC and <span class="ui">Auto-assign public IP: Enable</span>. Create a security group named <code>web-sg</code>. <strong>Remove</strong> the SSH rule the wizard suggests and add one rule: type <span class="ui">HTTP</span>, port 80, source <span class="ui">Anywhere</span> (<code>0.0.0.0/0</code>).</li>
+<li>Storage: the default 8 GB gp3 is fine.</li>
+<li>Expand <span class="ui">Advanced details</span>. IAM instance profile: <code>ec2-ssm-role</code>. Scroll to <span class="ui">User data</span> and paste the script below.</li>
+<li><span class="ui">Launch instance</span>. Within a minute or two its state is “Running” and status checks pass.</li>
+</ol>
+<pre class="file" data-file="user_data_web.sh"><code><span class="cm">#!/bin/bash</span>
+<span class="cm"># User data: runs once, as root, at first boot</span>
+dnf install -y nginx
+cat &gt; /usr/share/nginx/html/index.html &lt;&lt;'EOF'
+&lt;h1&gt;Hello from EC2&lt;/h1&gt;
+&lt;p&gt;This page is served by nginx on my own virtual server.&lt;/p&gt;
+EOF
+systemctl enable --now nginx</code></pre>
+<p><strong>User data</strong> is a script the instance runs once, as root, the first time it boots. Here it installs the nginx web server and writes a home page. Copy the instance's <span class="ui">Public IPv4 address</span>, open <code>http://</code> that address in your browser (note <em>http</em>, not https), and you'll see your page served from your own server.</p>
+
+<h2 id="connecting-to-your-server">Connecting to your server</h2>
+<ol class="steps">
+<li>Select the instance → <span class="ui">Connect</span> → the <span class="ui">Session Manager</span> tab → <span class="ui">Connect</span>. A terminal opens in your browser. (If the button is greyed out, wait a couple of minutes for the agent to register, and check the instance has the role.)</li>
+<li>You're logged in as <code>ssm-user</code>. Try a few commands:
+<pre><code>sudo su - ec2-user        <span class="cm"># switch to the normal admin user</span>
+cat /etc/os-release       <span class="cm"># which OS</span>
+df -h                     <span class="cm"># disk space</span>
+systemctl status nginx    <span class="cm"># is the web server running?</span>
+sudo dnf update -y        <span class="cm"># install updates (Amazon Linux uses dnf)</span></code></pre></li>
+<li>From your own terminal you can do the same with the CLI after installing the Session Manager plugin: <code>aws ssm start-session --target i-0123456789abcdef0</code>.</li>
+</ol>
+<div class="aside"><strong>SSH still works if you prefer it</strong><p>You can create a key pair at launch, allow port 22 in the security group <em>only from your own IP address</em> (the console offers “My IP”), and connect with <code>ssh -i key.pem ec2-user@ip-address</code>. Never open port 22 to <code>0.0.0.0/0</code>: bots try to log in to every exposed SSH port on the internet within minutes. Session Manager avoids the problem entirely and also logs sessions.</p></div>
+
+<h2 id="roles-give-your-server-permissions">Roles give your server permissions</h2>
+<p>The instance has a role, so code on it can call AWS without any keys. Attach the managed policy <code>AmazonS3ReadOnlyAccess</code> to <code>ec2-ssm-role</code> in IAM, then in the Session Manager terminal run <code>aws s3 ls</code>. It works: the CLI (pre-installed on Amazon Linux) fetches temporary credentials for the role from the <strong>instance metadata service</strong>, a special address only the instance can reach. boto3 does the same. Detach the policy again when you've seen it work: least privilege.</p>
+
+<h2 id="stop-start-reboot-terminate">Stop, start, reboot, terminate</h2>
+<table class="nums">
+<tr><th>Action</th><th>What happens</th><th>Still paying for</th></tr>
+<tr><td>Reboot</td><td>Restarts the OS. Same machine, same IPs.</td><td>everything</td></tr>
+<tr><td>Stop</td><td>Shuts down. The EBS disk is kept. On start it may run on different hardware and gets a <em>new</em> public IP.</td><td>the EBS disk (and any Elastic IP)</td></tr>
+<tr><td>Terminate</td><td>Deletes the instance. Its root disk is deleted too (by default).</td><td>nothing, apart from any extra volumes, snapshots or Elastic IPs you created</td></tr>
+</table>
+<p>If you need an address that survives stops, allocate an <strong>Elastic IP</strong> and associate it with the instance. It costs the same as any public IPv4 address (~$3.60/month), and it keeps costing money if left allocated but unused, so release it when you're done. For real websites, a domain name and a load balancer (lessons 13 and 15) are a better answer.</p>
+
+<h2 id="disks-snapshots-and-images">Disks, snapshots and images</h2>
+<ul>
+<li>An <strong>EBS volume</strong> is billed per GB-month whether the instance is running or not. You can resize it while running.</li>
+<li>A <strong>snapshot</strong> is a backup of a volume, stored in S3 behind the scenes and billed per GB. Snapshots are incremental: each one only stores blocks changed since the last.</li>
+<li>You can create your own <strong>AMI</strong> from a configured instance (<span class="ui">Actions → Image and templates → Create image</span>) and launch identical copies from it.</li>
+</ul>
+
+<h2 id="what-to-keep-in-mind">What to keep in mind</h2>
+<ul>
+<li><strong>You are the system administrator.</strong> Install updates (<code>sudo dnf update</code>), and think about what happens if the instance fails. One server in one zone is fine for learning, not for things people depend on.</li>
+<li><strong>Security groups are firewalls.</strong> Open only the ports you need, to only the sources that need them (lesson 8).</li>
+<li><strong>T-family instances burst.</strong> They earn CPU credits while idle and spend them under load. Sustained heavy CPU on a <code>t3.micro</code> will be throttled or (in “unlimited” mode, the default for t3) charged a little extra.</li>
+<li><strong>Termination protection</strong> (Actions → Instance settings) prevents accidental termination of instances you care about.</li>
+<li><strong>Don't store important data only on an instance.</strong> Put files in S3 and data in a database; treat servers as replaceable.</li>
+</ul>
+
+<h2 id="clean-up">Clean up</h2>
+<ol class="steps">
+<li>Select <code>course-web-1</code> → <span class="ui">Instance state → Terminate</span>.</li>
+<li>Check <span class="ui">Elastic Block Store → Volumes</span> for leftover “available” volumes, and <span class="ui">Elastic IPs</span> for anything allocated. Delete or release them.</li>
+<li>Keep <code>ec2-ssm-role</code> and <code>web-sg</code>: they're free and reused in lesson 12.</li>
+</ol>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>You stop an instance on Friday and start it on Monday. Your bookmark to its IP address no longer works. Why, and what are two fixes?</summary><div><p>Stopping releases the auto-assigned public IP; starting assigns a new one. Fixes: associate an Elastic IP (a fixed address), or, better, point a domain name at a load balancer in front of the instance so the server's own address doesn't matter.</p></div></details>
+<details class="ex"><summary>Write the user data script for an instance that should install Python 3 and the Flask library at first boot.</summary><div><p><code>#!/bin/bash</code><br><code>dnf install -y python3 python3-pip</code><br><code>pip3 install flask</code><br>User data runs as root, so no <code>sudo</code> is needed. (Lesson 12 builds a full Flask deployment this way.)</p></div></details>
+<details class="ex"><summary>The security group allows port 80 from anywhere, but the page won't load. List three things to check.</summary><div><p>(1) You're using <code>http://</code>, not <code>https://</code> (nothing listens on 443). (2) The instance has a public IP and is in a public subnet (lesson 8). (3) The web server actually started: connect with Session Manager and run <code>systemctl status nginx</code>, and check <code>/var/log/cloud-init-output.log</code> for user data errors.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 7 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="s3.html"><small>← Lesson 6</small>S3: Storage for Everything</a><a class="next" href="vpc-networking.html"><small>Lesson 8 →</small>Networking Basics: VPCs and Security Groups</a></nav>
+</article>
+</div>
+<footer>Cloud from Zero — a beginner's course in Amazon Web Services. Not affiliated with or endorsed by Amazon.
+AWS changes its console and prices often: when a screen or a number here differs from what you see, trust AWS's own page.</footer>
+</body></html>
