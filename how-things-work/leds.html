@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How LEDs Work — How Things Work</title>
+<meta name="claude:search" content="An illustrated website of 60 explainers on how everyday technology works, from satellites, GPS and telescopes to cell networks, Wi-Fi, transistors, fridges, power grids, jet engines and MRI scanners. Readers browse topic cards by category or search, then read long-form articles with SVG diagrams, equations and tables. A how-stuff-works style science explainer site for readers who know some physics.">
+<meta name="description" content="In a light-emitting diode, electrons fall across a semiconductor band gap and release the energy as photons of a precise colour. White LEDs add a phosphor; the hard part was making blue.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c2410c'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%23c2410c' stroke-width='2' transform='rotate(-30 16 16)'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">How <span>Things</span> Work</a>
+<nav><a href="index.html#catalog">All topics</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="layout">
+<aside class="sidebar"><h4>Space & Astronomy</h4><ul><li><a href="rockets.html">Rockets Work</a></li><li><a href="satellites.html">Satellites Stay Up</a></li><li><a href="gps.html">GPS Works</a></li><li><a href="telescopes.html">Telescopes Work</a></li><li><a href="radio-telescopes.html">Radio Telescopes Work</a></li><li><a href="space-station.html">Space Station Keeps People Alive</a></li><li><a href="spectroscopy.html">We Know What Stars Are Made Of</a></li></ul><h4>Communication & Networks</h4><ul><li><a href="radio.html">Radio Works</a></li><li><a href="cell-networks.html">Cell Phone Networks Work</a></li><li><a href="television.html">Television Works</a></li><li><a href="wifi.html">Wi-Fi Works</a></li><li><a href="fiber-optics.html">Fibre-Optic Cables Work</a></li><li><a href="internet.html">Internet Delivers a Web Page</a></li><li><a href="bluetooth.html">Bluetooth Works</a></li><li><a href="satellite-internet.html">Satellite Internet and Satellite TV Work</a></li></ul><h4>Electronics & Computing</h4><ul><li><a href="transistors.html">Transistors Work</a></li><li><a href="cpus.html">Computer Processor Works</a></li><li><a href="memory.html">Computer Memory and Flash Storage Work</a></li><li><a href="hard-drives.html">Hard Disk Drives Work</a></li><li><a href="digital-cameras.html">Digital Cameras Work</a></li><li><a href="displays.html">LCD and OLED Screens Work</a></li><li><a class="current" href="leds.html">LEDs Work</a></li><li><a href="lasers.html">Lasers Work</a></li><li><a href="touchscreens.html">Touchscreens Work</a></li><li><a href="smartphone-sensors.html">Your Phone Knows Which Way Is Up</a></li><li><a href="barcodes.html">Barcode and QR Code Scanners Work</a></li><li><a href="contactless-payments.html">Contactless Cards and NFC Work</a></li></ul><h4>Around the Home</h4><ul><li><a href="microwave-oven.html">Microwave Ovens Work</a></li><li><a href="refrigerator.html">Refrigerators Work</a></li><li><a href="heat-pumps.html">Air Conditioners and Heat Pumps Work</a></li><li><a href="induction-cooktops.html">Induction Cooktops Work</a></li><li><a href="light-bulbs.html">Light Bulbs Work: Incandescent to Fluorescent</a></li><li><a href="smoke-detectors.html">Smoke Detectors Work</a></li><li><a href="speakers-microphones.html">Speakers and Microphones Work</a></li><li><a href="noise-cancelling.html">Noise-Cancelling Headphones Work</a></li><li><a href="quartz-watches.html">Quartz Watches Keep Time</a></li><li><a href="pressure-cookers.html">Pressure Cookers Work</a></li></ul><h4>Energy & Power</h4><ul><li><a href="power-grid.html">Electric Grid Works</a></li><li><a href="transformers.html">Transformers Work</a></li><li><a href="electric-motors.html">Electric Motors and Generators Work</a></li><li><a href="batteries.html">Lithium-Ion Batteries Work</a></li><li><a href="solar-panels.html">Solar Panels Work</a></li><li><a href="wind-turbines.html">Wind Turbines Work</a></li><li><a href="nuclear-power.html">Nuclear Power Plants Work</a></li><li><a href="hydroelectric.html">Hydroelectric Dams Work</a></li></ul><h4>Transport & Motion</h4><ul><li><a href="car-engines.html">Car Engines Work</a></li><li><a href="electric-cars.html">Electric Cars Work</a></li><li><a href="airplanes.html">Airplanes Fly</a></li><li><a href="jet-engines.html">Jet Engines Work</a></li><li><a href="helicopters.html">Helicopters Fly</a></li><li><a href="brakes.html">Car Brakes and ABS Work</a></li><li><a href="elevators.html">Elevators Work</a></li><li><a href="bicycles.html">Bicycles Stay Upright</a></li></ul><h4>Medicine & Sensing</h4><ul><li><a href="mri.html">MRI Scanners Work</a></li><li><a href="xray-ct.html">X-rays and CT Scanners Work</a></li><li><a href="ultrasound.html">Ultrasound Imaging Works</a></li><li><a href="pulse-oximeter.html">Pulse Oximeters and Smartwatch Heart Sensors Work</a></li><li><a href="atomic-clocks.html">Atomic Clocks Work</a></li><li><a href="radar.html">Radar Works</a></li><li><a href="thermal-cameras.html">Thermal Cameras Work</a></li></ul></aside>
+<article>
+<div class="crumb"><a href="index.html#computing" style="color:inherit;text-decoration:none">Electronics & Computing</a></div>
+<h1>How LEDs Work</h1>
+<p class="lede">In a light-emitting diode, electrons fall across a semiconductor band gap and release the energy as photons of a precise colour. White LEDs add a phosphor; the hard part was making blue.</p>
+<div class="meta">4 min read</div>
+<nav class="toc"><strong>On this page</strong><ol><li><a href="#light-from-a-p-n-junction">Light from a p–n junction</a></li><li><a href="#direct-vs-indirect-band-gaps">Direct vs indirect band gaps</a></li><li><a href="#quantum-wells-and-getting-light-out">Quantum wells and getting light out</a></li><li><a href="#the-blue-led-and-white-light">The blue LED and white light</a></li><li><a href="#why-leds-are-so-efficient">Why LEDs are so efficient</a></li></ol></nav>
+<h2 id="light-from-a-p-n-junction">Light from a p–n junction</h2>
+<p>A light-emitting diode is a p–n junction made from a semiconductor with a <em>direct</em> band gap. Under forward bias, electrons from the n side and holes from the p side are pushed into the junction region. When an electron in the conduction band meets a hole in the valence band, it drops across the gap and the energy is released as a photon:</p>
+<div class="eq">λ (nm) ≈ 1240 / E<sub>g</sub> (eV)</div>
+<p>The colour is set by the material's band gap. Gallium arsenide (1.42 eV) emits infrared at ~870 nm — the light in TV remote controls. Aluminium gallium indium phosphide covers red to yellow; indium gallium nitride (InGaN) covers green to violet, depending on the indium fraction.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 640 250" role="img" aria-label="Band diagram of a forward-biased LED">
+  <path d="M40 60 H230 C280 60 290 100 330 100 H600" class="bl"/>
+  <path d="M40 160 H230 C280 160 290 200 330 200 H600" class="ac"/>
+  <text x="50" y="50" class="sm b">conduction band</text><text x="50" y="180" class="sm a">valence band</text>
+  <text x="120" y="230" class="c">n-type</text><text x="300" y="230" class="c">junction</text><text x="480" y="230" class="c">p-type</text>
+  <g class="blf"><circle cx="90" cy="68" r="5"/><circle cx="140" cy="68" r="5"/><circle cx="190" cy="68" r="5"/><circle cx="260" cy="78" r="5"/></g>
+  <g><circle cx="350" cy="192" r="5" class="fl"/><circle cx="410" cy="192" r="5" class="fl"/><circle cx="470" cy="192" r="5" class="fl"/><circle cx="300" cy="182" r="5" class="fl"/></g>
+  <path d="M290 86 L300 172" class="ln"/><path d="M294 164 L300 174 L306 164" class="ln"/>
+  <path d="M310 130 q8 -8 16 0 t16 0 t16 0 t16 0" class="gr"/><path d="M370 124 L378 130 L370 136" class="gr"/>
+  <text x="384" y="134" class="sm g">photon, hf = E<tspan baseline-shift="sub" font-size="9">g</tspan></text>
+  <path d="M560 100 V200" class="dash"/><text x="570" y="155" class="sm">E<tspan baseline-shift="sub" font-size="9">g</tspan></text>
+  <text x="120" y="100" class="c sm mu">electrons drift →</text><text x="440" y="170" class="c sm mu">← holes drift</text>
+</svg>
+<figcaption><b>Recombination at the junction.</b> Forward bias lowers the barrier, so electrons and holes flood into the junction region. Each recombination can emit one photon with energy close to the band gap.</figcaption>
+</figure>
+
+<h2 id="direct-vs-indirect-band-gaps">Direct vs indirect band gaps</h2>
+<p>Why not make LEDs from silicon? In silicon, the lowest point of the conduction band and the highest point of the valence band occur at different crystal momenta. An electron dropping across the gap must also change momentum, which a photon (carrying almost no momentum) can't supply; a lattice vibration (phonon) must participate too. This three-body process is so slow that electrons almost always lose their energy as heat instead. In direct-gap materials like GaAs and GaN, the band edges line up in momentum, and radiative recombination happens in nanoseconds.</p>
+
+<h2 id="quantum-wells-and-getting-light-out">Quantum wells and getting light out</h2>
+<p>Modern LEDs confine electrons and holes in <em>quantum wells</em>: layers of lower-band-gap material just a few nanometres thick, sandwiched between higher-gap barriers. Concentrating carriers increases the chance they meet and recombine, boosting efficiency. Well thickness also fine-tunes the colour through quantum confinement.</p>
+<p>Getting photons out is a separate battle. GaN's refractive index is about 2.4, so by Snell's law only light hitting the surface within ~25° of the normal escapes; the rest is totally internally reflected and may be reabsorbed. Engineers roughen the surface, pattern the sapphire substrate, shape the chip and encapsulate it in a dome of silicone to get more light out. Overall wall-plug efficiencies above 50% are now common for blue LEDs.</p>
+
+<h2 id="the-blue-led-and-white-light">The blue LED and white light</h2>
+<p>Red LEDs arrived in 1962, green-yellow in the 1970s, but bright blue eluded researchers for decades. Gallium nitride was the right material, but it was extremely hard to grow good crystals and impossible, for years, to make p-type. In the late 1980s and early 1990s, Isamu Akasaki, Hiroshi Amano and Shuji Nakamura solved both problems — better buffer layers for crystal growth, and activating magnesium dopants by electron-beam irradiation or annealing that drove out hydrogen. They received the 2014 Nobel Prize in Physics.</p>
+<p>Blue made white possible. Most white LEDs are a blue InGaN chip (~450 nm) coated with a yellow phosphor, typically cerium-doped yttrium aluminium garnet (YAG:Ce). The phosphor absorbs some blue photons and re-emits them as broad yellow light; the mix appears white. Warm-white LEDs add a red-emitting phosphor. Each conversion loses energy — a 450 nm photon becoming a 580 nm one keeps only 78% of its energy (the <em>Stokes loss</em>).</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 640 230" role="img" aria-label="Spectrum of a phosphor-converted white LED">
+  <path d="M60 190 H610 M60 190 V20" class="ln"/>
+  <path d="M60 190 C140 190 150 188 160 170 C170 120 175 40 185 40 C195 40 200 150 215 160 C230 168 240 150 270 120 C320 72 360 70 400 92 C460 125 520 170 610 186" class="ac"/>
+  <text x="185" y="32" class="c sm b">blue chip</text>
+  <text x="380" y="62" class="c sm a">phosphor emission</text>
+  <text x="70" y="210" class="sm">400</text><text x="250" y="210" class="sm">500</text><text x="420" y="210" class="sm">600</text><text x="580" y="210" class="sm">700 nm</text>
+  <text x="335" y="228" class="c sm mu">wavelength</text>
+</svg>
+<figcaption><b>A white LED's spectrum.</b> A sharp blue peak from the semiconductor and a broad yellow hump from the phosphor combine to look white. The dip near 480 nm is why LED colour rendering lags sunlight.</figcaption>
+</figure>
+
+<h2 id="why-leds-are-so-efficient">Why LEDs are so efficient</h2>
+<p>An incandescent bulb produces about 15 lumens per watt; an LED bulb about 100–150, and the best lab devices exceed 200. LEDs emit only in the visible, while a filament emits mostly infrared. They last 15,000–50,000 hours because nothing burns out — though heat steadily degrades the phosphor and the chip, which is why LED bulbs have aluminium heat sinks.</p>
+<p>One stubborn problem is <em>efficiency droop</em>: at high current densities, efficiency falls, largely because of Auger recombination, in which an electron–hole pair gives its energy to a third carrier instead of emitting light. That's why LED lamps use many chips running gently rather than one running hard.</p>
+
+<div class="key"><strong>Key idea</strong><p>An LED's colour is its band gap: each recombining electron–hole pair emits one photon of energy ≈ E<sub>g</sub>. White light is mostly made by down-converting blue with phosphors.</p></div>
+
+<table class="nums">
+<tr><th>Material</th><th>Band gap</th><th>Colour</th></tr>
+<tr><td>GaAs</td><td>1.42 eV</td><td>Infrared, 870 nm</td></tr>
+<tr><td>AlGaInP</td><td>1.9–2.2 eV</td><td>Red to amber</td></tr>
+<tr><td>InGaN (high In)</td><td>~2.3 eV</td><td>Green, 530 nm</td></tr>
+<tr><td>InGaN (low In)</td><td>~2.7 eV</td><td>Blue, 450 nm</td></tr>
+<tr><td>AlGaN</td><td>3.4–6 eV</td><td>Ultraviolet (sterilisation)</td></tr>
+</table>
+
+<div class="related"><strong>Related:</strong> <a href="transistors.html">How Transistors Work</a> <a href="displays.html">How LCD and OLED Screens Work</a> <a href="lasers.html">How Lasers Work</a> <a href="light-bulbs.html">How Light Bulbs Work: Incandescent to Fluorescent</a> <a href="solar-panels.html">How Solar Panels Work</a></div>
+<nav class="pager"><a class="prev" href="displays.html"><small>← Previous</small>How LCD and OLED Screens Work</a><a class="next" href="lasers.html"><small>Next →</small>How Lasers Work</a></nav>
+</article>
+</div>
+<footer>How Things Work — explanations of everyday technology for the scientifically curious.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

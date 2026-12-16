@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Computer Memory and Flash Storage Work — How Things Work</title>
+<meta name="claude:search" content="An illustrated website of 60 explainers on how everyday technology works, from satellites, GPS and telescopes to cell networks, Wi-Fi, transistors, fridges, power grids, jet engines and MRI scanners. Readers browse topic cards by category or search, then read long-form articles with SVG diagrams, equations and tables. A how-stuff-works style science explainer site for readers who know some physics.">
+<meta name="description" content="DRAM stores bits as charge on leaky capacitors that must be refreshed every few milliseconds; flash traps electrons behind an insulator for a decade. Both are marvels of tiny capacitors.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c2410c'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%23c2410c' stroke-width='2' transform='rotate(-30 16 16)'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">How <span>Things</span> Work</a>
+<nav><a href="index.html#catalog">All topics</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="layout">
+<aside class="sidebar"><h4>Space & Astronomy</h4><ul><li><a href="rockets.html">Rockets Work</a></li><li><a href="satellites.html">Satellites Stay Up</a></li><li><a href="gps.html">GPS Works</a></li><li><a href="telescopes.html">Telescopes Work</a></li><li><a href="radio-telescopes.html">Radio Telescopes Work</a></li><li><a href="space-station.html">Space Station Keeps People Alive</a></li><li><a href="spectroscopy.html">We Know What Stars Are Made Of</a></li></ul><h4>Communication & Networks</h4><ul><li><a href="radio.html">Radio Works</a></li><li><a href="cell-networks.html">Cell Phone Networks Work</a></li><li><a href="television.html">Television Works</a></li><li><a href="wifi.html">Wi-Fi Works</a></li><li><a href="fiber-optics.html">Fibre-Optic Cables Work</a></li><li><a href="internet.html">Internet Delivers a Web Page</a></li><li><a href="bluetooth.html">Bluetooth Works</a></li><li><a href="satellite-internet.html">Satellite Internet and Satellite TV Work</a></li></ul><h4>Electronics & Computing</h4><ul><li><a href="transistors.html">Transistors Work</a></li><li><a href="cpus.html">Computer Processor Works</a></li><li><a class="current" href="memory.html">Computer Memory and Flash Storage Work</a></li><li><a href="hard-drives.html">Hard Disk Drives Work</a></li><li><a href="digital-cameras.html">Digital Cameras Work</a></li><li><a href="displays.html">LCD and OLED Screens Work</a></li><li><a href="leds.html">LEDs Work</a></li><li><a href="lasers.html">Lasers Work</a></li><li><a href="touchscreens.html">Touchscreens Work</a></li><li><a href="smartphone-sensors.html">Your Phone Knows Which Way Is Up</a></li><li><a href="barcodes.html">Barcode and QR Code Scanners Work</a></li><li><a href="contactless-payments.html">Contactless Cards and NFC Work</a></li></ul><h4>Around the Home</h4><ul><li><a href="microwave-oven.html">Microwave Ovens Work</a></li><li><a href="refrigerator.html">Refrigerators Work</a></li><li><a href="heat-pumps.html">Air Conditioners and Heat Pumps Work</a></li><li><a href="induction-cooktops.html">Induction Cooktops Work</a></li><li><a href="light-bulbs.html">Light Bulbs Work: Incandescent to Fluorescent</a></li><li><a href="smoke-detectors.html">Smoke Detectors Work</a></li><li><a href="speakers-microphones.html">Speakers and Microphones Work</a></li><li><a href="noise-cancelling.html">Noise-Cancelling Headphones Work</a></li><li><a href="quartz-watches.html">Quartz Watches Keep Time</a></li><li><a href="pressure-cookers.html">Pressure Cookers Work</a></li></ul><h4>Energy & Power</h4><ul><li><a href="power-grid.html">Electric Grid Works</a></li><li><a href="transformers.html">Transformers Work</a></li><li><a href="electric-motors.html">Electric Motors and Generators Work</a></li><li><a href="batteries.html">Lithium-Ion Batteries Work</a></li><li><a href="solar-panels.html">Solar Panels Work</a></li><li><a href="wind-turbines.html">Wind Turbines Work</a></li><li><a href="nuclear-power.html">Nuclear Power Plants Work</a></li><li><a href="hydroelectric.html">Hydroelectric Dams Work</a></li></ul><h4>Transport & Motion</h4><ul><li><a href="car-engines.html">Car Engines Work</a></li><li><a href="electric-cars.html">Electric Cars Work</a></li><li><a href="airplanes.html">Airplanes Fly</a></li><li><a href="jet-engines.html">Jet Engines Work</a></li><li><a href="helicopters.html">Helicopters Fly</a></li><li><a href="brakes.html">Car Brakes and ABS Work</a></li><li><a href="elevators.html">Elevators Work</a></li><li><a href="bicycles.html">Bicycles Stay Upright</a></li></ul><h4>Medicine & Sensing</h4><ul><li><a href="mri.html">MRI Scanners Work</a></li><li><a href="xray-ct.html">X-rays and CT Scanners Work</a></li><li><a href="ultrasound.html">Ultrasound Imaging Works</a></li><li><a href="pulse-oximeter.html">Pulse Oximeters and Smartwatch Heart Sensors Work</a></li><li><a href="atomic-clocks.html">Atomic Clocks Work</a></li><li><a href="radar.html">Radar Works</a></li><li><a href="thermal-cameras.html">Thermal Cameras Work</a></li></ul></aside>
+<article>
+<div class="crumb"><a href="index.html#computing" style="color:inherit;text-decoration:none">Electronics & Computing</a></div>
+<h1>How Computer Memory and Flash Storage Work</h1>
+<p class="lede">DRAM stores bits as charge on leaky capacitors that must be refreshed every few milliseconds; flash traps electrons behind an insulator for a decade. Both are marvels of tiny capacitors.</p>
+<div class="meta">4 min read</div>
+<nav class="toc"><strong>On this page</strong><ol><li><a href="#two-kinds-of-memory">Two kinds of memory</a></li><li><a href="#dram-one-transistor-one-capacitor">DRAM: one transistor, one capacitor</a></li><li><a href="#flash-trapping-electrons">Flash: trapping electrons</a></li><li><a href="#3d-nand-and-the-ssd-controller">3D NAND and the SSD controller</a></li></ol></nav>
+<h2 id="two-kinds-of-memory">Two kinds of memory</h2>
+<p>A computer needs two kinds of memory. <em>Working memory</em> must be fast and endlessly rewritable but can forget everything when power is removed — that's DRAM. <em>Storage</em> must keep data for years without power — today, mostly NAND flash in SSDs, phones and memory cards. Both store bits as electric charge; they differ in how well that charge is held.</p>
+
+<h2 id="dram-one-transistor-one-capacitor">DRAM: one transistor, one capacitor</h2>
+<p>Each bit of Dynamic RAM is a tiny capacitor (about 10 fF — 10⁻¹⁴ farads) paired with an access transistor. A charged capacitor is a 1, discharged a 0. The cells sit in a grid: transistor gates in a row are connected to a <em>word line</em>, and drains in a column to a <em>bit line</em>.</p>
+<p>To read, the controller activates one word line, connecting an entire row of capacitors (thousands of cells) to their bit lines. Each capacitor shares its charge with its bit line, which has much more capacitance, so the resulting voltage change is only ~100 mV. A <em>sense amplifier</em> — a pair of cross-coupled inverters balanced on a knife-edge — detects the tiny shift and drives the bit line fully high or low. This also rewrites the cell: reading DRAM destroys the data, and the sense amps put it back.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 640 260" role="img" aria-label="DRAM cell array with word lines, bit lines and sense amplifiers">
+  <g class="thin">
+    <path d="M60 60 H560 M60 120 H560 M60 180 H560"/>
+    <path d="M140 30 V220 M280 30 V220 M420 30 V220"/>
+  </g>
+  <text x="565" y="64" class="sm b">word line 0</text><text x="565" y="124" class="sm b">word line 1</text><text x="565" y="184" class="sm b">word line 2</text>
+  <g>
+    <rect x="152" y="70" width="18" height="12" class="fl2"/>
+    <path d="M161 60 V70 M152 76 H140 M170 76 H180 V96 M172 96 H188 M172 102 H188 M180 102 V110" class="ln" stroke-width="1.4"/>
+  </g><g transform="translate(140 0)">
+    <rect x="152" y="70" width="18" height="12" class="fl2"/>
+    <path d="M161 60 V70 M152 76 H140 M170 76 H180 V96 M172 96 H188 M172 102 H188 M180 102 V110" class="ln" stroke-width="1.4"/>
+  </g><g transform="translate(280 0)">
+    <rect x="152" y="70" width="18" height="12" class="fl2"/>
+    <path d="M161 60 V70 M152 76 H140 M170 76 H180 V96 M172 96 H188 M172 102 H188 M180 102 V110" class="ln" stroke-width="1.4"/>
+  </g><g transform="translate(0 60)">
+    <rect x="152" y="70" width="18" height="12" class="fl2"/>
+    <path d="M161 60 V70 M152 76 H140 M170 76 H180 V96 M172 96 H188 M172 102 H188 M180 102 V110" class="ln" stroke-width="1.4"/>
+  </g><g transform="translate(140 60)">
+    <rect x="152" y="70" width="18" height="12" class="fl2"/>
+    <path d="M161 60 V70 M152 76 H140 M170 76 H180 V96 M172 96 H188 M172 102 H188 M180 102 V110" class="ln" stroke-width="1.4"/>
+  </g><g transform="translate(280 60)">
+    <rect x="152" y="70" width="18" height="12" class="fl2"/>
+    <path d="M161 60 V70 M152 76 H140 M170 76 H180 V96 M172 96 H188 M172 102 H188 M180 102 V110" class="ln" stroke-width="1.4"/>
+  </g>
+  
+  
+  <path d="M60 120 H560" class="ac"/>
+  <rect x="115" y="222" width="50" height="26" rx="4" class="acs"/><rect x="255" y="222" width="50" height="26" rx="4" class="acs"/><rect x="395" y="222" width="50" height="26" rx="4" class="acs"/>
+  <text x="140" y="240" class="c sm">SA</text><text x="280" y="240" class="c sm">SA</text><text x="420" y="240" class="c sm">SA</text>
+  <text x="140" y="24" class="c sm">bit line</text>
+  <text x="480" y="236" class="sm">sense amplifiers</text>
+  <text x="200" y="112" class="sm a">active row</text>
+</svg>
+<figcaption><b>DRAM array.</b> Raising a word line connects every capacitor in that row to its bit line; sense amplifiers detect and restore each bit. A whole row (several kilobytes) is read at once, then individual columns are sent out.</figcaption>
+</figure>
+
+<h3>Why "dynamic": refresh</h3>
+<p>The capacitor leaks. Through the access transistor's sub-threshold leakage and junction leakage, its charge drains within a fraction of a second at room temperature, faster when hot. So every row must be read and rewritten — <em>refreshed</em> — at least every 64 ms (32 ms at high temperatures). A DRAM chip spends a few percent of its time and a significant share of its idle power refreshing itself.</p>
+<p>Modern DRAM cells are around 15 nm across, with capacitors shaped like tall, thin cylinders etched 1–2 µm deep (aspect ratios of 50:1 or more) to get enough capacitance from a tiny footprint. Packing them so densely brings a new problem: hammering one row with rapid repeated activations can disturb charge in its neighbours and flip bits ("Rowhammer"), which chips now counter with targeted refreshes.</p>
+
+<h3>SRAM: the fast alternative</h3>
+<p>CPU caches use Static RAM: six transistors forming two cross-coupled inverters that hold a bit as long as power is on, with no refresh and no destructive read. SRAM is several times faster than DRAM but takes perhaps 10–20× the area per bit, so it's reserved for small, fast caches.</p>
+
+<h2 id="flash-trapping-electrons">Flash: trapping electrons</h2>
+<p>A flash memory cell is a MOSFET with an extra layer: a charge-storage layer buried in the insulator between the control gate and the channel. Originally this was a conducting polysilicon "floating gate"; modern 3D NAND uses a silicon-nitride <em>charge trap</em>. Electrons placed in this layer are surrounded by insulator and stay there for years.</p>
+<p>Stored electrons partly cancel the control gate's field, raising the transistor's threshold voltage. To read a cell, the controller applies a reference voltage to the gate and checks whether the transistor conducts: if it does, the threshold is low (few electrons stored); if not, it's high.</p>
+<h3>Writing with quantum tunnelling</h3>
+<p>How do you get electrons through an insulator? By applying ~15–20 V across a ~7–10 nm oxide, the electric field becomes so intense that the energy barrier is effectively thinned into a triangle, and electrons <em>tunnel</em> through quantum mechanically (Fowler–Nordheim tunnelling). Reversing the voltage pulls them back out, erasing the cell. Erasing is done in large blocks (several megabytes at once), which is why flash needs sophisticated controller software.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 640 240" role="img" aria-label="Flash cell threshold voltage distributions for TLC">
+  <path d="M40 200 H620" class="ln"/>
+  <text x="330" y="228" class="c sm">threshold voltage →</text>
+  <g>
+    <path d="M50 200 C70 200 75 120 90 120 C105 120 110 200 130 200" class="ac"/>
+    <path d="M120 200 C140 200 145 120 160 120 C175 120 180 200 200 200" class="bl"/>
+    <path d="M190 200 C210 200 215 120 230 120 C245 120 250 200 270 200" class="gr"/>
+    <path d="M260 200 C280 200 285 120 300 120 C315 120 320 200 340 200" class="vi"/>
+    <path d="M330 200 C350 200 355 120 370 120 C385 120 390 200 410 200" class="ac"/>
+    <path d="M400 200 C420 200 425 120 440 120 C455 120 460 200 480 200" class="bl"/>
+    <path d="M470 200 C490 200 495 120 510 120 C525 120 530 200 550 200" class="gr"/>
+    <path d="M540 200 C560 200 565 120 580 120 C595 120 600 200 620 200" class="vi"/>
+  </g>
+  <g class="sm c">
+    <text x="90" y="110" class="c">111</text><text x="160" y="110" class="c">110</text><text x="230" y="110" class="c">100</text><text x="300" y="110" class="c">000</text><text x="370" y="110" class="c">010</text><text x="440" y="110" class="c">011</text><text x="510" y="110" class="c">001</text><text x="580" y="110" class="c">101</text>
+  </g>
+  <g class="dash"><path d="M125 70 V200 M195 70 V200 M265 70 V200 M335 70 V200 M405 70 V200 M475 70 V200 M545 70 V200"/></g>
+  <text x="330" y="40" class="c sm mu">dashed lines: read reference voltages</text>
+  <text x="330" y="58" class="c sm mu">8 charge levels = 3 bits per cell (TLC)</text>
+</svg>
+<figcaption><b>Multi-level cells.</b> By storing precisely controlled amounts of charge, one cell holds several bits. TLC uses 8 levels; QLC uses 16. Narrower margins mean slower writes and lower endurance.</figcaption>
+</figure>
+
+<h2 id="3d-nand-and-the-ssd-controller">3D NAND and the SSD controller</h2>
+<p>To keep increasing density without shrinking cells further, manufacturers now stack them vertically: a modern 3D NAND chip has 200–300+ layers of cells strung along vertical channels drilled through the stack. A single die holds a terabit.</p>
+<p>Flash wears out: each program/erase cycle damages the oxide a little, trapping stray charge. QLC cells may tolerate only ~1,000 cycles. The SSD's controller — a multi-core processor with its own DRAM — hides this behind a <em>flash translation layer</em>. It writes data to fresh pages, remaps logical addresses, spreads wear evenly across all blocks (wear levelling), collects garbage from partially-stale blocks, and corrects errors with strong LDPC codes. The drive you see as a simple array of sectors is an elaborate log-structured file system in disguise.</p>
+
+<div class="key"><strong>Key idea</strong><p>DRAM holds charge on a capacitor through a leaky transistor, so it's fast but forgetful and must refresh every 64 ms. Flash holds charge in an insulated trap, so it remembers for years but must tunnel electrons through glass to write — slowly, in big blocks, and a limited number of times.</p></div>
+
+<div class="related"><strong>Related:</strong> <a href="transistors.html">How Transistors Work</a> <a href="cpus.html">How a Computer Processor Works</a> <a href="hard-drives.html">How Hard Disk Drives Work</a> <a href="digital-cameras.html">How Digital Cameras Work</a></div>
+<nav class="pager"><a class="prev" href="cpus.html"><small>← Previous</small>How a Computer Processor Works</a><a class="next" href="hard-drives.html"><small>Next →</small>How Hard Disk Drives Work</a></nav>
+</article>
+</div>
+<footer>How Things Work — explanations of everyday technology for the scientifically curious.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

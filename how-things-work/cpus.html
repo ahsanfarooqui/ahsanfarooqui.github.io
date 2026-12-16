@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Computer Processor Works — How Things Work</title>
+<meta name="claude:search" content="An illustrated website of 60 explainers on how everyday technology works, from satellites, GPS and telescopes to cell networks, Wi-Fi, transistors, fridges, power grids, jet engines and MRI scanners. Readers browse topic cards by category or search, then read long-form articles with SVG diagrams, equations and tables. A how-stuff-works style science explainer site for readers who know some physics.">
+<meta name="description" content="A CPU repeatedly fetches an instruction, decodes it and executes it — but modern chips juggle hundreds of instructions at once, guessing the future and hiding the slowness of memory.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c2410c'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%23c2410c' stroke-width='2' transform='rotate(-30 16 16)'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">How <span>Things</span> Work</a>
+<nav><a href="index.html#catalog">All topics</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="layout">
+<aside class="sidebar"><h4>Space & Astronomy</h4><ul><li><a href="rockets.html">Rockets Work</a></li><li><a href="satellites.html">Satellites Stay Up</a></li><li><a href="gps.html">GPS Works</a></li><li><a href="telescopes.html">Telescopes Work</a></li><li><a href="radio-telescopes.html">Radio Telescopes Work</a></li><li><a href="space-station.html">Space Station Keeps People Alive</a></li><li><a href="spectroscopy.html">We Know What Stars Are Made Of</a></li></ul><h4>Communication & Networks</h4><ul><li><a href="radio.html">Radio Works</a></li><li><a href="cell-networks.html">Cell Phone Networks Work</a></li><li><a href="television.html">Television Works</a></li><li><a href="wifi.html">Wi-Fi Works</a></li><li><a href="fiber-optics.html">Fibre-Optic Cables Work</a></li><li><a href="internet.html">Internet Delivers a Web Page</a></li><li><a href="bluetooth.html">Bluetooth Works</a></li><li><a href="satellite-internet.html">Satellite Internet and Satellite TV Work</a></li></ul><h4>Electronics & Computing</h4><ul><li><a href="transistors.html">Transistors Work</a></li><li><a class="current" href="cpus.html">Computer Processor Works</a></li><li><a href="memory.html">Computer Memory and Flash Storage Work</a></li><li><a href="hard-drives.html">Hard Disk Drives Work</a></li><li><a href="digital-cameras.html">Digital Cameras Work</a></li><li><a href="displays.html">LCD and OLED Screens Work</a></li><li><a href="leds.html">LEDs Work</a></li><li><a href="lasers.html">Lasers Work</a></li><li><a href="touchscreens.html">Touchscreens Work</a></li><li><a href="smartphone-sensors.html">Your Phone Knows Which Way Is Up</a></li><li><a href="barcodes.html">Barcode and QR Code Scanners Work</a></li><li><a href="contactless-payments.html">Contactless Cards and NFC Work</a></li></ul><h4>Around the Home</h4><ul><li><a href="microwave-oven.html">Microwave Ovens Work</a></li><li><a href="refrigerator.html">Refrigerators Work</a></li><li><a href="heat-pumps.html">Air Conditioners and Heat Pumps Work</a></li><li><a href="induction-cooktops.html">Induction Cooktops Work</a></li><li><a href="light-bulbs.html">Light Bulbs Work: Incandescent to Fluorescent</a></li><li><a href="smoke-detectors.html">Smoke Detectors Work</a></li><li><a href="speakers-microphones.html">Speakers and Microphones Work</a></li><li><a href="noise-cancelling.html">Noise-Cancelling Headphones Work</a></li><li><a href="quartz-watches.html">Quartz Watches Keep Time</a></li><li><a href="pressure-cookers.html">Pressure Cookers Work</a></li></ul><h4>Energy & Power</h4><ul><li><a href="power-grid.html">Electric Grid Works</a></li><li><a href="transformers.html">Transformers Work</a></li><li><a href="electric-motors.html">Electric Motors and Generators Work</a></li><li><a href="batteries.html">Lithium-Ion Batteries Work</a></li><li><a href="solar-panels.html">Solar Panels Work</a></li><li><a href="wind-turbines.html">Wind Turbines Work</a></li><li><a href="nuclear-power.html">Nuclear Power Plants Work</a></li><li><a href="hydroelectric.html">Hydroelectric Dams Work</a></li></ul><h4>Transport & Motion</h4><ul><li><a href="car-engines.html">Car Engines Work</a></li><li><a href="electric-cars.html">Electric Cars Work</a></li><li><a href="airplanes.html">Airplanes Fly</a></li><li><a href="jet-engines.html">Jet Engines Work</a></li><li><a href="helicopters.html">Helicopters Fly</a></li><li><a href="brakes.html">Car Brakes and ABS Work</a></li><li><a href="elevators.html">Elevators Work</a></li><li><a href="bicycles.html">Bicycles Stay Upright</a></li></ul><h4>Medicine & Sensing</h4><ul><li><a href="mri.html">MRI Scanners Work</a></li><li><a href="xray-ct.html">X-rays and CT Scanners Work</a></li><li><a href="ultrasound.html">Ultrasound Imaging Works</a></li><li><a href="pulse-oximeter.html">Pulse Oximeters and Smartwatch Heart Sensors Work</a></li><li><a href="atomic-clocks.html">Atomic Clocks Work</a></li><li><a href="radar.html">Radar Works</a></li><li><a href="thermal-cameras.html">Thermal Cameras Work</a></li></ul></aside>
+<article>
+<div class="crumb"><a href="index.html#computing" style="color:inherit;text-decoration:none">Electronics & Computing</a></div>
+<h1>How a Computer Processor Works</h1>
+<p class="lede">A CPU repeatedly fetches an instruction, decodes it and executes it — but modern chips juggle hundreds of instructions at once, guessing the future and hiding the slowness of memory.</p>
+<div class="meta">4 min read</div>
+<nav class="toc"><strong>On this page</strong><ol><li><a href="#logic-from-switches">Logic from switches</a></li><li><a href="#the-fetch-decode-execute-cycle">The fetch–decode–execute cycle</a></li><li><a href="#pipelining-an-assembly-line">Pipelining: an assembly line</a></li><li><a href="#guessing-the-future-branch-prediction">Guessing the future: branch prediction</a></li><li><a href="#out-of-order-and-superscalar-execution">Out-of-order and superscalar execution</a></li><li><a href="#the-memory-wall-and-caches">The memory wall and caches</a></li><li><a href="#multiple-cores">Multiple cores</a></li></ol></nav>
+<h2 id="logic-from-switches">Logic from switches</h2>
+<p>Transistors combine into logic gates; gates combine into circuits that do arithmetic. A one-bit <em>full adder</em> takes two bits plus a carry and produces a sum bit (an XOR of all three) and a carry-out (majority vote). Chain 64 of them and you can add 64-bit numbers. Clever designs (carry-lookahead adders) compute carries in parallel rather than rippling them along, so a 64-bit addition takes a fraction of a nanosecond.</p>
+<p>Storage comes from feedback: two inverters connected in a loop hold one bit indefinitely (as long as power is applied). Add gating and you have a <em>flip-flop</em> that captures its input on each tick of a clock. Registers — the CPU's working storage — are rows of flip-flops.</p>
+
+<h2 id="the-fetch-decode-execute-cycle">The fetch–decode–execute cycle</h2>
+<p>A program is a list of simple instructions stored in memory as numbers: load a value, add two registers, compare, jump to another instruction if a condition holds. The processor keeps a <em>program counter</em> pointing to the next instruction, and does, in principle, this forever:</p>
+<ol>
+<li><strong>Fetch</strong> the instruction at the program counter's address.</li>
+<li><strong>Decode</strong> it: which operation, which registers?</li>
+<li><strong>Execute</strong> it in the arithmetic logic unit (ALU), or access memory.</li>
+<li><strong>Write back</strong> the result to a register, and advance the program counter (or jump).</li>
+</ol>
+<p>A clock — a quartz-referenced oscillator multiplied up to several gigahertz — paces every step. At 4 GHz, one cycle lasts 0.25 ns, during which light travels only 7.5 cm. The physical size of a chip is a real constraint.</p>
+
+<h2 id="pipelining-an-assembly-line">Pipelining: an assembly line</h2>
+<p>Doing one instruction at a time would waste most of the hardware. Instead, the stages work like an assembly line: while one instruction executes, the next is being decoded and the one after fetched. Each stage does a little work per cycle, so the clock can run faster, and in steady state one instruction completes every cycle even though each takes several cycles from start to finish. Modern CPU pipelines are 15–20 stages deep.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 640 200" role="img" aria-label="Five-stage instruction pipeline">
+  <g class="sm">
+    <text x="20" y="45">instr 1</text><text x="20" y="80">instr 2</text><text x="20" y="115">instr 3</text><text x="20" y="150">instr 4</text>
+  </g>
+  <g>
+    <rect x="90" y="28" width="90" height="26" class="acs"/><rect x="180" y="28" width="90" height="26" class="bls"/><rect x="270" y="28" width="90" height="26" class="fl2"/><rect x="360" y="28" width="90" height="26" class="fl"/>
+    <rect x="180" y="63" width="90" height="26" class="acs"/><rect x="270" y="63" width="90" height="26" class="bls"/><rect x="360" y="63" width="90" height="26" class="fl2"/><rect x="450" y="63" width="90" height="26" class="fl"/>
+    <rect x="270" y="98" width="90" height="26" class="acs"/><rect x="360" y="98" width="90" height="26" class="bls"/><rect x="450" y="98" width="90" height="26" class="fl2"/><rect x="540" y="98" width="90" height="26" class="fl"/>
+    <rect x="360" y="133" width="90" height="26" class="acs"/><rect x="450" y="133" width="90" height="26" class="bls"/><rect x="540" y="133" width="90" height="26" class="fl2"/>
+  </g>
+  <g class="sm c">
+    <text x="135" y="46" class="c">fetch</text><text x="225" y="46" class="c">decode</text><text x="315" y="46" class="c">execute</text><text x="405" y="46" class="c">write</text>
+    <text x="225" y="81" class="c">fetch</text><text x="315" y="81" class="c">decode</text><text x="405" y="81" class="c">execute</text><text x="495" y="81" class="c">write</text>
+    <text x="315" y="116" class="c">fetch</text><text x="405" y="116" class="c">decode</text><text x="495" y="116" class="c">execute</text><text x="585" y="116" class="c">write</text>
+    <text x="405" y="151" class="c">fetch</text><text x="495" y="151" class="c">decode</text><text x="585" y="151" class="c">execute</text>
+  </g>
+  <path d="M90 180 H630" class="ln"/><text x="360" y="196" class="c sm mu">clock cycles →</text>
+  <path d="M360 20 V165" class="dash"/>
+</svg>
+<figcaption><b>Pipelining.</b> At the dashed line, four instructions are in flight, each at a different stage. Throughput approaches one instruction per cycle.</figcaption>
+</figure>
+
+<h2 id="guessing-the-future-branch-prediction">Guessing the future: branch prediction</h2>
+<p>Pipelines have a problem: when the CPU reaches a conditional jump ("if x &gt; 0, go to line 500"), it doesn't know which instruction to fetch next until the comparison is executed many stages later. Waiting would empty the pipeline every few instructions. So CPUs <em>guess</em>. Branch predictors record the history of each branch — and patterns across branches — and predict the outcome with over 95–99% accuracy on typical code. The CPU races ahead speculatively; if the guess was wrong, it throws away the speculative work and restarts, costing 15–20 cycles.</p>
+
+<h2 id="out-of-order-and-superscalar-execution">Out-of-order and superscalar execution</h2>
+<p>High-performance cores go further. They fetch and decode 6–8 instructions per cycle, put them in a large window (hundreds of entries), and execute each as soon as its inputs are ready, regardless of program order. Multiple ALUs, floating-point units and memory units work in parallel. A <em>reorder buffer</em> retires results in the original order, so the program behaves exactly as if instructions ran one by one. Register renaming eliminates false dependencies where two instructions merely reuse the same register name.</p>
+
+<h2 id="the-memory-wall-and-caches">The memory wall and caches</h2>
+<p>A CPU can execute several instructions per nanosecond, but fetching data from main memory (DRAM) takes ~80–100 ns — hundreds of cycles. Without help, the processor would spend most of its time waiting. The solution is a hierarchy of <em>caches</em>: small, fast SRAM memories on the chip holding recently used data, exploiting the fact that programs tend to reuse data (temporal locality) and access nearby addresses (spatial locality).</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 700 230" role="img" aria-label="Memory hierarchy pyramid">
+  <path d="M320 20 L380 70 L260 70 Z" class="acs"/>
+  <path d="M260 70 L380 70 L420 105 L220 105 Z" class="bls"/>
+  <path d="M220 105 L420 105 L460 140 L180 140 Z" class="fl2"/>
+  <path d="M180 140 L460 140 L510 180 L130 180 Z" class="fl"/>
+  <path d="M130 180 L510 180 L560 220 L80 220 Z" class="fl2"/>
+  <text x="320" y="62" class="c sm">regs</text><text x="320" y="93" class="c sm">L1 cache</text><text x="320" y="128" class="c sm">L2 / L3 cache</text><text x="320" y="166" class="c sm">DRAM</text><text x="320" y="206" class="c sm">SSD</text>
+  <text x="400" y="50" class="sm mu">~0.25 ns, ~1 KB</text>
+  <text x="430" y="92" class="sm mu">~1 ns, 32–64 KB</text>
+  <text x="470" y="128" class="sm mu">3–15 ns, MBs</text>
+  <text x="520" y="166" class="sm mu">~90 ns, GBs</text>
+  <text x="570" y="206" class="sm mu">~50–100 µs, TBs</text>
+  <text x="10" y="30" class="sm">faster, smaller</text><path d="M40 40 V200" class="ln"/><text x="10" y="220" class="sm">bigger, slower</text>
+</svg>
+<figcaption><b>The memory hierarchy.</b> Each level is roughly 3–10× slower and larger than the one above. Typical programs find 95%+ of their data in L1 cache.</figcaption>
+</figure>
+
+<h2 id="multiple-cores">Multiple cores</h2>
+<p>When single-core clock speeds stalled around 4–5 GHz in the mid-2000s (power density was approaching that of a hot plate), chipmakers spent their growing transistor budgets on more cores. Each core runs its own instruction stream; caches stay consistent through <em>coherence protocols</em> that track which core holds which data. Phones now combine large high-performance cores with small efficient ones, and dedicate silicon to graphics (GPUs, thousands of simple cores), neural networks and video encoding.</p>
+
+<div class="key"><strong>Key idea</strong><p>Conceptually a CPU runs one instruction after another. Physically it runs hundreds at once — pipelined, out of order and speculatively — while caches hide the fact that memory is hundreds of times slower than the logic.</p></div>
+
+<div class="related"><strong>Related:</strong> <a href="transistors.html">How Transistors Work</a> <a href="memory.html">How Computer Memory and Flash Storage Work</a> <a href="hard-drives.html">How Hard Disk Drives Work</a></div>
+<nav class="pager"><a class="prev" href="transistors.html"><small>← Previous</small>How Transistors Work</a><a class="next" href="memory.html"><small>Next →</small>How Computer Memory and Flash Storage Work</a></nav>
+</article>
+</div>
+<footer>How Things Work — explanations of everyday technology for the scientifically curious.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

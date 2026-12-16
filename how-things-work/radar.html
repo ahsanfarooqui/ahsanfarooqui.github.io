@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Radar Works — How Things Work</title>
+<meta name="claude:search" content="An illustrated website of 60 explainers on how everyday technology works, from satellites, GPS and telescopes to cell networks, Wi-Fi, transistors, fridges, power grids, jet engines and MRI scanners. Readers browse topic cards by category or search, then read long-form articles with SVG diagrams, equations and tables. A how-stuff-works style science explainer site for readers who know some physics.">
+<meta name="description" content="Radar sends out radio pulses and listens for echoes. Timing gives distance, the Doppler shift gives speed, and the echo strength falls as the fourth power of range — so radars need enormous sensitivity.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c2410c'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%23c2410c' stroke-width='2' transform='rotate(-30 16 16)'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">How <span>Things</span> Work</a>
+<nav><a href="index.html#catalog">All topics</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="layout">
+<aside class="sidebar"><h4>Space & Astronomy</h4><ul><li><a href="rockets.html">Rockets Work</a></li><li><a href="satellites.html">Satellites Stay Up</a></li><li><a href="gps.html">GPS Works</a></li><li><a href="telescopes.html">Telescopes Work</a></li><li><a href="radio-telescopes.html">Radio Telescopes Work</a></li><li><a href="space-station.html">Space Station Keeps People Alive</a></li><li><a href="spectroscopy.html">We Know What Stars Are Made Of</a></li></ul><h4>Communication & Networks</h4><ul><li><a href="radio.html">Radio Works</a></li><li><a href="cell-networks.html">Cell Phone Networks Work</a></li><li><a href="television.html">Television Works</a></li><li><a href="wifi.html">Wi-Fi Works</a></li><li><a href="fiber-optics.html">Fibre-Optic Cables Work</a></li><li><a href="internet.html">Internet Delivers a Web Page</a></li><li><a href="bluetooth.html">Bluetooth Works</a></li><li><a href="satellite-internet.html">Satellite Internet and Satellite TV Work</a></li></ul><h4>Electronics & Computing</h4><ul><li><a href="transistors.html">Transistors Work</a></li><li><a href="cpus.html">Computer Processor Works</a></li><li><a href="memory.html">Computer Memory and Flash Storage Work</a></li><li><a href="hard-drives.html">Hard Disk Drives Work</a></li><li><a href="digital-cameras.html">Digital Cameras Work</a></li><li><a href="displays.html">LCD and OLED Screens Work</a></li><li><a href="leds.html">LEDs Work</a></li><li><a href="lasers.html">Lasers Work</a></li><li><a href="touchscreens.html">Touchscreens Work</a></li><li><a href="smartphone-sensors.html">Your Phone Knows Which Way Is Up</a></li><li><a href="barcodes.html">Barcode and QR Code Scanners Work</a></li><li><a href="contactless-payments.html">Contactless Cards and NFC Work</a></li></ul><h4>Around the Home</h4><ul><li><a href="microwave-oven.html">Microwave Ovens Work</a></li><li><a href="refrigerator.html">Refrigerators Work</a></li><li><a href="heat-pumps.html">Air Conditioners and Heat Pumps Work</a></li><li><a href="induction-cooktops.html">Induction Cooktops Work</a></li><li><a href="light-bulbs.html">Light Bulbs Work: Incandescent to Fluorescent</a></li><li><a href="smoke-detectors.html">Smoke Detectors Work</a></li><li><a href="speakers-microphones.html">Speakers and Microphones Work</a></li><li><a href="noise-cancelling.html">Noise-Cancelling Headphones Work</a></li><li><a href="quartz-watches.html">Quartz Watches Keep Time</a></li><li><a href="pressure-cookers.html">Pressure Cookers Work</a></li></ul><h4>Energy & Power</h4><ul><li><a href="power-grid.html">Electric Grid Works</a></li><li><a href="transformers.html">Transformers Work</a></li><li><a href="electric-motors.html">Electric Motors and Generators Work</a></li><li><a href="batteries.html">Lithium-Ion Batteries Work</a></li><li><a href="solar-panels.html">Solar Panels Work</a></li><li><a href="wind-turbines.html">Wind Turbines Work</a></li><li><a href="nuclear-power.html">Nuclear Power Plants Work</a></li><li><a href="hydroelectric.html">Hydroelectric Dams Work</a></li></ul><h4>Transport & Motion</h4><ul><li><a href="car-engines.html">Car Engines Work</a></li><li><a href="electric-cars.html">Electric Cars Work</a></li><li><a href="airplanes.html">Airplanes Fly</a></li><li><a href="jet-engines.html">Jet Engines Work</a></li><li><a href="helicopters.html">Helicopters Fly</a></li><li><a href="brakes.html">Car Brakes and ABS Work</a></li><li><a href="elevators.html">Elevators Work</a></li><li><a href="bicycles.html">Bicycles Stay Upright</a></li></ul><h4>Medicine & Sensing</h4><ul><li><a href="mri.html">MRI Scanners Work</a></li><li><a href="xray-ct.html">X-rays and CT Scanners Work</a></li><li><a href="ultrasound.html">Ultrasound Imaging Works</a></li><li><a href="pulse-oximeter.html">Pulse Oximeters and Smartwatch Heart Sensors Work</a></li><li><a href="atomic-clocks.html">Atomic Clocks Work</a></li><li><a class="current" href="radar.html">Radar Works</a></li><li><a href="thermal-cameras.html">Thermal Cameras Work</a></li></ul></aside>
+<article>
+<div class="crumb"><a href="index.html#medicine" style="color:inherit;text-decoration:none">Medicine & Sensing</a></div>
+<h1>How Radar Works</h1>
+<p class="lede">Radar sends out radio pulses and listens for echoes. Timing gives distance, the Doppler shift gives speed, and the echo strength falls as the fourth power of range — so radars need enormous sensitivity.</p>
+<div class="meta">4 min read</div>
+<nav class="toc"><strong>On this page</strong><ol><li><a href="#radio-echoes">Radio echoes</a></li><li><a href="#the-radar-equation-why-echoes-are-faint">The radar equation: why echoes are faint</a></li><li><a href="#pulse-compression-long-pulses-sharp-resolution">Pulse compression: long pulses, sharp resolution</a></li><li><a href="#doppler-seeing-motion">Doppler: seeing motion</a></li><li><a href="#weather-radar">Weather radar</a></li><li><a href="#phased-arrays-and-synthetic-apertures">Phased arrays and synthetic apertures</a></li></ol></nav>
+<h2 id="radio-echoes">Radio echoes</h2>
+<p>RADAR — RAdio Detection And Ranging — works like shouting in a canyon. A transmitter sends a short pulse of radio waves; objects reflect a little energy back; a receiver listens. Since radio waves travel at c, an echo arriving after time t comes from a range</p>
+<div class="eq">R = c t / 2</div>
+<p>An aircraft 150 km away returns an echo after 1 millisecond. A rotating antenna sweeps a narrow beam around the horizon, and the direction it's pointing when an echo arrives gives the bearing. Plot range and bearing and you have the classic radar display.</p>
+
+<h2 id="the-radar-equation-why-echoes-are-faint">The radar equation: why echoes are faint</h2>
+<p>Transmitted power spreads out as it travels, falling as 1/R². The target intercepts a little and re-radiates it, and that reflected energy spreads out again on its way back, another 1/R². The received power is therefore</p>
+<div class="eq">P<sub>r</sub> = P<sub>t</sub> G² λ² σ / ((4π)³ R⁴)<span class="note">P<sub>t</sub> = transmitted power, G = antenna gain, λ = wavelength, σ = target's radar cross-section</span></div>
+<p>The R⁴ dependence is brutal: doubling the range cuts the echo by a factor of 16. A radar transmitting a megawatt might receive 10<sup>−13</sup> W from a distant aircraft. To detect that, radars use high-gain antennas, very sensitive receivers and signal processing that integrates many pulses.</p>
+<p>The <em>radar cross-section</em> σ describes how "big" a target looks to radar. It depends on shape more than size: a flat plate facing the radar, or a corner reflector, returns enormous echoes, while stealth aircraft use faceted or blended shapes and radar-absorbent materials so that reflections head away from the transmitter, reducing σ from ~10 m² to perhaps 0.01 m² or less.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 640 230" role="img" aria-label="Radar pulse timing showing transmitted pulse and echo">
+  <path d="M40 160 H620" class="ln"/>
+  <rect x="60" y="80" width="30" height="80" class="acs"/><text x="75" y="70" class="c sm a">transmit</text>
+  <rect x="330" y="140" width="30" height="20" class="bls"/><text x="345" y="130" class="c sm b">echo</text>
+  <rect x="470" y="80" width="30" height="80" class="acs"/>
+  <path d="M75 185 H345" class="gr"/><path d="M75 179 V191 M345 179 V191" class="gr"/>
+  <text x="210" y="205" class="c sm g">t → range R = ct/2</text>
+  <path d="M75 215 H485" class="dash"/><text x="280" y="228" class="c sm mu">pulse repetition interval: sets maximum unambiguous range</text>
+  <text x="560" y="140" class="sm mu">(next pulse)</text>
+</svg>
+<figcaption><b>Pulse timing.</b> The delay to the echo gives range. If an echo arrives after the next pulse has gone out, its range is ambiguous — trading range against how often the radar can pulse.</figcaption>
+</figure>
+
+<h2 id="pulse-compression-long-pulses-sharp-resolution">Pulse compression: long pulses, sharp resolution</h2>
+<p>Range resolution depends on pulse length: two targets closer than cτ/2 merge into one echo. A 1 µs pulse gives 150 m resolution. But short pulses carry little energy, limiting detection range. Radars resolve this with <em>pulse compression</em>: transmit a long pulse whose frequency sweeps across a bandwidth B (a "chirp"), then pass the echo through a matched filter that correlates it with the transmitted chirp. The output collapses into a sharp peak of width about 1/B, so resolution becomes c/(2B) — 1.5 m for 100 MHz bandwidth — while retaining the long pulse's energy. It's the same correlation idea that lets GPS receivers find signals buried in noise.</p>
+
+<h2 id="doppler-seeing-motion">Doppler: seeing motion</h2>
+<p>An echo from a moving target is Doppler-shifted by</p>
+<div class="eq">f<sub>D</sub> = 2 v<sub>r</sub> / λ</div>
+<p>where v<sub>r</sub> is the radial velocity. For an X-band radar (λ = 3 cm) and a car at 30 m/s, f<sub>D</sub> = 2 kHz. Police speed guns measure exactly this. Pulse-Doppler radars measure the phase change of echoes from pulse to pulse, which lets them separate moving targets from the huge stationary "clutter" of ground, sea and buildings — essential for spotting a low-flying aircraft against hills.</p>
+
+<h2 id="weather-radar">Weather radar</h2>
+<p>Weather radars look for raindrops. Since drops are much smaller than the 5–10 cm wavelength, they scatter in the Rayleigh regime, where reflectivity scales as the sixth power of drop diameter (Z = ΣD⁶). A few big drops dominate the echo, so rainfall rate must be estimated statistically. Doppler weather radars also measure wind velocities within storms and can spot the rotation signature of a tornado. Modern dual-polarisation radars send horizontal and vertical pulses: falling raindrops flatten into hamburger shapes, returning more horizontal than vertical power, while tumbling hail looks round — distinguishing rain, hail and snow.</p>
+
+<h2 id="phased-arrays-and-synthetic-apertures">Phased arrays and synthetic apertures</h2>
+<p>Many modern radars, from warships to cars, use phased arrays that steer beams electronically in microseconds (see <a href="satellite-internet.html">satellite internet</a>). <strong>Synthetic aperture radar</strong> (SAR) on satellites and aircraft goes further: as the platform moves, it records echoes coherently along its path and combines them in processing as if they came from an antenna hundreds of metres long, producing images with metre-scale resolution through clouds and at night.</p>
+
+<div class="key"><strong>Key idea</strong><p>Radar measures range by echo timing and speed by Doppler shift. Because echo power falls as 1/R⁴, radar systems lean heavily on high antenna gain, sensitive receivers and correlation techniques like pulse compression.</p></div>
+
+<table class="nums">
+<tr><th>Band</th><th>Frequency</th><th>Typical use</th></tr>
+<tr><td>L</td><td>1–2 GHz</td><td>Long-range air surveillance</td></tr>
+<tr><td>S</td><td>2–4 GHz</td><td>Weather (US NEXRAD), ship radar</td></tr>
+<tr><td>C</td><td>4–8 GHz</td><td>Weather (Europe), SAR satellites</td></tr>
+<tr><td>X</td><td>8–12 GHz</td><td>Marine, police, military fire control</td></tr>
+<tr><td>W</td><td>76–81 GHz</td><td>Car radars (adaptive cruise, collision avoidance)</td></tr>
+</table>
+
+<div class="related"><strong>Related:</strong> <a href="microwave-oven.html">How Microwave Ovens Work</a> <a href="ultrasound.html">How Ultrasound Imaging Works</a> <a href="satellite-internet.html">How Satellite Internet and Satellite TV Work</a> <a href="gps.html">How GPS Works</a> <a href="radio.html">How Radio Works</a></div>
+<nav class="pager"><a class="prev" href="atomic-clocks.html"><small>← Previous</small>How Atomic Clocks Work</a><a class="next" href="thermal-cameras.html"><small>Next →</small>How Thermal Cameras Work</a></nav>
+</article>
+</div>
+<footer>How Things Work — explanations of everyday technology for the scientifically curious.
+Diagrams are schematic and not to scale.</footer>
+</body></html>
