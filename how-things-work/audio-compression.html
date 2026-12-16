@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How MP3 and Audio Compression Work — How Things Work</title>
+<meta name="claude:search" content="An illustrated website of 110 explainers on how everyday technology works, from satellites, GPS and telescopes to cell networks, Wi-Fi, transistors, fridges, power grids, jet engines and MRI scanners. Readers browse topic cards by category or search, then read long-form articles with SVG diagrams, equations and tables. A how-stuff-works style science explainer site for readers who know some physics.">
+<meta name="description" content="An MP3 throws away about 90% of the data on a CD, and most people can&#x27;t tell. The trick is to model your ear and delete exactly the sounds it would have ignored anyway.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='5' fill='%23c2410c'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='%23c2410c' stroke-width='2' transform='rotate(-30 16 16)'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">How <span>Things</span> Work</a>
+<nav><a href="index.html#catalog">All topics</a><a href="about.html">About</a><a href="../aws-course/">AWS Course</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="layout">
+<aside class="sidebar"><h4>Space & Astronomy</h4><ul><li><a href="rockets.html">Rockets Work</a></li><li><a href="satellites.html">Satellites Stay Up</a></li><li><a href="gps.html">GPS Works</a></li><li><a href="telescopes.html">Telescopes Work</a></li><li><a href="radio-telescopes.html">Radio Telescopes Work</a></li><li><a href="space-station.html">Space Station Keeps People Alive</a></li><li><a href="spectroscopy.html">We Know What Stars Are Made Of</a></li><li><a href="mars-rovers.html">Mars Rovers Land and Drive</a></li><li><a href="spacesuits.html">Spacesuits Work</a></li><li><a href="gravitational-waves.html">Gravitational-Wave Detectors Work</a></li><li><a href="exoplanets.html">We Find Planets Around Other Stars</a></li><li><a href="heat-shields.html">Spacecraft Survive Re-entry</a></li><li><a href="ion-thrusters.html">Ion Engines Work</a></li><li><a href="space-weather.html">Solar Storms and Auroras Work</a></li></ul><h4>Communication & Networks</h4><ul><li><a href="radio.html">Radio Works</a></li><li><a href="cell-networks.html">Cell Phone Networks Work</a></li><li><a href="television.html">Television Works</a></li><li><a href="wifi.html">Wi-Fi Works</a></li><li><a href="fiber-optics.html">Fibre-Optic Cables Work</a></li><li><a href="internet.html">Internet Delivers a Web Page</a></li><li><a href="bluetooth.html">Bluetooth Works</a></li><li><a href="satellite-internet.html">Satellite Internet and Satellite TV Work</a></li><li><a href="encryption.html">Encryption Works</a></li><li><a href="video-streaming.html">Video Streaming Works</a></li><li><a class="current" href="audio-compression.html">MP3 and Audio Compression Work</a></li><li><a href="search-engines.html">Search Engines Work</a></li><li><a href="broadband.html">Broadband Reaches Your Home: DSL, Cable and Fibre</a></li><li><a href="video-calls.html">Video Calls Work</a></li><li><a href="deep-space-network.html">We Talk to Spacecraft Across the Solar System</a></li></ul><h4>Electronics & Computing</h4><ul><li><a href="transistors.html">Transistors Work</a></li><li><a href="cpus.html">Computer Processor Works</a></li><li><a href="memory.html">Computer Memory and Flash Storage Work</a></li><li><a href="hard-drives.html">Hard Disk Drives Work</a></li><li><a href="digital-cameras.html">Digital Cameras Work</a></li><li><a href="displays.html">LCD and OLED Screens Work</a></li><li><a href="leds.html">LEDs Work</a></li><li><a href="lasers.html">Lasers Work</a></li><li><a href="touchscreens.html">Touchscreens Work</a></li><li><a href="smartphone-sensors.html">Your Phone Knows Which Way Is Up</a></li><li><a href="barcodes.html">Barcode and QR Code Scanners Work</a></li><li><a href="contactless-payments.html">Contactless Cards and NFC Work</a></li><li><a href="llms.html">Large Language Models Work</a></li><li><a href="ai-chips.html">GPUs and AI Chips Work</a></li><li><a href="quantum-computers.html">Quantum Computers Work</a></li><li><a href="password-hashing.html">Websites Store Your Password</a></li><li><a href="chip-fabrication.html">Microchips Are Made</a></li><li><a href="printers.html">Inkjet and Laser Printers Work</a></li><li><a href="weather-forecasting.html">Weather Forecasts Are Made</a></li></ul><h4>Around the Home</h4><ul><li><a href="microwave-oven.html">Microwave Ovens Work</a></li><li><a href="refrigerator.html">Refrigerators Work</a></li><li><a href="heat-pumps.html">Air Conditioners and Heat Pumps Work</a></li><li><a href="induction-cooktops.html">Induction Cooktops Work</a></li><li><a href="light-bulbs.html">Light Bulbs Work: Incandescent to Fluorescent</a></li><li><a href="smoke-detectors.html">Smoke Detectors Work</a></li><li><a href="speakers-microphones.html">Speakers and Microphones Work</a></li><li><a href="noise-cancelling.html">Noise-Cancelling Headphones Work</a></li><li><a href="quartz-watches.html">Quartz Watches Keep Time</a></li><li><a href="pressure-cookers.html">Pressure Cookers Work</a></li><li><a href="washing-machines.html">Washing Machines Work</a></li><li><a href="espresso-machines.html">Espresso Machines Work</a></li><li><a href="locks.html">Locks Work: From Pin Tumblers to Smart Locks</a></li><li><a href="wireless-charging.html">Wireless Charging Works</a></li><li><a href="3d-printers.html">3D Printers Work</a></li><li><a href="circuit-breakers.html">Fuses, Circuit Breakers and RCDs Keep You Safe</a></li><li><a href="vacuum-cleaners.html">Vacuum Cleaners Work</a></li></ul><h4>Energy & Power</h4><ul><li><a href="power-grid.html">Electric Grid Works</a></li><li><a href="transformers.html">Transformers Work</a></li><li><a href="electric-motors.html">Electric Motors and Generators Work</a></li><li><a href="batteries.html">Lithium-Ion Batteries Work</a></li><li><a href="solar-panels.html">Solar Panels Work</a></li><li><a href="wind-turbines.html">Wind Turbines Work</a></li><li><a href="nuclear-power.html">Nuclear Power Plants Work</a></li><li><a href="hydroelectric.html">Hydroelectric Dams Work</a></li><li><a href="fuel-cells.html">Hydrogen Fuel Cells Work</a></li><li><a href="nuclear-fusion.html">Nuclear Fusion Works</a></li><li><a href="geothermal.html">Geothermal Power Works</a></li><li><a href="grid-batteries.html">Grid-Scale Batteries Work</a></li><li><a href="gas-power-stations.html">Gas-Fired Power Stations Work</a></li><li><a href="desalination.html">Desalination Turns Seawater into Drinking Water</a></li><li><a href="concentrated-solar.html">Concentrated Solar Power Works</a></li></ul><h4>Transport & Motion</h4><ul><li><a href="car-engines.html">Car Engines Work</a></li><li><a href="electric-cars.html">Electric Cars Work</a></li><li><a href="airplanes.html">Airplanes Fly</a></li><li><a href="jet-engines.html">Jet Engines Work</a></li><li><a href="helicopters.html">Helicopters Fly</a></li><li><a href="brakes.html">Car Brakes and ABS Work</a></li><li><a href="elevators.html">Elevators Work</a></li><li><a href="bicycles.html">Bicycles Stay Upright</a></li><li><a href="trains.html">Electric Trains and Maglev Work</a></li><li><a href="ships.html">Ships Float and Move</a></li><li><a href="tyres.html">Tyres Grip the Road</a></li><li><a href="traffic-lights.html">Traffic Lights Know You're There</a></li><li><a href="crash-safety.html">Seatbelts, Airbags and Crumple Zones Save Lives</a></li><li><a href="self-driving.html">Self-Driving Cars See the Road</a></li><li><a href="submarines.html">Submarines Dive and Stay Hidden</a></li></ul><h4>Medicine & Sensing</h4><ul><li><a href="mri.html">MRI Scanners Work</a></li><li><a href="xray-ct.html">X-rays and CT Scanners Work</a></li><li><a href="ultrasound.html">Ultrasound Imaging Works</a></li><li><a href="pulse-oximeter.html">Pulse Oximeters and Smartwatch Heart Sensors Work</a></li><li><a href="atomic-clocks.html">Atomic Clocks Work</a></li><li><a href="radar.html">Radar Works</a></li><li><a href="thermal-cameras.html">Thermal Cameras Work</a></li><li><a href="hearing-aids.html">Hearing Aids and Cochlear Implants Work</a></li><li><a href="pacemakers.html">Pacemakers Work</a></li><li><a href="glucose-monitors.html">Glucose Meters and Continuous Monitors Work</a></li><li><a href="dialysis.html">Dialysis Machines Work</a></li><li><a href="pcr.html">PCR Tests Work</a></li><li><a href="pet-scans.html">PET Scans Work</a></li><li><a href="seismometers.html">Seismometers Detect Earthquakes</a></li><li><a href="mrna-vaccines.html">Vaccines Work, from Weakened Viruses to mRNA</a></li></ul></aside>
+<article>
+<div class="crumb"><a href="index.html#comms" style="color:inherit;text-decoration:none">Communication & Networks</a></div>
+<h1>How MP3 and Audio Compression Work</h1>
+<p class="lede">An MP3 throws away about 90% of the data on a CD, and most people can't tell. The trick is to model your ear and delete exactly the sounds it would have ignored anyway.</p>
+<div class="meta">5 min read</div>
+<nav class="toc"><strong>On this page</strong><ol><li><a href="#sound-as-numbers">Sound as numbers</a></li><li><a href="#lossless-compression-first">Lossless compression first</a></li><li><a href="#the-ear-s-blind-spots">The ear&#x27;s blind spots</a></li><li><a href="#masking-in-time">Masking in time</a></li><li><a href="#inside-the-encoder">Inside the encoder</a></li><li><a href="#artefacts-and-modern-codecs">Artefacts and modern codecs</a></li></ol></nav>
+<h2 id="sound-as-numbers">Sound as numbers</h2>
+<p>A microphone turns sound into a voltage that rises and falls with the air pressure (see <a href="speakers-microphones.html">How Speakers and Microphones Work</a>). To store it digitally, the voltage is measured, or <em>sampled</em>, many times a second, and each measurement is rounded to the nearest of a fixed set of levels.</p>
+<p>The Nyquist theorem says that to capture frequencies up to f, you must sample at more than 2f. Human hearing tops out around 20 kHz, so CDs sample at 44.1 kHz. Each sample is stored as a 16-bit number, one of 65,536 levels. Rounding to these levels adds a faint hiss; each extra bit lowers it by about 6 dB, so 16 bits give a range of about 96 dB between the loudest signal and the noise floor. With two channels, a CD carries:</p>
+<div class="eq">44,100 × 16 × 2 = 1,411,200 bits per second<span class="note">About 10 MB per minute. An MP3 at 128 kbps is roughly 11 times smaller.</span></div>
+
+<h2 id="lossless-compression-first">Lossless compression first</h2>
+<p>Some compression loses nothing. Music is predictable from moment to moment: the next sample is usually close to what the previous few suggest. A lossless codec such as FLAC predicts each sample from the ones before, stores only the small prediction error, and packs those errors with a code that gives common values short codes. Decoding rebuilds the original bit for bit. But real music contains a lot of unpredictable detail, so lossless files typically end up 50–60% of the original size. To go much smaller, you have to throw something away, and the question is what.</p>
+
+<h2 id="the-ear-s-blind-spots">The ear's blind spots</h2>
+<p>The answer comes from <strong>psychoacoustics</strong>, the study of how we perceive sound. Three facts matter most.</p>
+<p><strong>The threshold of hearing.</strong> Our sensitivity varies hugely with frequency. We hear best around 2–5 kHz; a 50 Hz tone or a 16 kHz tone must be tens of decibels louder to be heard at all. Anything below the threshold curve can be discarded.</p>
+<p><strong>Critical bands.</strong> The inner ear analyses sound with something like a bank of overlapping filters, about 24 "critical bands", narrow at low frequencies and wide at high ones.</p>
+<p><strong>Masking.</strong> A loud sound makes quieter sounds at nearby frequencies inaudible, much as a bright light hides a dim one beside it. A loud 1 kHz tone raises the threshold of hearing in the surrounding frequencies, more on the high side than the low.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 640 270" role="img" aria-label="Threshold of hearing and masking curve">
+  <path d="M60 20 V230 H610" class="ln"/>
+  <text x="50" y="30" class="e sm">dB</text><text x="610" y="22" class="e sm">frequency (log scale) →</text>
+  <text x="80" y="250" class="c sm">20 Hz</text><text x="240" y="250" class="c sm">200 Hz</text><text x="370" y="250" class="c sm">1 kHz</text><text x="480" y="250" class="c sm">5 kHz</text><text x="590" y="250" class="c sm">20 kHz</text>
+  <path d="M70 40 C120 120 200 175 280 195 C360 210 440 220 490 222 C540 215 570 170 600 60" class="bl" fill="none" stroke-width="2"/>
+  <text x="120" y="95" class="sm b">threshold of hearing</text>
+  <path d="M370 230 V60" class="ac" stroke-width="5"/><text x="378" y="56" class="sm a">loud masker tone</text>
+  <path d="M300 222 L370 80 L520 200 L540 215" class="ac" fill="none" stroke-dasharray="6 4"/>
+  <text x="470" y="140" class="sm a">masking threshold</text>
+  <path d="M340 230 V170 M410 230 V150 M440 230 V175" class="thin" stroke-width="3"/>
+  <text x="335" y="200" class="e sm mu">masked tones:</text><text x="335" y="214" class="e sm mu">not coded</text>
+  <path d="M310 225 L370 105 L500 205" class="gr" fill="none" opacity=".7"/>
+  <text x="520" y="190" class="sm g">quantisation noise</text><text x="520" y="205" class="sm g">kept below the mask</text>
+</svg>
+<figcaption><b>Simultaneous masking.</b> A loud tone raises the threshold of hearing around it, more steeply on the low-frequency side. Quieter tones under the masking curve can be discarded, and the encoder can hide its own rounding noise there too.</figcaption>
+</figure>
+
+<h2 id="masking-in-time">Masking in time</h2>
+<p>Masking also works in time. After a loud sound stops, the ear stays less sensitive for up to 100–200 milliseconds (post-masking). Surprisingly, a loud sound also masks quieter sounds that happened a few milliseconds <em>before</em> it, about 5–20 ms, because the brain processes loud signals faster. An encoder can exploit both.</p>
+
+<h2 id="inside-the-encoder">Inside the encoder</h2>
+<p>An MP3 encoder works on frames of 1,152 samples, about 26 ms of audio. Each frame passes along two paths at once:</p>
+<ul>
+<li><strong>Analysis.</strong> A filterbank and a modified discrete cosine transform (MDCT) split the frame into 576 frequency lines, turning a stream of samples into "how much of each frequency is present now".</li>
+<li><strong>Psychoacoustic model.</strong> In parallel, a Fourier transform of the same audio feeds a model of the ear, which works out the masking threshold in each band: how much noise could be added there without anyone hearing it.</li>
+</ul>
+<p>The quantiser then rounds each frequency coefficient as coarsely as the model allows. Coarser rounding means fewer bits, but more noise; the trick is to shape that noise so it sits just under the masking threshold in every band. Finally, Huffman coding packs the rounded values, giving common values short codes. The encoder balances quality and bitrate frame by frame, so a quiet passage might use far fewer bits than a dense orchestral climax.</p>
+<figure class="diagram">
+<svg viewBox="0 0 640 170" role="img" aria-label="Block diagram of an MP3 encoder">
+  <g class="sm c">
+  <rect x="10" y="30" width="80" height="40" rx="5" class="fl"/><text x="50" y="55">PCM in</text>
+  <rect x="120" y="30" width="120" height="40" rx="5" class="fl"/><text x="180" y="55">filterbank + MDCT</text>
+  <rect x="270" y="30" width="100" height="40" rx="5" class="acs"/><text x="320" y="55">quantiser</text>
+  <rect x="400" y="30" width="90" height="40" rx="5" class="fl"/><text x="445" y="55">Huffman</text>
+  <rect x="520" y="30" width="110" height="40" rx="5" class="fl"/><text x="575" y="55">bitstream</text>
+  <rect x="120" y="110" width="120" height="40" rx="5" class="bls"/><text x="180" y="135">FFT</text>
+  <rect x="270" y="110" width="170" height="40" rx="5" class="bls"/><text x="355" y="128">psychoacoustic model</text><text x="355" y="143" class="mu">allowed noise per band</text>
+  </g>
+  <path d="M90 50 H118 M240 50 H268 M370 50 H398 M490 50 H518 M100 50 V130 H118 M240 130 H268 M320 110 V72" class="ln"/>
+  <path d="M314 80 L320 72 L326 80" class="ln"/>
+</svg>
+<figcaption><b>An MP3 encoder.</b> The psychoacoustic model decides how coarsely each frequency band can be quantised; the rest is careful bookkeeping.</figcaption>
+</figure>
+
+<div class="key"><strong>Key idea</strong><p>Lossy audio codecs don't try to keep the sound wave; they try to keep what you'd perceive. A model of the ear predicts which parts of the signal are masked by louder sounds, and the encoder spends its bits only where you would notice the difference.</p></div>
+
+<h2 id="artefacts-and-modern-codecs">Artefacts and modern codecs</h2>
+<p>When the bitrate is too low, the tricks show. The best known failure is <strong>pre-echo</strong>: rounding noise spreads across the whole frame, so before a sharp sound such as a castanet click, a faint smear of noise appears before the attack, earlier than pre-masking can hide. Encoders reduce it by switching to shorter blocks around sudden sounds. Low bitrates also produce "swishy" or watery cymbals, as high-frequency detail flickers in and out, and many encoders simply low-pass the audio above about 16 kHz to save bits.</p>
+<p>MP3 dates from the early 1990s. Its successor AAC, used by Apple Music, YouTube and digital broadcasting, sounds better at the same bitrate, thanks to a cleaner transform and better tools for stereo and transients. Opus, designed for the internet, covers everything from 6 kbps speech to 510 kbps music with frames as short as 2.5 ms, making it ideal for <a href="video-calls.html">video calls</a>. Encoders have also improved: a 128 kbps file made today sounds far better than one made in 1998.</p>
+<div class="aside"><strong>Myths</strong><p>Sample rates above 44.1 or 48 kHz add nothing audible for playback, since they only capture frequencies beyond human hearing. And re-encoding a lossy file, for example converting one MP3 into another, loses quality each time, because each encoder discards a slightly different set of details. Wireless headphone codecs add another lossy step; see <a href="bluetooth.html">How Bluetooth Works</a>.</p></div>
+
+<div class="related"><strong>Related:</strong> <a href="speakers-microphones.html">How Speakers and Microphones Work</a> <a href="bluetooth.html">How Bluetooth Works</a> <a href="television.html">How Television Works</a> <a href="video-calls.html">How Video Calls Work</a></div>
+<nav class="pager"><a class="prev" href="video-streaming.html"><small>← Previous</small>How Video Streaming Works</a><a class="next" href="search-engines.html"><small>Next →</small>How Search Engines Work</a></nav>
+</article>
+</div>
+<footer>How Things Work — explanations of everyday technology for the scientifically curious.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

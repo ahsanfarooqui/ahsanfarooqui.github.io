@@ -162,7 +162,8 @@ svg text.a { fill: var(--accent); }
 svg text.b { fill: var(--blue); }
 svg text.g { fill: var(--green); }
 svg text.v { fill: var(--violet); }
-svg text.c { text-anchor: middle; }
+svg text.c, svg g.c text { text-anchor: middle; }
+svg g.sm text { font-size: 12px; }
 svg text.e { text-anchor: end; }
 
 /* prev / next */
