@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14. Time Evolution: How Hamiltonians Make Gates — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="A Hamiltonian applied for a time t produces the unitary U = e^(−iHt/ħ). For a qubit, every such unitary is a rotation, and a resonant microwave or laser pulse rotates the qubit between |0⟩ and |1⟩ (Rabi oscillation). Quantum gates are just carefully timed pulses.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:48%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a class="current" data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="time-evolution">
+<div class="crumb"><a href="index.html#quantum" style="color:inherit;text-decoration:none">Part III · Quantum Mechanics</a> <span class="lnum">Lesson 14 of 29</span></div>
+<h1>Time Evolution: How Hamiltonians Make Gates</h1>
+<p class="lede">A Hamiltonian applied for a time t produces the unitary U = e^(−iHt/ħ). For a qubit, every such unitary is a rotation, and a resonant microwave or laser pulse rotates the qubit between |0⟩ and |1⟩ (Rabi oscillation). Quantum gates are just carefully timed pulses.</p>
+<div class="meta">About 7 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Write the evolution operator U = e^(−iHt/ħ) and explain why it is unitary</li><li>Compute exponentials of Pauli matrices and recognise them as rotations</li><li>Describe Rabi oscillations and π and π/2 pulses</li><li>Explain how physical pulses implement the X, H and phase gates</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#from-the-schr-dinger-equation-to-a-unitary">From the Schrödinger equation to a unitary</a></li><li><a href="#pauli-exponentials-are-rotations">Pauli exponentials are rotations</a></li><li><a href="#free-evolution-is-a-z-rotation">Free evolution is a z rotation</a></li><li><a href="#driving-the-qubit-rabi-oscillations">Driving the qubit: Rabi oscillations</a></li><li><a href="#two-qubit-interactions">Two-qubit interactions</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="from-the-schr-dinger-equation-to-a-unitary">From the Schrödinger equation to a unitary</h2>
+<p>Lesson 11 gave the rule iħ d|ψ⟩/dt = Ĥ|ψ⟩. If the Hamiltonian doesn't change in time, the solution can be written in one line:</p>
+<div class="eq">|ψ(t)⟩ = U(t)|ψ(0)⟩,&nbsp;&nbsp;&nbsp;&nbsp; U(t) = e<sup>−iĤt/ħ</sup></div>
+<p>The exponential of a matrix is defined by the same power series as for numbers, e<sup>M</sup> = I + M + M²/2! + M³/3! + …, but in practice there is an easier route. In the eigenbasis of Ĥ, where Ĥ|E<sub>k</sub>⟩ = E<sub>k</sub>|E<sub>k</sub>⟩, the exponential simply multiplies each eigenstate by its own phase: U|E<sub>k</sub>⟩ = e<sup>−iE<sub>k</sub>t/ħ</sup>|E<sub>k</sub>⟩. That's the stationary-state result of lesson 11, now stated for the whole operator.</p>
+<p>Because the E<sub>k</sub> are real (Ĥ is Hermitian), each factor is a pure phase of size 1, and so U is <strong>unitary</strong>: it preserves lengths and angles, keeps probabilities summing to 1, and can be undone. Conversely, every unitary can be written as e<sup>−iĤt/ħ</sup> for some Hermitian Ĥ. Unitary gates and Hamiltonian evolution are two descriptions of the same thing.</p>
+<div class="key"><strong>Key idea</strong><p>To implement a gate U on a qubit, physicists find a Hamiltonian Ĥ with e<sup>−iĤt/ħ</sup> = U, and switch that Hamiltonian on for exactly the time t. Gates are timed pieces of physics.</p></div>
+
+<h2 id="pauli-exponentials-are-rotations">Pauli exponentials are rotations</h2>
+<p>For a qubit, any Hamiltonian is a 2 × 2 Hermitian matrix, which can always be written as a combination of I, X, Y and Z with real coefficients. The I part only adds a global phase, so the interesting part is a combination of Paulis. Here is the key formula. For any Pauli matrix P (X, Y or Z), since P² = I, the power series splits into even and odd terms:</p>
+<div class="eq">e<sup>−iθP/2</sup> = cos(θ/2) I − i sin(θ/2) P</div>
+<p>These are the <strong>rotation gates</strong>:</p>
+<div class="eq">R<sub>z</sub>(θ) = <span class="mat" style="--c:2"><span>e<sup>−iθ/2</sup></span><span>0</span><span>0</span><span>e<sup>iθ/2</sup></span></span>,&nbsp;&nbsp; R<sub>x</sub>(θ) = <span class="mat" style="--c:2"><span>cos(θ/2)</span><span>−i sin(θ/2)</span><span>−i sin(θ/2)</span><span>cos(θ/2)</span></span>,&nbsp;&nbsp; R<sub>y</sub>(θ) = <span class="mat" style="--c:2"><span>cos(θ/2)</span><span>−sin(θ/2)</span><span>sin(θ/2)</span><span>cos(θ/2)</span></span></div>
+<p>Their names are earned: R<sub>z</sub>(θ) rotates a spin's direction by angle θ about the z axis, and similarly for x and y. (Recall from lesson 12 that angles in space appear as half-angles in the state, hence the θ/2.) Up to global phases, the familiar gates are special rotations:</p>
+<table class="nums">
+<tr><th>Gate</th><th>As a rotation (up to global phase)</th></tr>
+<tr><td>Z</td><td>R<sub>z</sub>(π): half-turn about z</td></tr>
+<tr><td>S</td><td>R<sub>z</sub>(π/2): quarter-turn about z</td></tr>
+<tr><td>T</td><td>R<sub>z</sub>(π/4): eighth-turn about z</td></tr>
+<tr><td>X</td><td>R<sub>x</sub>(π): half-turn about x</td></tr>
+<tr><td>Y</td><td>R<sub>y</sub>(π): half-turn about y</td></tr>
+<tr><td>H</td><td>half-turn about the axis halfway between x and z</td></tr>
+</table>
+<p>For example R<sub>z</sub>(π/2) = e<sup>−iπ/4</sup><span class="mat" style="--c:2"><span>1</span><span>0</span><span>0</span><span>i</span></span> = e<sup>−iπ/4</sup> S. The prefactor is a global phase and can be ignored.</p>
+
+<h2 id="free-evolution-is-a-z-rotation">Free evolution is a z rotation</h2>
+<p>An undisturbed qubit with level splitting E₁ − E₀ = ħω₀ has Hamiltonian Ĥ = −(ħω₀/2) Z (plus an irrelevant constant). Its evolution is e<sup>iω₀tZ/2</sup> = R<sub>z</sub>(−ω₀t): the state precesses steadily around the z axis at the qubit frequency, exactly the ticking relative phase of lesson 11 and the Larmor precession of lesson 2. Left alone, a qubit is a spinning top.</p>
+<p>Control electronics keep track of this precession by working in a <strong>rotating frame</strong>, a reference frame that rotates along with the qubit at ω₀. In that frame an idle qubit stands still. A useful corollary: a Z rotation can be done “for free” by simply shifting the phase reference of all later pulses. IBM's hardware does exactly this. Its R<sub>z</sub> gates are “virtual”, take zero time and have no error.</p>
+
+<h2 id="driving-the-qubit-rabi-oscillations">Driving the qubit: Rabi oscillations</h2>
+<p>To move a qubit between |0⟩ and |1⟩, shine on it an oscillating field (a microwave pulse for superconducting qubits, a laser for trapped ions) tuned to the transition frequency ω₀. In the rotating frame, a resonant drive looks like a <em>steady</em> field along the x axis (or any axis in the x–y plane, chosen by the drive's phase), giving a Hamiltonian Ĥ = (ħΩ/2) X, where the <strong>Rabi frequency</strong> Ω is proportional to the drive amplitude. The evolution is R<sub>x</sub>(Ωt):</p>
+<div class="eq">R<sub>x</sub>(Ωt)|0⟩ = cos(Ωt/2)|0⟩ − i sin(Ωt/2)|1⟩,&nbsp;&nbsp;&nbsp; P(1) = sin²(Ωt/2)<span class="note">The probability of finding the qubit excited oscillates between 0 and 1</span></div>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 250" role="img" aria-label="Rabi oscillation of excited-state probability versus pulse duration">
+  <path d="M70 200 H620" class="ln"/><path d="M70 200 V30" class="ln"/>
+  <text x="620" y="222" class="sm e">pulse length × drive strength (Ωt)</text>
+  <text x="62" y="204" class="sm e">0</text><text x="62" y="54" class="sm e">1</text><text x="40" y="128" class="sm e" transform="rotate(-90 40 128)">P(1)</text>
+  <path d="M70 50 H620" class="dash"/>
+  <path d="M70 200 C 110 200, 130 50, 170 50 S 230 200, 270 200 S 330 50, 370 50 S 430 200, 470 200 S 530 50, 570 50 S 610 130, 620 140" class="ac"/>
+  <circle cx="120" cy="125" r="5" class="blf"/><text x="126" y="140" class="sm b">π/2 pulse</text><text x="126" y="156" class="sm b">(50/50)</text>
+  <circle cx="170" cy="50" r="5" class="blf"/><text x="176" y="44" class="sm b">π pulse (X)</text>
+  <circle cx="270" cy="200" r="5" class="blf"/><text x="276" y="194" class="sm b">2π: back to |0⟩</text>
+  <text x="120" y="218" class="c sm">π/2</text><text x="170" y="218" class="c sm">π</text><text x="270" y="218" class="c sm">2π</text><text x="370" y="218" class="c sm">3π</text><text x="470" y="218" class="c sm">4π</text>
+</svg>
+<figcaption><b>Rabi oscillation.</b> Hold a resonant drive on for longer and the qubit swings from |0⟩ to |1⟩ and back. Calibrating a qubit means measuring this curve and choosing pulse lengths that stop at exactly the right point.</figcaption>
+</figure>
+<ul>
+<li>A <strong>π pulse</strong> (Ωt = π) takes |0⟩ to |1⟩ (up to a phase): it is the X gate.</li>
+<li>A <strong>π/2 pulse</strong> takes |0⟩ to an equal superposition. Choosing the drive phase sets the rotation axis: driving along y gives R<sub>y</sub>(π/2)|0⟩ = |+⟩.</li>
+<li>Rotation about any axis by any angle can be built from pulses along x or y plus free z rotations. IBM hardware, for instance, natively implements √X (an R<sub>x</sub>(π/2) up to phase), X and R<sub>z</sub>(θ). Every other single-qubit gate, including H, is compiled into a sequence of those.</li>
+</ul>
+<p>Rabi oscillations are the first thing measured when a new qubit is switched on: sweep the pulse length, record P(1) for each, and fit the curve. If the curve dies away over many oscillations, the qubit is losing its coherence, the subject of lesson 17.</p>
+
+<div class="aside"><strong>Resonance and selectivity</strong><p>If the drive is detuned from ω₀ by Δ, the rotation axis tilts towards z and the qubit no longer fully reaches |1⟩: the maximum excitation is Ω²/(Ω² + Δ²). This lets a pulse address one qubit (or one transition) and not another with a different frequency. It is why superconducting qubits must be <em>anharmonic</em> (lesson 11): the 1 → 2 transition must be far enough off-resonance that a pulse meant for 0 → 1 does not also excite level 2.</p></div>
+
+<h2 id="two-qubit-interactions">Two-qubit interactions</h2>
+<p>Single-qubit rotations alone can never create entanglement (lesson 15). For that, two qubits must interact, through a Hamiltonian that involves both, such as (ħJ/2) Z₁Z₂ or an exchange interaction that swaps excitations. Run such an interaction for the right time and you get a two-qubit gate such as CNOT or CZ (lesson 20). Two-qubit gates take longer and are less accurate than single-qubit ones: on today's hardware, single-qubit gates take tens of nanoseconds with errors around 10⁻⁴, two-qubit gates take a few hundred nanoseconds with errors around 10⁻³ to 10⁻². This difference shapes how quantum programs are compiled and optimised.</p>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Using e<sup>−iθP/2</sup> = cos(θ/2) I − i sin(θ/2) P, show that R<sub>x</sub>(π) = −iX.</summary><div><p>cos(π/2) = 0 and sin(π/2) = 1, so R<sub>x</sub>(π) = −iX. The −i is a global phase, so R<sub>x</sub>(π) is the X gate.</p></div></details>
+<details class="ex"><summary>What is R<sub>y</sub>(π/2)|0⟩? And R<sub>y</sub>(π/2)|1⟩?</summary><div><p>From the matrix, R<sub>y</sub>(π/2) = (1/√2)<span class="mat" style="--c:2"><span>1</span><span>−1</span><span>1</span><span>1</span></span>. So |0⟩ → (|0⟩ + |1⟩)/√2 = |+⟩ and |1⟩ → (−|0⟩ + |1⟩)/√2 = −|−⟩. Up to a phase, this is like H, but it is not H: H is its own inverse, R<sub>y</sub>(π/2) is not.</p></div></details>
+<details class="ex"><summary>A qubit has Rabi frequency Ω/2π = 10 MHz. How long is a π pulse?</summary><div><p>Need Ωt = π, so t = π/Ω = 1/(2 × 10 MHz) = 50 ns.</p></div></details>
+<details class="ex"><summary>Show that R<sub>z</sub>(θ) changes no Z-basis probabilities, and explain why a Z gate is nonetheless not “doing nothing”.</summary><div><p>R<sub>z</sub>(θ) multiplies the |0⟩ and |1⟩ amplitudes by phases of size 1, so |α|² and |β|² are unchanged. But it changes the relative phase by θ, which changes X- and Y-basis probabilities, and the results of any later interference. In the circuit H, R<sub>z</sub>(θ), H, the probability of 0 is (1 + cos θ)/2.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 14 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="postulates.html"><small>← Lesson 13</small>The Rules of Quantum Mechanics</a><a class="next" href="entanglement.html"><small>Lesson 15 →</small>Many Particles: Tensor Products and Entanglement</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

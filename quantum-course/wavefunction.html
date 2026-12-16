@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. The Wavefunction and the Born Rule — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="A quantum state is a list of complex amplitudes, one for each possible outcome, and the probability of each outcome is the amplitude&#x27;s squared size. This lesson states that rule precisely, shows why a superposition is not just ignorance, and introduces the wavefunction of a particle in space.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/qsim.js" defer></script>
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:34%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a class="current" data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="wavefunction">
+<div class="crumb"><a href="index.html#quantum" style="color:inherit;text-decoration:none">Part III · Quantum Mechanics</a> <span class="lnum">Lesson 10 of 29</span></div>
+<h1>The Wavefunction and the Born Rule</h1>
+<p class="lede">A quantum state is a list of complex amplitudes, one for each possible outcome, and the probability of each outcome is the amplitude's squared size. This lesson states that rule precisely, shows why a superposition is not just ignorance, and introduces the wavefunction of a particle in space.</p>
+<div class="meta">About 7 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>State the Born rule and use it to compute measurement probabilities</li><li>Explain why measurement changes the state ("collapse")</li><li>Distinguish a superposition from a classical random mixture</li><li>Interpret the wavefunction ψ(x) and</li><li>ψ(x)</li><li>² as a probability density</li><li>Explain qualitatively why position and momentum cannot both be sharp</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#the-state-is-a-vector-of-amplitudes">The state is a vector of amplitudes</a></li><li><a href="#the-born-rule">The Born rule</a></li><li><a href="#a-superposition-is-not-ignorance">A superposition is not ignorance</a></li><li><a href="#the-wavefunction-of-a-particle">The wavefunction of a particle</a></li><li><a href="#the-uncertainty-principle">The uncertainty principle</a></li><li><a href="#what-is-the-wavefunction">What is the wavefunction?</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="the-state-is-a-vector-of-amplitudes">The state is a vector of amplitudes</h2>
+<p>Lesson 9 showed that to predict what a quantum system does we must track a complex amplitude for each indistinguishable alternative, add amplitudes, and square. Collecting all of the amplitudes into a single object gives the central concept of quantum mechanics, the <strong>state vector</strong>.</p>
+<p>Suppose a measurement can give one of a set of distinct outcomes, labelled 1, 2, …, n. Each outcome corresponds to a basis state |1⟩, |2⟩, …, |n⟩, which form an orthonormal basis (lesson 7). The state of the system is a normalised vector</p>
+<div class="eq">|ψ⟩ = c₁|1⟩ + c₂|2⟩ + … + c<sub>n</sub>|n⟩,&nbsp;&nbsp;&nbsp; |c₁|² + |c₂|² + … + |c<sub>n</sub>|² = 1<span class="note">The complex numbers c<sub>k</sub> = ⟨k|ψ⟩ are the probability amplitudes</span></div>
+<p>A state with more than one non-zero amplitude is called a <strong>superposition</strong> of those basis states. For a qubit, n = 2 and the general state is α|0⟩ + β|1⟩.</p>
+
+<h2 id="the-born-rule">The Born rule</h2>
+<p>In 1926 Max Born proposed how the amplitudes connect to experiment. It is the rule you already saw for photons at polarizers (lesson 5), stated in general:</p>
+<div class="key"><strong>The Born rule</strong><p>If a system is in state |ψ⟩ and you measure which of the basis states |k⟩ it is in, you get outcome k with probability</p>
+<p style="text-align:center;font-size:20px;margin:10px 0"><i>P(k) = |⟨k|ψ⟩|² = |c<sub>k</sub>|²</i></p>
+<p>Immediately afterwards, the system is in state |k⟩.</p></div>
+<p>The second sentence is as important as the first. If you measure again straight away, you get k again with certainty. The measurement has replaced the superposition with one of its basis states, an effect usually called <strong>collapse</strong> of the state. The polarizer of lesson 4, which outputs light polarized along its axis whatever came in, is a physical example.</p>
+<p>A worked example: a qubit in state |ψ⟩ = (√3/2)|0⟩ + (i/2)|1⟩. Check normalisation: ¾ + |i/2|² = ¾ + ¼ = 1. Measuring gives 0 with probability ¾ and 1 with probability ¼. If you get 1, the state afterwards is |1⟩, and every later measurement in this basis gives 1.</p>
+<p>The Born rule works in <em>any</em> orthonormal basis, not just the one the state happens to be written in. To ask “what is the probability of finding |ψ⟩ in state |φ⟩?”, compute |⟨φ|ψ⟩|². For the state above, the probability of the outcome |+⟩ in an X-basis measurement is |⟨+|ψ⟩|² = |(√3/2 + i/2)/√2|² = (¾ + ¼)/2 = ½.</p>
+
+<h2 id="a-superposition-is-not-ignorance">A superposition is not ignorance</h2>
+<p>A common misreading is that |+⟩ = (|0⟩ + |1⟩)/√2 simply means “the qubit is really 0 or really 1, we just don't know which”, like a coin under a cup. Measured in the 0/1 basis, the two are indistinguishable: both give 50/50. But they are different, and a different measurement reveals the difference.</p>
+<p>Apply a Hadamard before measuring. For the superposition, H|+⟩ = |0⟩, so you get 0 every time. For the coin under the cup, H|0⟩ = |+⟩ and H|1⟩ = |−⟩, each of which gives 50/50, so the overall result is 50/50 again. One gives certainty, the other a coin toss. Try both:</p>
+<div class="qsim" data-n="1" data-circuit="H 0; H 0" data-gates="H X Z" data-title="Playground: superposition versus a classical coin"></div>
+<p>The preset circuit prepares |+⟩ with the first H, then applies the second H: it reads 0 every time. Now play the coin. Flip a real coin; press <b>Clear</b>, add X if it came up heads (so the qubit is definitely |1⟩) or nothing if tails (definitely |0⟩), then add H and measure. Whichever way your coin fell, the result is 50/50, never the certainty the superposition gave. (A classical random mixture like this is described by a <em>density matrix</em>, lesson 17.)</p>
+<div class="key"><strong>Key idea</strong><p>A superposition is a definite state with its own definite phases. It just isn't an eigenstate of the particular measurement you chose. The phases are physical: they decide the results of measurements in other bases.</p></div>
+
+<h2 id="the-wavefunction-of-a-particle">The wavefunction of a particle</h2>
+<p>For a particle moving along a line, the possible outcomes of a position measurement form a continuum: every x is an outcome. The list of amplitudes becomes a function, the <strong>wavefunction</strong> ψ(x), and the sum over outcomes becomes an integral. The Born rule becomes</p>
+<div class="eq">P(particle found between x and x + dx) = |ψ(x)|² dx,&nbsp;&nbsp;&nbsp;&nbsp; ∫ |ψ(x)|² dx = 1<span class="note">|ψ(x)|² is a probability density: probability per unit length</span></div>
+<p>The double-slit pattern of lesson 9 is just |ψ(x)|² at the screen, where ψ is the sum of the waves from the two slits. Each dot is one sample from this probability distribution.</p>
+<p>Wavefunctions carry phase as well as size, and the phase encodes momentum. A wave with a definite momentum p has a definite wavelength λ = h/p (de Broglie), and its wavefunction is a complex <em>plane wave</em>:</p>
+<div class="eq">ψ(x) = A e<sup>ipx/ħ</sup><span class="note">ħ = h/2π. The phase advances by 2π every wavelength h/p</span></div>
+<p>Note that |ψ(x)|² = |A|² is the same everywhere. A particle of perfectly definite momentum is equally likely to be found anywhere: its position is completely uncertain.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 250" role="img" aria-label="A wave packet: localised amplitude and its probability density">
+  <path d="M30 120 H630" class="thin"/>
+  <text x="630" y="138" class="sm e mu">x</text>
+  <path d="M30 120 Q 60 120, 90 120 C 120 120, 130 115, 150 125 C 165 133, 175 95, 195 105 C 210 113, 215 155, 240 145 C 260 137, 265 60, 290 70 C 312 78, 312 175, 335 170 C 358 165, 355 50, 380 58 C 400 64, 405 180, 428 172 C 450 165, 445 80, 468 88 C 488 95, 488 150, 508 145 C 528 140, 525 108, 545 113 C 565 118, 565 125, 600 120 L 630 120" class="bl"/>
+  <text x="560" y="96" class="sm b">Re ψ(x)</text>
+  <path d="M30 230 C 200 230, 230 230, 260 222 C 300 205, 310 170, 355 165 C 400 170, 410 205, 450 222 C 480 230, 520 230, 630 230" class="ac"/>
+  <path d="M30 230 H630" class="thin"/>
+  <text x="440" y="186" class="sm a">|ψ(x)|²</text>
+  <path d="M290 245 H420" class="ln"/><path d="M290 240 V250 M420 240 V250" class="ln"/><text x="355" y="244" class="c sm" dy="-8">Δx</text>
+  <text x="80" y="40" class="sm">many wavelengths inside the packet → momentum fairly well defined</text>
+  <text x="80" y="58" class="sm">finite width → position also roughly defined</text>
+</svg>
+<figcaption><b>A wave packet.</b> Adding plane waves with a spread of momenta produces a localised bump. The oscillations (blue, the real part) encode momentum; the envelope (orange, the probability density) says where the particle is likely to be found.</figcaption>
+</figure>
+
+<h2 id="the-uncertainty-principle">The uncertainty principle</h2>
+<p>To make a particle localised, you must add together plane waves with a range of wavelengths so that they reinforce in one region and cancel elsewhere: a wave packet. The narrower the packet, the wider the range of wavelengths needed, and so the wider the range of momenta. This is a general property of waves (the same trade-off makes a short radio pulse occupy a wide frequency band), and in quantum mechanics it becomes Heisenberg's uncertainty principle:</p>
+<div class="eq">Δx · Δp ≥ ħ/2<span class="note">Δx, Δp = standard deviations of position and momentum measurements on identically prepared particles</span></div>
+<p>This is not a statement about clumsy measuring devices. It says no state exists in which both position and momentum are sharply defined, because a state sharp in one is necessarily a broad superposition in the other. It is the continuous version of the fact that |0⟩, sharp in the Z basis, is a 50/50 superposition in the X basis. Lesson 13 gives the general form.</p>
+
+<h2 id="what-is-the-wavefunction">What is the wavefunction?</h2>
+<p>Is ψ a physical wave spreading through space, or only a tool for predicting probabilities? Physicists still argue about the interpretation of quantum mechanics: the Copenhagen view, many-worlds, pilot waves, and others. Fortunately, they all agree on every prediction this course uses. The working rules are what matter for quantum computing, and they are unambiguous: <strong>states are normalised vectors, they evolve by unitary matrices, and measurement probabilities follow the Born rule</strong>. This attitude is sometimes called “shut up and calculate”, and for programming a quantum computer it works perfectly.</p>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>A qubit is in state (|0⟩ + 2|1⟩)/√5. What are the measurement probabilities?</summary><div><p>P(0) = 1/5 = 0.2, P(1) = 4/5 = 0.8. Check: 0.2 + 0.8 = 1.</p></div></details>
+<details class="ex"><summary>For |ψ⟩ = (|0⟩ + i|1⟩)/√2, find the probabilities of each outcome when measuring in the Z basis (|0⟩, |1⟩) and in the X basis (|+⟩, |−⟩).</summary><div><p>Z basis: |1/√2|² = ½ and |i/√2|² = ½. X basis: ⟨+|ψ⟩ = (1 + i)/2, so P(+) = |1 + i|²/4 = 2/4 = ½; similarly P(−) = |1 − i|²/4 = ½. 50/50 both ways. This state is sharp only in a third basis, Y, as lesson 18 shows.</p></div></details>
+<details class="ex"><summary>A qubit in state (√3/2)|0⟩ + (1/2)|1⟩ is measured and gives 0. It is then measured again. What is the probability of 1 on the second measurement?</summary><div><p>Zero. After the first measurement the state collapsed to |0⟩, so the second measurement gives 0 with certainty.</p></div></details>
+<details class="ex"><summary>An electron is confined to a region about the size of an atom, Δx ≈ 0.1 nm. Estimate the minimum spread in its speed.</summary><div><p>Δp ≥ ħ/(2Δx) = 1.055 × 10⁻³⁴ / (2 × 10⁻¹⁰) ≈ 5.3 × 10⁻²⁵ kg m/s. Δv = Δp/m ≈ 5.3 × 10⁻²⁵ / 9.11 × 10⁻³¹ ≈ 5.8 × 10⁵ m/s. An electron squeezed into an atom necessarily moves fast; this “confinement energy” is what stops atoms collapsing.</p></div></details>
+<details class="ex"><summary>Someone claims a qubit in state |−⟩ is “50% 0 and 50% 1, just like |+⟩”. Describe an experiment that distinguishes |+⟩ from |−⟩ with certainty.</summary><div><p>Apply H and measure in the Z basis. H|+⟩ = |0⟩ gives 0 every time; H|−⟩ = |1⟩ gives 1 every time. Equivalently, measure in the X basis directly. The states differ only by a relative phase of π, invisible to a Z measurement but perfectly visible to an X measurement. They are orthogonal, so perfectly distinguishable.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 10 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="double-slit.html"><small>← Lesson 9</small>The Double Slit: Particles That Interfere</a><a class="next" href="schrodinger.html"><small>Lesson 11 →</small>The Schrödinger Equation</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

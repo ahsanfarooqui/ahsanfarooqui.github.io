@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>28. Running on a Real Quantum Computer — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="Get a free IBM Quantum account, rehearse on a simulated copy of a real device, then send your circuit to an actual superconducting quantum processor. You&#x27;ll see what the compiler does to your circuit, how jobs are queued, and how real noise shows up in the results.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:97%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a class="current" data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="real-hardware">
+<div class="crumb"><a href="index.html#practice" style="color:inherit;text-decoration:none">Part V · Hands-On Programming</a> <span class="lnum">Lesson 28 of 29</span></div>
+<h1>Running on a Real Quantum Computer</h1>
+<p class="lede">Get a free IBM Quantum account, rehearse on a simulated copy of a real device, then send your circuit to an actual superconducting quantum processor. You'll see what the compiler does to your circuit, how jobs are queued, and how real noise shows up in the results.</p>
+<div class="meta">About 10 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Create an IBM Quantum Platform account, API key and instance, and save them safely</li><li>Explain what transpilation does: native gates, layout and routing</li><li>Test a circuit on a fake backend that mimics real hardware noise</li><li>Submit a job to real hardware, retrieve its results and interpret the noise</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#get-access">Get access</a></li><li><a href="#what-the-compiler-does">What the compiler does</a></li><li><a href="#rehearse-on-a-fake-backend">Rehearse on a fake backend</a></li><li><a href="#run-it-for-real">Run it for real</a></li><li><a href="#reading-noisy-results">Reading noisy results</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="get-access">Get access</h2>
+<p>IBM offers free access to its quantum processors through the <strong>Open Plan</strong> of IBM Quantum Platform. The free allowance is a monthly budget of processor time (at the time of writing, 10 minutes per rolling 28-day window; check IBM's plans page for current terms). A small circuit with a few thousand shots uses only a few seconds, so this goes a long way.</p>
+<ol>
+<li>Go to <strong>quantum.cloud.ibm.com</strong> and sign up (you'll create an IBMid / IBM Cloud account). Choose the Open Plan.</li>
+<li>On the dashboard, <strong>create an API key</strong>. Copy it somewhere safe immediately: it is shown only once.</li>
+<li>Create (or open) an <strong>instance</strong> on the Open Plan and copy its <strong>CRN</strong> (Cloud Resource Name, a long string starting <code>crn:v1:</code>). The instance determines which processors and how much time you can use.</li>
+</ol>
+<p>Now save the credentials on your computer, once, by filling in and running this script:</p>
+<pre class="file" data-file="qk_save_account.py"><code>from qiskit_ibm_runtime import QiskitRuntimeService
+
+<span class="cm"># Run this ONCE. It stores your credentials in ~/.qiskit/qiskit-ibm.json (plain text),</span>
+<span class="cm"># so only do it on your own computer, and never commit the token to git.</span>
+QiskitRuntimeService.save_account(
+    channel="ibm_quantum_platform",
+    token="PASTE-YOUR-API-KEY-HERE",
+    instance="PASTE-YOUR-INSTANCE-CRN-HERE",
+    set_as_default=True,
+)</code></pre>
+<div class="aside"><strong>Treat the API key like a password</strong><p>Anyone with the key can spend your quantum time. Don't paste it into code you share or commit to git; that's why it's saved to a file in your home folder, and why the later scripts load it with a bare <code>QiskitRuntimeService()</code>. If it leaks, expire it on the dashboard and create a new one. Delete the token from <code>qk_save_account.py</code> after running it.</p></div>
+<p>Older tutorials use <code>channel="ibm_quantum"</code> and a token from <em>quantum.ibm.com</em>. That platform was retired on 1 July 2025; use <code>ibm_quantum_platform</code> as shown.</p>
+
+<h2 id="what-the-compiler-does">What the compiler does</h2>
+<p>Your Bell circuit uses H and CNOT on qubits 0 and 1. A real processor can't run that directly:</p>
+<ul>
+<li><strong>Native gates.</strong> Each device implements only a few physical operations. IBM's processors use R<sub>z</sub>(θ) (done “virtually” by shifting the phase of later pulses, lesson 14), √X (SX, a calibrated π/2 microwave pulse), X, and one two-qubit gate (ECR on older Eagle processors, CZ on Heron). Everything else must be rewritten in terms of these.</li>
+<li><strong>Layout.</strong> Your “qubit 0” must be assigned to one of the 100+ physical qubits on the chip, preferably good ones.</li>
+<li><strong>Routing.</strong> Two-qubit gates only work between physically connected neighbours. If your circuit needs interactions between distant qubits, the compiler inserts SWAP gates to bring them together (lesson 20).</li>
+<li><strong>Optimisation.</strong> Gates are merged and cancelled where possible: fewer gates mean less noise.</li>
+</ul>
+<p>Qiskit calls this <strong>transpilation</strong>, and its output an <strong>ISA circuit</strong> (instruction set architecture): a circuit the device can execute as is. IBM's runtime accepts only ISA circuits, so you always transpile first, with a <em>pass manager</em> built for your target device.</p>
+
+<h2 id="rehearse-on-a-fake-backend">Rehearse on a fake backend</h2>
+<p><code>qiskit_ibm_runtime.fake_provider</code> contains snapshots of real IBM devices: their qubit layout, native gates, and measured error rates. Passing one as the <code>mode</code> of a Sampler runs your job locally on a noisy simulator with the same interface as the real thing. Always try this first. It is free and instant, and it catches mistakes before you spend real processor time.</p>
+<pre class="file" data-file="qk_fake_backend.py"><code>from qiskit import QuantumCircuit
+from qiskit.transpiler import generate_preset_pass_manager
+from qiskit_ibm_runtime import SamplerV2 as Sampler
+from qiskit_ibm_runtime.fake_provider import FakeBrisbane
+
+backend = FakeBrisbane()       <span class="cm"># a simulator that mimics a real 127-qubit IBM device, noise included</span>
+
+qc = QuantumCircuit(2)
+qc.h(0)
+qc.cx(0, 1)
+qc.measure_all()
+
+<span class="cm"># translate the circuit into the device's native gates and qubit layout</span>
+pm = generate_preset_pass_manager(backend=backend, optimization_level=1)
+isa_circuit = pm.run(qc)
+print("native gates used:", dict(isa_circuit.count_ops()))
+
+sampler = Sampler(mode=backend)
+job = sampler.run([isa_circuit], shots=4000)
+counts = job.result()[0].data.meas.get_counts()
+print(dict(sorted(counts.items())))</code></pre>
+<pre class="out">native gates used: {'rz': 7, 'sx': 4, 'measure': 2, 'ecr': 1, 'barrier': 1}
+{'00': 1820, '01': 118, '10': 124, '11': 1938}</pre>
+<p>Two things to notice. First, the transpiled circuit contains no H or CNOT at all: it is 7 R<sub>z</sub>, 4 √X and one ECR gate, which together are equivalent to H and CNOT up to a global phase. Second, the results include about 6% of 01 and 10, which an ideal Bell state never produces. That is the device's noise model at work: readout errors, gate errors and decoherence (lesson 25). Your numbers will differ slightly; the simulation is random.</p>
+<p>To see the transpiled circuit, add <code>print(isa_circuit.draw(idle_wires=False))</code>. You'll see that the circuit was placed on two physical qubits that are neighbours on the chip.</p>
+
+<h2 id="run-it-for-real">Run it for real</h2>
+<p>The real-hardware script differs from the rehearsal in one place: the backend comes from your account instead of the fake provider.</p>
+<pre class="file" data-file="qk_hardware.py"><code>from qiskit import QuantumCircuit
+from qiskit.transpiler import generate_preset_pass_manager
+from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2 as Sampler
+
+service = QiskitRuntimeService()                      <span class="cm"># loads the saved account</span>
+backend = service.least_busy(operational=True, simulator=False)
+print("Running on", backend.name, "with", backend.num_qubits, "qubits")
+
+qc = QuantumCircuit(2)
+qc.h(0)
+qc.cx(0, 1)
+qc.measure_all()
+
+pm = generate_preset_pass_manager(backend=backend, optimization_level=1)
+isa_circuit = pm.run(qc)
+
+sampler = Sampler(mode=backend)
+job = sampler.run([isa_circuit], shots=4000)
+print("Job ID:", job.job_id())                        <span class="cm"># keep this to fetch results later</span>
+
+result = job.result()                                 <span class="cm"># waits in the queue, then returns</span>
+counts = result[0].data.meas.get_counts()
+print(dict(sorted(counts.items())))</code></pre>
+<p>What happens when you run it:</p>
+<ol>
+<li><code>QiskitRuntimeService()</code> loads your saved credentials and connects.</li>
+<li><code>least_busy</code> picks the operational, non-simulator device with the shortest queue that your instance can use. You can also choose one by name with <code>service.backend("ibm_...")</code>; <code>service.backends()</code> lists them.</li>
+<li>The pass manager transpiles for that device's current calibration.</li>
+<li><code>sampler.run</code> submits the job and returns immediately. Your job waits in a <strong>queue</strong>, shared with other users, which may take seconds or hours.</li>
+<li><code>job.result()</code> blocks until the job finishes. If you close the script, the job still runs; fetch it later with <code>service.job("your-job-id").result()</code>, or see it on the platform's Workloads page.</li>
+</ol>
+<p>A typical result from a current processor looks like <code>{'00': 1952, '01': 41, '10': 63, '11': 1944}</code>: about 97% in 00 and 11. You have just created and measured an entangled pair of superconducting circuits at 10 millikelvin, somewhere in an IBM data centre.</p>
+
+<h2 id="reading-noisy-results">Reading noisy results</h2>
+<p>Every number in a hardware histogram contains noise. Some habits help:</p>
+<ul>
+<li><strong>Know the ideal answer.</strong> Run the same circuit through <code>StatevectorSampler</code> or <code>Statevector</code> first. The difference between ideal and actual is your error budget.</li>
+<li><strong>Use enough shots.</strong> From lesson 13, the statistical uncertainty of a fraction p from N shots is √(p(1 − p)/N). With 4,000 shots that's under 1%, small compared with typical hardware errors.</li>
+<li><strong>Keep circuits shallow.</strong> Each two-qubit gate costs roughly 0.1–1% fidelity. Check <code>isa_circuit.count_ops()</code> and <code>isa_circuit.depth()</code> after transpiling; higher <code>optimization_level</code> values (up to 3) try harder to shrink them.</li>
+<li><strong>Turn on error suppression.</strong> The runtime can insert dynamical decoupling pulses into idle periods (refocusing dephasing, a trick borrowed from NMR) and randomise gate errors (twirling):</li>
+</ul>
+<pre><code>sampler = Sampler(mode=backend)
+sampler.options.dynamical_decoupling.enable = True
+sampler.options.twirling.enable_gates = True</code></pre>
+<ul>
+<li><strong>Use the Estimator for expectation values.</strong> IBM's <code>EstimatorV2</code> applies error mitigation automatically (readout correction at its default resilience level, more with <code>estimator.options.resilience_level = 2</code>, at the cost of more processor time).</li>
+</ul>
+<div class="key"><strong>Key idea</strong><p>Running on hardware is: build the circuit, transpile it for a specific device into native gates and physical qubits, submit it to the Sampler or Estimator, wait in the queue, and read samples back. Rehearse on a fake backend, compare against the ideal simulation, and keep circuits short, because every gate adds noise.</p></div>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Before running on hardware, transpile the three-qubit Grover circuit from lesson 27 for <code>FakeBrisbane</code> and print its gate counts and depth. Why is it so much larger than the Bell circuit?</summary><div><pre><code>pm = generate_preset_pass_manager(backend=FakeBrisbane(), optimization_level=1)
+isa = pm.run(qc)
+print(isa.count_ops(), isa.depth())</code></pre><p>Expect a few dozen two-qubit ECR gates and a depth of over a hundred. Each multi-controlled Z must be decomposed into many two-qubit gates, and the three qubits can't all be connected to each other on IBM's heavy-hexagon lattice, so SWAPs are added. Try <code>optimization_level=3</code> and compare.</p></div></details>
+<details class="ex"><summary>Run the Grover circuit on the fake backend with 4,000 shots. How does the success rate compare with the ideal 95%?</summary><div><p>Much lower: typically somewhere around 50–80% for 101, depending on the layout and noise snapshot, with the remaining shots spread over the other seven outcomes. The answer is still clearly the most frequent, which is what matters for search. This is the NISQ reality: a circuit with tens of two-qubit gates is near the limit of what current noise allows.</p></div></details>
+<details class="ex"><summary>Why can't you just pass your untranspiled circuit (with H and CX gates) straight to the hardware Sampler?</summary><div><p>The hardware only executes its native instruction set on physically connected qubits. IBM's runtime rejects non-ISA circuits rather than silently transpiling them, so that you control (and can inspect) the compilation step, which strongly affects the result quality.</p></div></details>
+<details class="ex"><summary>After running a job, how can you check how much of your monthly allowance remains?</summary><div><p>The IBM Quantum Platform dashboard shows your instance's usage. From Python, <code>service.usage()</code> returns a summary for the active instance. Each job's metrics also report the quantum seconds it used.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 28 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="qiskit-basics.html"><small>← Lesson 27</small>Programming with Qiskit</a><a class="next" href="capstone.html"><small>Lesson 29 →</small>Capstone: From Code to Physics, and Where to Go Next</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

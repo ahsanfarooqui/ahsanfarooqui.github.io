@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9. The Double Slit: Particles That Interfere — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="Fire electrons one at a time at two slits and each lands as a single dot, yet together they build an interference pattern. Find out which slit each went through and the pattern disappears. This experiment contains the whole logic of quantum mechanics, and of quantum computing.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/qsim.js" defer></script>
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:31%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a class="current" data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="double-slit">
+<div class="crumb"><a href="index.html#quantum" style="color:inherit;text-decoration:none">Part III · Quantum Mechanics</a> <span class="lnum">Lesson 9 of 29</span></div>
+<h1>The Double Slit: Particles That Interfere</h1>
+<p class="lede">Fire electrons one at a time at two slits and each lands as a single dot, yet together they build an interference pattern. Find out which slit each went through and the pattern disappears. This experiment contains the whole logic of quantum mechanics, and of quantum computing.</p>
+<div class="meta">About 8 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Use the de Broglie relation λ = h/p</li><li>Describe the single-particle double-slit experiment and what it rules out</li><li>State the rule "add amplitudes, then square" and contrast it with classical probability</li><li>Explain why which-path information destroys interference</li><li>Analyse a Mach–Zehnder interferometer and connect it to the Hadamard gate</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#matter-waves">Matter waves</a></li><li><a href="#one-electron-at-a-time">One electron at a time</a></li><li><a href="#why-this-is-impossible-classically">Why this is impossible classically</a></li><li><a href="#watching-destroys-the-pattern">Watching destroys the pattern</a></li><li><a href="#the-mach-zehnder-interferometer">The Mach–Zehnder interferometer</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="matter-waves">Matter waves</h2>
+<p>If light, a wave, comes in particle-like lumps, perhaps particles have wave-like properties too. Louis de Broglie proposed exactly this in his 1924 PhD thesis: any particle with momentum p has an associated wavelength</p>
+<div class="eq">λ = h / p<span class="note">de Broglie wavelength. h = Planck's constant, p = momentum</span></div>
+<p>For everyday objects the wavelength is absurdly small: a 60 g tennis ball at 30 m/s has λ ≈ 4 × 10⁻³⁴ m, far below anything measurable. But an electron accelerated through 100 V has λ ≈ 0.12 nm, about the spacing of atoms in a crystal. In 1927 Davisson and Germer at Bell Labs bounced electrons off a nickel crystal and saw exactly the diffraction peaks that waves of that wavelength would produce. Electrons diffract. Electron microscopes exploit the short wavelength to see detail far finer than light can.</p>
+
+<h2 id="one-electron-at-a-time">One electron at a time</h2>
+<p>The decisive experiment is the double slit with the source turned down so low that only one electron is in the apparatus at a time. It was long a thought experiment; Akira Tonomura's group at Hitachi performed a clean version in 1989. Here is what happens:</p>
+<ol>
+<li>Each electron arrives at the detector screen as a <strong>single dot</strong> at a single place. Electrons never arrive smeared out; they are detected as particles.</li>
+<li>Where each dot lands is <strong>random</strong>. Identical electrons fired identically land in different places.</li>
+<li>As thousands of dots accumulate, they form <strong>interference fringes</strong>: bright bands where many land and dark bands where almost none do, exactly the pattern of waves passing through both slits (lesson 3).</li>
+</ol>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 260" role="img" aria-label="Electron double-slit experiment building up an interference pattern">
+  <circle cx="40" cy="130" r="10" class="acs"/><text x="40" y="160" class="c sm">source</text>
+  <rect x="200" y="20" width="10" height="90" class="fl2"/><rect x="200" y="122" width="10" height="16" class="fl2"/><rect x="200" y="150" width="10" height="90" class="fl2"/>
+  <text x="205" y="258" class="c sm">two slits</text>
+  <path d="M50 130 L200 116 M50 130 L200 144" class="dash"/>
+  <path d="M210 116 Q 300 90 380 60 M210 116 Q 300 120 380 130 M210 144 Q 300 140 380 130 M210 144 Q 300 170 380 200" class="dash"/>
+  <rect x="380" y="20" width="8" height="220" class="fl"/>
+  <g class="dot">
+  <circle cx="420" cy="128" r="2"/><circle cx="426" cy="134" r="2"/><circle cx="418" cy="92" r="2"/><circle cx="430" cy="171" r="2"/><circle cx="424" cy="60" r="2"/>
+  </g>
+  <text x="425" y="258" class="c sm">10 electrons</text>
+  <g class="dot">
+  <circle cx="480" cy="130" r="1.6"/><circle cx="486" cy="126" r="1.6"/><circle cx="476" cy="134" r="1.6"/><circle cx="490" cy="131" r="1.6"/><circle cx="482" cy="122" r="1.6"/><circle cx="478" cy="138" r="1.6"/><circle cx="488" cy="139" r="1.6"/>
+  <circle cx="481" cy="94" r="1.6"/><circle cx="487" cy="90" r="1.6"/><circle cx="477" cy="97" r="1.6"/><circle cx="490" cy="98" r="1.6"/>
+  <circle cx="482" cy="167" r="1.6"/><circle cx="488" cy="170" r="1.6"/><circle cx="476" cy="164" r="1.6"/><circle cx="485" cy="161" r="1.6"/>
+  <circle cx="480" cy="58" r="1.6"/><circle cx="487" cy="62" r="1.6"/><circle cx="484" cy="200" r="1.6"/><circle cx="478" cy="204" r="1.6"/><circle cx="489" cy="112" r="1.6"/><circle cx="479" cy="148" r="1.6"/>
+  </g>
+  <text x="484" y="258" class="c sm">200</text>
+  <path d="M600 30 C 590 30, 590 50, 580 58 C 570 66, 570 76, 600 78 C 630 80, 545 92, 545 94 C 545 96, 630 108, 600 112 C 570 116, 520 126, 520 130 C 520 134, 570 144, 600 148 C 630 152, 545 164, 545 166 C 545 168, 630 180, 600 182 C 570 184, 570 194, 580 202 C 590 210, 590 230, 600 230" class="ac"/>
+  <text x="575" y="258" class="c sm">many: fringes</text>
+</svg>
+<figcaption><b>Building up the pattern.</b> Each electron makes one dot. The fringes emerge only statistically, and they are the fringes of a wave that went through both slits.</figcaption>
+</figure>
+
+<h2 id="why-this-is-impossible-classically">Why this is impossible classically</h2>
+<p>Let's reason carefully. Suppose each electron really goes through one slit or the other. Close slit 2 and record the distribution of hits: call it P₁(x). Close slit 1 instead to get P₂(x). If every electron passes through one slit, then with both open the distribution should be the sum:</p>
+<div class="eq">P<sub>both</sub>(x) = ½ P₁(x) + ½ P₂(x)&nbsp;&nbsp;&nbsp; (classical expectation)</div>
+<p>That is a smooth hump with no fringes. Worse for the classical picture, there are points x in the dark fringes where P₁ and P₂ are each substantial, but P<sub>both</sub> is nearly zero. <strong>Opening a second slit reduces the number of electrons arriving at those points</strong>. No story in which each electron takes one definite route through one slit can explain that: an electron going through slit 1 shouldn't care whether slit 2 is open.</p>
+<p>What does fit is the wave rule from lesson 3. Assign each route a complex number, an <strong>amplitude</strong>: ψ₁(x) for reaching x via slit 1, ψ₂(x) via slit 2. Then add the amplitudes and square:</p>
+<div class="eq">P<sub>both</sub>(x) = |ψ₁(x) + ψ₂(x)|² = |ψ₁|² + |ψ₂|² + 2|ψ₁||ψ₂| cos(θ₁ − θ₂)<span class="note">The cross term depends on the relative phase of the two routes, which varies with x: fringes</span></div>
+<div class="key"><strong>Key idea</strong><p>When there are several indistinguishable ways for something to happen, quantum mechanics adds their complex <em>amplitudes</em> and then squares to get the probability. Amplitudes can cancel, so adding a possibility can make an outcome <em>less</em> likely. Classical probabilities only ever add.</p></div>
+
+<h2 id="watching-destroys-the-pattern">Watching destroys the pattern</h2>
+<p>Now try to catch each electron in the act. Put a detector at the slits (for instance, shine light near them and see which slit the scattered light comes from) so that for each electron you know which slit it went through. The result: every electron is seen at one slit or the other, never both, and <strong>the interference fringes disappear</strong>. The screen now shows ½P₁ + ½P₂, the classical sum.</p>
+<p>It is tempting to blame a clumsy measurement that kicks the electron, and for light-scattering detectors that story can be told. But the deeper rule is more general and much more important:</p>
+<div class="key"><strong>Key idea</strong><p>Amplitudes interfere only when the alternatives are <em>indistinguishable</em>. If any record exists anywhere in the universe, even in principle, of which alternative happened, you add probabilities instead of amplitudes and the interference is gone.</p></div>
+<p>The record doesn't need to be read by anyone. It is enough that the electron has left a trace in some other system that could tell the paths apart. This is the seed of <strong>decoherence</strong> (lesson 17), the main enemy of quantum computers: any stray interaction that records information about a qubit destroys exactly the interference effects that make quantum algorithms work.</p>
+
+<div class="aside"><strong>How big can a “particle” be?</strong><p>Interference has been demonstrated with neutrons, atoms, and molecules: in 1999 Anton Zeilinger's group in Vienna sent buckminsterfullerene (C₆₀, 60 carbon atoms) through a grating and saw fringes, and later experiments have used molecules of over 2,000 atoms. Nothing in quantum theory says large objects can't interfere; it just gets very hard to stop them leaving which-path records in their surroundings.</p></div>
+
+<h2 id="the-mach-zehnder-interferometer">The Mach–Zehnder interferometer</h2>
+<p>The double slit has a continuum of outcomes, which makes the arithmetic messy. A cleaner version with just two paths and two outcomes is the <strong>Mach–Zehnder interferometer</strong>, and it turns out to be a quantum circuit in disguise.</p>
+<p>A <strong>beam splitter</strong> is a half-silvered mirror: half the light passes straight through, half is reflected. A single photon arriving at it is not split; it is detected afterwards on one path or the other with probability ½ each. Put two beam splitters in sequence, with mirrors bringing the two paths back together, and detectors D0 and D1 on the two outputs.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 300" role="img" aria-label="Mach-Zehnder interferometer">
+  <path d="M30 230 H160" class="ac"/><text x="30" y="250" class="sm">photon in</text>
+  <rect x="138" y="207" width="6" height="56" class="fl2" transform="rotate(45 160 230)"/>
+  <text x="160" y="285" class="c sm">BS1</text>
+  <path d="M160 230 H460" class="ac" opacity=".7"/><path d="M160 230 V70" class="ac" opacity=".7"/>
+  <path d="M142 88 L178 52" class="ln" stroke-width="4"/><text x="140" y="42" class="sm">mirror</text>
+  <path d="M160 70 H460" class="ac" opacity=".7"/>
+  <path d="M442 248 L478 212" class="ln" stroke-width="4"/><text x="490" y="250" class="sm">mirror</text>
+  <path d="M460 230 V70" class="ac" opacity=".7"/>
+  <rect x="438" y="47" width="6" height="56" class="fl2" transform="rotate(45 460 70)"/>
+  <text x="430" y="40" class="c sm">BS2</text>
+  <path d="M460 70 H580" class="ac"/><path d="M460 70 V18" class="ac"/>
+  <rect x="580" y="55" width="40" height="30" rx="4" class="bls"/><text x="600" y="75" class="c sm">D0</text>
+  <rect x="440" y="0" width="40" height="18" rx="4" class="bls"/><text x="500" y="14" class="sm">D1</text>
+  <rect x="290" y="57" width="30" height="26" class="fl" opacity=".9"/><text x="305" y="110" class="c sm">phase φ</text>
+  <text x="310" y="250" class="c sm">path B (lower)</text><text x="230" y="60" class="c sm">path A (upper)</text>
+</svg>
+<figcaption><b>Mach–Zehnder interferometer.</b> BS = beam splitter. A photon enters, is split at BS1, travels both paths, and recombines at BS2. A phase shifter (a sliver of glass) can delay the upper path by a phase φ.</figcaption>
+</figure>
+<p>With both paths open and equal in length, every photon arrives at D0. None reach D1. Each beam splitter alone is 50/50, yet two of them in sequence give a certain outcome. The two routes to D1 have amplitudes of opposite sign and cancel; the two routes to D0 have equal amplitudes and reinforce.</p>
+<p>Block either path and the certainty vanishes: the photons that get through reach D0 and D1 equally often. Insert a phase shifter that delays the upper path by φ and the probabilities become (1 + cos φ)/2 at D0 and (1 − cos φ)/2 at D1. At φ = π every photon goes to D1.</p>
+<p>Now compare with lesson 1's playground. Label the lower path |0⟩ and the upper path |1⟩. A symmetric beam splitter acts on these two path-states like the Hadamard matrix H (up to phase conventions); the phase shifter multiplies the |1⟩ amplitude by e<sup>iφ</sup>. The whole interferometer is the circuit <strong>H → phase → H</strong>, and with φ = π the phase step is exactly the Z gate. Try it:</p>
+<div class="qsim" data-n="1" data-circuit="H 0; H 0" data-gates="H Z S T X" data-title="Playground: a Mach–Zehnder interferometer is H, phase, H"></div>
+<p>With H H the photon always ends at “0” (D0). Insert Z between them (undo the second H, add Z, add H) and it always ends at “1”. Insert S (a 90° phase) or T (45°) and you get intermediate probabilities: (1 + cos 90°)/2 = 50%, (1 + cos 45°)/2 ≈ 85%. Use the slider to look at the state <em>between</em> the gates: after the first H both outcomes have probability 50%, and the phase gate changes no probability at all. It changes only the relative phase, which the second H turns into a difference in probabilities.</p>
+<p>This is the basic pattern of almost every quantum algorithm: <strong>split</strong> into a superposition, <strong>mark</strong> some paths with phases, <strong>recombine</strong> so that the phases interfere into a measurable answer.</p>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Find the de Broglie wavelength of an electron (m = 9.11 × 10⁻³¹ kg) moving at 2.0 × 10⁶ m/s.</summary><div><p>p = mv = 1.82 × 10⁻²⁴ kg·m/s. λ = h/p = 6.63 × 10⁻³⁴ / 1.82 × 10⁻²⁴ ≈ 3.6 × 10⁻¹⁰ m = 0.36 nm, comparable to atomic spacings.</p></div></details>
+<details class="ex"><summary>At a point on the screen, the amplitudes from the two slits are ψ₁ = 0.1 and ψ₂ = 0.1 e<sup>iπ</sup>. Compare the probability with both slits open to the classical prediction.</summary><div><p>Quantum: |0.1 − 0.1|² = 0. Classical (add probabilities): 0.01 + 0.01 = 0.02. This is a dark fringe: opening the second slit removed all arrivals at this point.</p></div></details>
+<details class="ex"><summary>In the Mach–Zehnder interferometer with equal paths, why does blocking one path send half of the surviving photons to D1, when with both paths open none go there?</summary><div><p>With both paths open, there are two indistinguishable routes to D1 with opposite amplitudes, and they cancel. Blocking a path removes one of the two routes, so there is nothing to cancel against: the remaining route reaches D1 and D0 with equal amplitude, giving 50/50 for the photons that get through. Removing a possibility <em>increased</em> the chance of reaching D1, from 0 to ½.</p></div></details>
+<details class="ex"><summary>In the playground, which circuit sends the “photon” to 0 and 1 with probabilities 85% and 15%? Explain with the formula (1 + cos φ)/2.</summary><div><p>H, T, H. T applies a phase φ = π/4, so P(0) = (1 + cos 45°)/2 = (1 + 0.707)/2 ≈ 0.854. Two T gates in a row make S (φ = π/2), giving 50/50.</p></div></details>
+<details class="ex"><summary>Suppose a tiny which-path detector in the upper arm of the interferometer is only partly reliable: it records the photon's passage with some probability. What would you expect to happen to the interference?</summary><div><p>The fringes would be partly washed out: the visibility (contrast between bright and dark) decreases as the which-path record becomes more reliable. With no record you get full interference (all to D0); with a perfect record, 50/50. Partial records give intermediate results. Partial loss of interference due to partial records in the environment is exactly what decoherence does to qubits (lesson 17).</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 9 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="matrices-operators.html"><small>← Lesson 8</small>Matrices, Eigenvalues and Unitary Operators</a><a class="next" href="wavefunction.html"><small>Lesson 10 →</small>The Wavefunction and the Born Rule</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

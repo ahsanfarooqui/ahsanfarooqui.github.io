@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2. The Classical World: State, Energy and Determinism — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="Classical mechanics in one lesson, told around a single question: what does it mean to know the &quot;state&quot; of a system? The answer, and how quantum mechanics changes it, is the thread of the whole course.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:7%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a class="current" data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="classical-state">
+<div class="crumb"><a href="index.html#classical" style="color:inherit;text-decoration:none">Part I · Classical Refresher</a> <span class="lnum">Lesson 2 of 29</span></div>
+<h1>The Classical World: State, Energy and Determinism</h1>
+<p class="lede">Classical mechanics in one lesson, told around a single question: what does it mean to know the "state" of a system? The answer, and how quantum mechanics changes it, is the thread of the whole course.</p>
+<div class="meta">About 7 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Describe a classical state as a point in phase space</li><li>Use energy and the Hamiltonian to predict motion</li><li>Explain precession of a magnetic moment in a field</li><li>List the classical assumptions that quantum mechanics will break</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#the-state-of-a-particle">The state of a particle</a></li><li><a href="#the-harmonic-oscillator">The harmonic oscillator</a></li><li><a href="#energy-and-the-hamiltonian">Energy and the Hamiltonian</a></li><li><a href="#angular-momentum-and-spinning-magnets">Angular momentum and spinning magnets</a></li><li><a href="#determinism-and-measurement">Determinism and measurement</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="the-state-of-a-particle">The state of a particle</h2>
+<p>Newton's second law, F = ma, is a recipe for the future. If you know a particle's position x and velocity v right now, and you know the force acting on it, you can work out its acceleration, which tells you how its velocity changes, which tells you how its position changes, and so on forever. Physicists prefer momentum p = mv to velocity, so the pair</p>
+<div class="eq">state = (x, p)<span class="note">x = position, p = momentum. In three dimensions, six numbers: (x, y, z, p<sub>x</sub>, p<sub>y</sub>, p<sub>z</sub>)</span></div>
+<p>is called the particle's <strong>state</strong>. It is everything there is to know: any quantity you can measure, such as energy, angular momentum or speed, is a function of x and p. Two particles in the same state behave identically forever.</p>
+<p>It is useful to picture the state as a point in an abstract space whose axes are x and p, called <strong>phase space</strong>. As time goes by, the point moves along a curve called a trajectory. Classical mechanics is the study of these trajectories.</p>
+
+<h2 id="the-harmonic-oscillator">The harmonic oscillator</h2>
+<p>The most important system in all of physics is a mass on a spring. The force is proportional to the displacement and points back towards equilibrium, F = −kx, so the motion is a sinusoidal oscillation</p>
+<div class="eq">x(t) = A cos(ωt + φ),&nbsp;&nbsp;&nbsp; ω = √(k/m)<span class="note">A = amplitude, ω = angular frequency (radians per second), φ = phase: where in its cycle the motion starts</span></div>
+<p>The oscillator is everywhere because almost any system near a stable equilibrium behaves like one: a pendulum, an atom in a crystal, the electric and magnetic fields in a radio wave, and, as we will see, a superconducting circuit in a quantum computer. Notice the word <em>phase</em>, the angle φ that says where in the cycle you are. It will matter enormously.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 250" role="img" aria-label="Harmonic oscillator: position versus time and the same motion as a circle in phase space">
+  <path d="M30 125 H300" class="thin"/><path d="M30 40 V210" class="thin"/>
+  <text x="300" y="142" class="sm e mu">time</text><text x="36" y="40" class="sm mu">x</text>
+  <path d="M30 60 C 60 60, 70 190, 100 190 S 140 60, 170 60 S 210 190, 240 190 S 280 60, 300 75" class="ac"/>
+  <text x="165" y="230" class="c sm">x(t) = A cos(ωt): position oscillates</text>
+  <path d="M370 125 H640" class="thin"/><path d="M505 25 V225" class="thin"/>
+  <text x="640" y="142" class="sm e mu">x</text><text x="512" y="32" class="sm mu">p</text>
+  <ellipse cx="505" cy="125" rx="100" ry="80" class="bl"/>
+  <circle cx="575.7" cy="68.4" r="6" class="blf"/>
+  <path d="M505 125 L575.7 68.4" class="dash"/>
+  <path d="M600 160 A 100 80 0 0 1 560 192" class="ln" marker-end="url(#ar2)"/>
+  <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="dot"/></marker></defs>
+  <text x="530" y="92" class="sm b">phase</text>
+  <text x="505" y="244" class="c sm">the same motion in phase space: a loop</text>
+</svg>
+<figcaption><b>Two views of one oscillator.</b> Left: position against time. Right: the state (x, p) moves round an ellipse in phase space, clockwise. The angle around the loop is the phase. Energy is fixed, so the state stays on one ellipse.</figcaption>
+</figure>
+
+<h2 id="energy-and-the-hamiltonian">Energy and the Hamiltonian</h2>
+<p>For a particle moving in a potential V(x), the total energy is kinetic plus potential:</p>
+<div class="eq">H(x, p) = p²/2m + V(x)<span class="note">For the spring, V = ½kx². H is called the <b>Hamiltonian</b>: the energy written as a function of the state</span></div>
+<p>In the nineteenth century William Rowan Hamilton showed that this one function contains all of mechanics. The motion follows from</p>
+<div class="eq">dx/dt = ∂H/∂p,&nbsp;&nbsp;&nbsp;&nbsp;dp/dt = −∂H/∂x<span class="note">Hamilton's equations. For H = p²/2m + V they give dx/dt = p/m and dp/dt = −dV/dx = F, i.e. Newton's law</span></div>
+<p>You will not need to solve Hamilton's equations in this course. What you need is the idea behind them: <strong>the energy function determines how the state changes in time</strong>. Quantum mechanics keeps exactly this idea. The Schrödinger equation (lesson 11) says that a quantum state evolves in a way determined by its Hamiltonian, and programming a quantum computer is, physically, the art of switching Hamiltonians on and off at the right moments (lesson 14).</p>
+<div class="key"><strong>Key idea</strong><p>A classical state is a point in phase space. The Hamiltonian (energy as a function of state) generates its motion. Quantum mechanics replaces the point with something much richer but keeps the rule that energy drives time evolution.</p></div>
+
+<h2 id="angular-momentum-and-spinning-magnets">Angular momentum and spinning magnets</h2>
+<p>Two more classical ideas will be needed when we meet electron spin. First, a rotating object has <strong>angular momentum</strong> L, a vector pointing along the rotation axis (by the right-hand rule) with magnitude Iω. Angular momentum is conserved unless a torque acts.</p>
+<p>Second, a circulating electric charge is a tiny magnet. A loop of current has a <strong>magnetic moment</strong> μ, a vector along its axis, proportional to its angular momentum. Put a magnetic moment in a magnetic field B and two things happen:</p>
+<ul>
+<li>It has energy U = −μ · B, lowest when μ points along B. So it would like to align with the field, like a compass needle.</li>
+<li>Because it is spinning, the torque μ × B does not simply flip it over. Instead the axis <strong>precesses</strong>: it sweeps round the field direction at a fixed rate, like a tilted spinning top wobbling round the vertical.</li>
+</ul>
+<div class="eq">ω<sub>L</sub> = γ B<span class="note">ω<sub>L</sub> = Larmor precession frequency, γ = gyromagnetic ratio of the spinning object, B = field strength</span></div>
+
+<figure class="diagram">
+<svg viewBox="0 0 640 250" role="img" aria-label="A magnetic moment precessing around a magnetic field">
+  <path d="M200 225 V30" class="ac" marker-end="url(#arB)"/>
+  <defs><marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="acf"/></marker>
+  <marker id="arM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="blf"/></marker></defs>
+  <text x="210" y="40" class="a">B</text>
+  <ellipse cx="200" cy="80" rx="80" ry="20" class="dash"/>
+  <path d="M200 180 L275 75" class="bl" marker-end="url(#arM)"/>
+  <text x="282" y="72" class="b">μ</text>
+  <path d="M150 95 A 80 20 0 0 0 250 96" class="ln" marker-end="url(#ar2b)"/>
+  <defs><marker id="ar2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="dot"/></marker></defs>
+  <text x="200" y="130" class="c sm">precession at ω<tspan baseline-shift="sub" font-size="9">L</tspan></text>
+  <circle cx="200" cy="180" r="4" class="dot"/>
+  <text x="370" y="70" class="sm">• The tilt angle stays fixed (energy is conserved).</text>
+  <text x="370" y="100" class="sm">• The azimuthal angle advances steadily.</text>
+  <text x="370" y="130" class="sm">• Stronger field → faster precession.</text>
+  <text x="370" y="175" class="sm mu">Remember this picture. In lesson 14</text>
+  <text x="370" y="195" class="sm mu">the quantum version of it is how a</text>
+  <text x="370" y="215" class="sm mu">qubit's phase evolves.</text>
+</svg>
+<figcaption><b>Larmor precession.</b> A spinning magnet in a field does not align with it; its axis circles the field direction. MRI scanners work by detecting the precession of proton magnetic moments.</figcaption>
+</figure>
+
+<h2 id="determinism-and-measurement">Determinism and measurement</h2>
+<p>Classical physics rests on several assumptions so natural that they are rarely stated. Quantum mechanics will break every one of them, so it is worth writing them down now.</p>
+<ol>
+<li><strong>Definite values.</strong> At every moment, every quantity (position, momentum, energy, angular momentum about any axis) has a definite value, whether or not anyone measures it.</li>
+<li><strong>Gentle measurement.</strong> In principle a measurement can be made as gentle as you like, revealing a value without changing it. A measurement simply reads off what was already there.</li>
+<li><strong>Determinism.</strong> The present state fixes the future exactly. Probability enters only through our ignorance, as with a coin toss whose initial conditions we do not know precisely.</li>
+<li><strong>Continuity.</strong> Quantities like energy and angular momentum can take any value in a continuous range.</li>
+<li><strong>Locality and separability.</strong> Two separated objects each have their own state; the state of the pair is just the list of the two individual states.</li>
+</ol>
+<p>Pierre-Simon Laplace put the first three memorably in 1814: an intellect that knew the positions and forces of every particle in the universe could compute the entire future and past. Over the next lessons, experiments will force us to give up continuity (lesson 5), definite values and gentle measurement (lessons 12 and 13), determinism of measurement outcomes (lesson 10) and separability (lessons 15 and 16). What survives, remarkably, is a deterministic equation for how the <em>state</em> evolves: the uncertainty lives entirely in measurement.</p>
+
+<div class="aside"><strong>Classical probability</strong><p>Classical physics does use probability, for example in statistical mechanics, where we describe a gas by the probability of each molecule being in each state. But these probabilities always obey the ordinary rules: probabilities are positive and they add. If there are two ways for something to happen, its probability is the sum of the two. The most important difference in quantum mechanics is that this rule fails: you add <em>amplitudes</em>, which can cancel, and only then square. Lesson 9 shows the experiment that forces this.</p></div>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>A 0.5 kg mass hangs on a spring with k = 200 N/m. What are ω and the period T?</summary><div><p>ω = √(k/m) = √(200/0.5) = √400 = 20 rad/s. T = 2π/ω ≈ 0.314 s.</p></div></details>
+<details class="ex"><summary>Using H = p²/2m + ½kx², show that Hamilton's equations reproduce F = −kx.</summary><div><p>dx/dt = ∂H/∂p = p/m, so p = m dx/dt (the usual momentum). dp/dt = −∂H/∂x = −kx. Since dp/dt = m d²x/dt² = ma, this is ma = −kx, Hooke's law with Newton's second law.</p></div></details>
+<details class="ex"><summary>The oscillator's state moves round an ellipse in phase space. Why can it never cross onto a different ellipse?</summary><div><p>Each ellipse is a curve of constant energy, H(x, p) = E. Energy is conserved when the Hamiltonian does not depend on time, so the state is confined to the ellipse it started on. A larger starting amplitude means a larger ellipse.</p></div></details>
+<details class="ex"><summary>A proton's gyromagnetic ratio is γ = 2.675 × 10⁸ rad s⁻¹ T⁻¹. At what frequency (in MHz) do proton moments precess in a 1.5 T MRI scanner?</summary><div><p>ω = γB = 2.675 × 10⁸ × 1.5 ≈ 4.01 × 10⁸ rad/s. Frequency f = ω/2π ≈ 63.9 MHz, in the FM radio band. MRI scanners transmit and receive radio waves at exactly this frequency.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 2 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="start-here.html"><small>← Lesson 1</small>Start Here: The Road from Newton to Qubits</a><a class="next" href="waves.html"><small>Lesson 3 →</small>Waves, Superposition and Interference</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

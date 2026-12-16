@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21. Teleportation and Superdense Coding — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="Two small protocols show entanglement as a resource. Teleportation moves an unknown qubit state using one Bell pair and two classical bits; superdense coding sends two classical bits using one qubit and one Bell pair. Both are short circuits you can run, and both respect no-cloning and relativity.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/qsim.js" defer></script>
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:72%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a class="current" data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="teleportation">
+<div class="crumb"><a href="index.html#computing" style="color:inherit;text-decoration:none">Part IV · Quantum Computing</a> <span class="lnum">Lesson 21 of 29</span></div>
+<h1>Teleportation and Superdense Coding</h1>
+<p class="lede">Two small protocols show entanglement as a resource. Teleportation moves an unknown qubit state using one Bell pair and two classical bits; superdense coding sends two classical bits using one qubit and one Bell pair. Both are short circuits you can run, and both respect no-cloning and relativity.</p>
+<div class="meta">About 6 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Walk through the teleportation circuit and derive Bob's state for each of Alice's results</li><li>Explain why teleportation neither copies the state nor sends information faster than light</li><li>Run teleportation in a simulator using the deferred-measurement trick</li><li>Encode and decode two classical bits in superdense coding</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#the-problem">The problem</a></li><li><a href="#the-protocol">The protocol</a></li><li><a href="#why-it-works">Why it works</a></li><li><a href="#what-teleportation-doesn-t-do">What teleportation doesn't do</a></li><li><a href="#try-it-the-deferred-measurement-trick">Try it: the deferred-measurement trick</a></li><li><a href="#superdense-coding">Superdense coding</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="the-problem">The problem</h2>
+<p>Alice holds a qubit in some state |ψ⟩ = α|0⟩ + β|1⟩ that she doesn't know. She wants Bob, far away, to end up with a qubit in exactly that state. She can't measure it and phone him the amplitudes: one measurement gives one bit and destroys the rest (lesson 18). She can't copy it either (no-cloning). And sending the qubit itself might be impractical, for example if the only link is a classical telephone line.</p>
+<p>In 1993, Bennett, Brassard, Crépeau, Jozsa, Peres and Wootters showed that it can be done if Alice and Bob share, in advance, one entangled Bell pair. The protocol is called <strong>quantum teleportation</strong>. (Nothing material travels, only a state.)</p>
+
+<h2 id="the-protocol">The protocol</h2>
+<p>Three qubits: q₀ holds |ψ⟩ (Alice's), q₁ is Alice's half of a Bell pair, q₂ is Bob's half. The Bell pair is |Φ⁺⟩ = (|00⟩ + |11⟩)/√2 on q₁q₂.</p>
+<ol>
+<li>Alice applies <strong>CNOT</strong> from q₀ to q₁, then <strong>H</strong> to q₀. (Together these rotate the Bell basis into the standard basis: a “Bell measurement” in disguise.)</li>
+<li>Alice <strong>measures</strong> q₀ and q₁, getting two classical bits m₀ and m₁.</li>
+<li>She sends m₀ and m₁ to Bob by any classical means.</li>
+<li>Bob applies <strong>X</strong> to q₂ if m₁ = 1, then <strong>Z</strong> if m₀ = 1. His qubit is now in state |ψ⟩.</li>
+</ol>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 230" role="img" aria-label="Quantum teleportation circuit">
+  <text x="10" y="54" class="sm">q₀ |ψ⟩</text><text x="10" y="114" class="sm">q₁ |0⟩</text><text x="10" y="174" class="sm">q₂ |0⟩</text>
+  <path d="M70 50 H420 M70 110 H420 M70 170 H640" class="ln"/>
+  <rect x="95" y="92" width="34" height="36" rx="4" class="bls"/><text x="112" y="115" class="c">H</text>
+  <circle cx="160" cy="110" r="5" class="blf"/><path d="M160 110 V182" class="bl"/><circle cx="160" cy="170" r="12" class="bl"/><path d="M148 170 H172" class="bl"/>
+  <text x="128" y="210" class="c sm mu">make Bell pair</text>
+  <path d="M190 20 V200" class="dash"/>
+  <circle cx="230" cy="50" r="5" class="blf"/><path d="M230 50 V122" class="bl"/><circle cx="230" cy="110" r="12" class="bl"/><path d="M218 110 H242" class="bl"/>
+  <rect x="265" y="32" width="34" height="36" rx="4" class="bls"/><text x="282" y="55" class="c">H</text>
+  <rect x="330" y="30" width="40" height="40" rx="4" class="fl"/><path d="M337 60 A 13 13 0 0 1 363 60" class="ln"/><path d="M350 60 L360 42" class="ln"/>
+  <rect x="330" y="90" width="40" height="40" rx="4" class="fl"/><path d="M337 120 A 13 13 0 0 1 363 120" class="ln"/><path d="M350 120 L360 102" class="ln"/>
+  <text x="300" y="210" class="c sm mu">Alice</text>
+  <path d="M370 48 H550 M370 52 H550" class="thin"/><path d="M548 52 V152" class="thin"/><path d="M552 52 V152" class="thin"/>
+  <path d="M370 108 H480 M370 112 H480" class="thin"/><path d="M478 112 V152" class="thin"/><path d="M482 112 V152" class="thin"/>
+  <text x="430" y="42" class="c sm">m₀</text><text x="430" y="102" class="c sm">m₁</text>
+  <rect x="462" y="152" width="36" height="36" rx="4" class="acs"/><text x="480" y="175" class="c">X</text>
+  <rect x="532" y="152" width="36" height="36" rx="4" class="acs"/><text x="550" y="175" class="c">Z</text>
+  <text x="610" y="164" class="sm a">|ψ⟩</text>
+  <text x="515" y="210" class="c sm mu">Bob: corrections</text>
+</svg>
+<figcaption><b>Teleportation.</b> Double lines carry classical bits. Bob's X and Z are applied only if the corresponding bit is 1.</figcaption>
+</figure>
+
+<h2 id="why-it-works">Why it works</h2>
+<p>Write out the three-qubit state. Before Alice acts:</p>
+<div class="eq">(α|0⟩ + β|1⟩) ⊗ (|00⟩ + |11⟩)/√2 = [α|000⟩ + α|011⟩ + β|100⟩ + β|111⟩]/√2</div>
+<p>CNOT from q₀ to q₁ flips q₁ in the terms where q₀ = 1:</p>
+<div class="eq">[α|000⟩ + α|011⟩ + β|110⟩ + β|101⟩]/√2</div>
+<p>H on q₀ turns |0⟩ into (|0⟩ + |1⟩)/√2 and |1⟩ into (|0⟩ − |1⟩)/√2. Expanding and grouping the terms by Alice's two qubits (q₀q₁):</p>
+<div class="eq left">½ [ |00⟩(α|0⟩ + β|1⟩) + |01⟩(α|1⟩ + β|0⟩) + |10⟩(α|0⟩ − β|1⟩) + |11⟩(α|1⟩ − β|0⟩) ]</div>
+<p>Read it row by row. Each of Alice's four outcomes has probability ¼, regardless of α and β, so her measurement reveals nothing about |ψ⟩. For each outcome, Bob's qubit is |ψ⟩ with a known, fixable distortion:</p>
+<table class="nums">
+<tr><th>Alice gets m₀m₁</th><th>Bob's qubit</th><th>Bob applies</th><th>Result</th></tr>
+<tr><td>00</td><td>α|0⟩ + β|1⟩</td><td>nothing</td><td>|ψ⟩</td></tr>
+<tr><td>01</td><td>α|1⟩ + β|0⟩</td><td>X</td><td>|ψ⟩</td></tr>
+<tr><td>10</td><td>α|0⟩ − β|1⟩</td><td>Z</td><td>|ψ⟩</td></tr>
+<tr><td>11</td><td>α|1⟩ − β|0⟩</td><td>X then Z</td><td>|ψ⟩ (up to global phase)</td></tr>
+</table>
+
+<h2 id="what-teleportation-doesn-t-do">What teleportation doesn't do</h2>
+<ul>
+<li><strong>It doesn't clone.</strong> Alice's measurement leaves her qubits in a basis state with no trace of α and β. The state moves; it isn't copied.</li>
+<li><strong>It doesn't beat light.</strong> Until Bob receives the two classical bits, his qubit is, from his point of view, a random mixture of the four distorted versions, which averages to I/2. He learns nothing until the classical message arrives.</li>
+<li><strong>It consumes the Bell pair.</strong> One shared pair plus two classical bits move one qubit. Entanglement is a resource that gets used up.</li>
+</ul>
+<p>Teleportation is a working technology: it has been demonstrated over 100+ km of fibre and from a satellite to the ground (China's Micius satellite, 2017). Inside quantum computers, teleportation-like tricks move qubit states between distant parts of a chip, and future modular machines plan to link processors this way.</p>
+
+<h2 id="try-it-the-deferred-measurement-trick">Try it: the deferred-measurement trick</h2>
+<p>The playground can't do mid-circuit measurement, but there is a standard trick: a classically controlled gate after a measurement can be replaced by a quantum controlled gate before it. “Measure q₁ and apply X to q₂ if the result is 1” becomes “CNOT from q₁ to q₂”; “measure q₀ and apply Z if 1” becomes “CZ from q₀ to q₂”. This is called the <strong>principle of deferred measurement</strong>. It is also how you'd run teleportation on hardware without fast classical feedback.</p>
+<p>The circuit below prepares |ψ⟩ = T H|0⟩ on q₀ (a state on the equator at φ = 45°), teleports it to q₂, and then applies the inverse preparation (T†, then H) to q₂. If teleportation worked, q₂ must end in |0⟩ every time, whatever happens to q₀ and q₁.</p>
+<div class="qsim" data-n="3" data-circuit="H 0; T 0; H 1; CX 1 2; CX 0 1; H 0; CX 1 2; CZ 0 2; TDG 2; H 2" data-gates="H X Z S T T† CX CZ" data-title="Playground: teleport T·H|0⟩ from q₀ to q₂, then undo it"></div>
+<p>Measure: the last digit (q₂) is always 0, while the first two digits are uniformly random, which is exactly Alice's four equally likely results. Remove one of the correction gates (CX 1→2 or CZ 0→2) and q₂ is no longer always 0. Try changing the preparation (replace T with S, for instance, and T† with S†): teleportation works for any state.</p>
+
+<h2 id="superdense-coding">Superdense coding</h2>
+<p>Teleportation uses one Bell pair and two classical bits to send one qubit. Superdense coding (Bennett and Wiesner, 1992) is its mirror image: one Bell pair and one sent qubit carry two classical bits.</p>
+<ol>
+<li>Alice and Bob share |Φ⁺⟩ = (|00⟩ + |11⟩)/√2, Alice holding q₀.</li>
+<li>To send two bits b₁b₂, Alice applies to her qubit: nothing for 00, X for 01, Z for 10, ZX (X then Z) for 11. This turns the pair into one of the four Bell states |Φ⁺⟩, |Ψ⁺⟩, |Φ⁻⟩, |Ψ⁻⟩.</li>
+<li>Alice sends her qubit to Bob.</li>
+<li>Bob applies CNOT (q₀ → q₁) then H on q₀ and measures both: the four Bell states map to the four basis states, revealing b₁b₂.</li>
+</ol>
+<div class="qsim" data-n="2" data-circuit="H 0; CX 0 1; Z 0; X 0; CX 0 1; H 0" data-gates="H X Z CX" data-title="Playground: superdense coding of the bits 11"></div>
+<p>The preset encodes 11 (Z and X on Alice's qubit) and Bob decodes 11 with certainty. Remove the X to send 10, remove the Z to send 01, remove both to send 00. Holevo's bound (lesson 18) is not violated: Bob receives two qubits in total, one long before the message was chosen.</p>
+<div class="key"><strong>Key idea</strong><p>Entanglement is a resource. Shared in advance, it lets two classical bits carry a qubit (teleportation), or one qubit carry two classical bits (superdense coding). Neither allows faster-than-light signalling or cloning.</p></div>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>In teleportation, Alice measures 11. Show that X followed by Z on Bob's qubit α|1⟩ − β|0⟩ gives |ψ⟩ up to a global phase.</summary><div><p>X: α|0⟩ − β|1⟩. Z: α|0⟩ + β|1⟩ = |ψ⟩. (The table says “up to global phase” because with other orderings, e.g. Z first then X, you get −|ψ⟩.)</p></div></details>
+<details class="ex"><summary>Why does Alice's measurement reveal nothing about α and β?</summary><div><p>Each of the four outcomes has probability ¼ × (|α|² + |β|²) = ¼, independent of α and β. This is required: if her results depended on the state, she would be learning about an unknown state without disturbing Bob's copy, which would amount to cloning.</p></div></details>
+<details class="ex"><summary>In superdense coding, verify that X on Alice's qubit turns |Φ⁺⟩ into |Ψ⁺⟩, and that Bob's decoding maps |Ψ⁺⟩ to |01⟩.</summary><div><p>X on q₀: (|10⟩ + |01⟩)/√2 = |Ψ⁺⟩. CNOT 0→1: (|11⟩ + |01⟩)/√2 = (|0⟩ + |1⟩)|1⟩/√2 = |+⟩|1⟩. H on q₀: |0⟩|1⟩ = |01⟩.</p></div></details>
+<details class="ex"><summary>How many Bell pairs and classical bits are needed to teleport a 3-qubit entangled state?</summary><div><p>Three Bell pairs and six classical bits: teleport each qubit separately. Teleportation is linear, so it preserves the entanglement between the teleported qubits (and with anything else).</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 21 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="multi-qubit-gates.html"><small>← Lesson 20</small>Multi-Qubit Gates and Circuits</a><a class="next" href="deutsch-jozsa.html"><small>Lesson 22 →</small>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

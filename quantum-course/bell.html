@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16. Bell&#x27;s Theorem, No-Cloning and the Limits of Entanglement — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="Could entangled particles just be carrying hidden instructions? John Bell showed how to test that, and experiments say no. Yet entanglement cannot send messages, and unknown quantum states cannot be copied. These three facts mark out what quantum information can and cannot do.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:55%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a class="current" data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="bell">
+<div class="crumb"><a href="index.html#quantum" style="color:inherit;text-decoration:none">Part III · Quantum Mechanics</a> <span class="lnum">Lesson 16 of 29</span></div>
+<h1>Bell's Theorem, No-Cloning and the Limits of Entanglement</h1>
+<p class="lede">Could entangled particles just be carrying hidden instructions? John Bell showed how to test that, and experiments say no. Yet entanglement cannot send messages, and unknown quantum states cannot be copied. These three facts mark out what quantum information can and cannot do.</p>
+<div class="meta">About 6 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Explain the EPR argument and the hidden-variable idea</li><li>Derive the CHSH bound of 2 for local hidden variables and show that quantum mechanics reaches 2√2</li><li>Explain why entanglement cannot be used to send signals</li><li>Prove the no-cloning theorem from linearity</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#einstein-s-objection">Einstein's objection</a></li><li><a href="#the-chsh-game">The CHSH game</a></li><li><a href="#no-signalling">No signalling</a></li><li><a href="#no-cloning">No cloning</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="einstein-s-objection">Einstein's objection</h2>
+<p>In 1935 Einstein, Podolsky and Rosen (EPR) argued that quantum mechanics must be incomplete. Take two particles in an entangled state like |Φ⁺⟩ and send them far apart. Measure particle A in the Z basis and you can predict B's Z result with certainty without touching B. Measure A in the X basis instead and you can predict B's X result with certainty. Since (they argued) nothing done at A can affect B instantly, B must have carried definite values for both Z and X all along. Quantum mechanics, which says B has neither, must be missing something: “hidden variables”, like instructions written inside each particle at the source.</p>
+<p>For thirty years this looked like a philosophical dispute that no experiment could settle. Then in 1964 John Bell found a way to test it.</p>
+
+<h2 id="the-chsh-game">The CHSH game</h2>
+<p>The cleanest version, due to Clauser, Horne, Shimony and Holt (CHSH, 1969), works like this. A source sends one particle to Alice and one to Bob, far apart. Each of them, at random, chooses one of two measurement settings: Alice chooses a or a′, Bob chooses b or b′. Each measurement gives +1 or −1. Repeating many times, they compute the average product of their results for each combination of settings, the correlation E(a, b) and so on, and from those the quantity</p>
+<div class="eq">S = E(a, b) − E(a, b′) + E(a′, b) + E(a′, b′)</div>
+<h3>Any hidden-variable theory: |S| ≤ 2</h3>
+<p>Suppose, as EPR wanted, that each particle carries predetermined answers for every setting, and that Alice's choice can't influence Bob's particle (locality). Then on each run there exist definite values A, A′ for Alice's two possible settings and B, B′ for Bob's, each ±1. Look at the combination</p>
+<div class="eq">A(B − B′) + A′(B + B′)</div>
+<p>Since B and B′ are each ±1, either they are equal, so B − B′ = 0 and B + B′ = ±2, or they are opposite, so B + B′ = 0 and B − B′ = ±2. Either way, the combination equals ±2 on every single run. The average over many runs, which is S, must therefore lie between −2 and +2. That's Bell's inequality, and its derivation used nothing but the assumption of pre-existing local values.</p>
+<h3>Quantum mechanics: S = 2√2</h3>
+<p>Now use the Bell state |Φ⁺⟩. Let each party measure along an axis in the x–z plane at angle θ from z, i.e. the observable cos θ Z + sin θ X. A short calculation (exercise 2) gives the correlation</p>
+<div class="eq">E(θ<sub>A</sub>, θ<sub>B</sub>) = cos(θ<sub>A</sub> − θ<sub>B</sub>)</div>
+<p>Choose a = 0°, a′ = 90°, b = 45°, b′ = 135°. Then</p>
+<div class="eq">E(a, b) = cos(−45°) = 1/√2,&nbsp;&nbsp; E(a, b′) = cos(−135°) = −1/√2,&nbsp;&nbsp; E(a′, b) = cos 45° = 1/√2,&nbsp;&nbsp; E(a′, b′) = cos(−45°) = 1/√2</div>
+<div class="eq">S = 1/√2 − (−1/√2) + 1/√2 + 1/√2 = 4/√2 = 2√2 ≈ 2.83</div>
+<p>Quantum mechanics predicts a clear violation of the bound that every local hidden-variable theory must obey. (2√2 is the maximum quantum mechanics allows, known as Tsirelson's bound.)</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 220" role="img" aria-label="CHSH measurement angles and the classical and quantum bounds">
+  <defs><marker id="m16" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="blf"/></marker>
+  <marker id="m16a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="acf"/></marker></defs>
+  <circle cx="150" cy="110" r="80" class="dash"/>
+  <path d="M150 110 V30" class="bl" marker-end="url(#m16)"/><text x="156" y="28" class="sm b">a (0°)</text>
+  <path d="M150 110 H230" class="bl" marker-end="url(#m16)"/><text x="236" y="114" class="sm b">a′ (90°)</text>
+  <path d="M150 110 L206.6 53.4" class="ac" marker-end="url(#m16a)"/><text x="210" y="48" class="sm a">b (45°)</text>
+  <path d="M150 110 L206.6 166.6" class="ac" marker-end="url(#m16a)"/><text x="210" y="182" class="sm a">b′ (135°)</text>
+  <text x="150" y="212" class="c sm mu">angles measured from z, in the x–z plane</text>
+  <path d="M330 60 H630" class="thin"/>
+  <path d="M330 50 V70 M630 50 V70" class="thin"/>
+  <text x="330" y="90" class="c sm">0</text>
+  <rect x="330" y="54" width="212" height="12" class="bls"/>
+  <path d="M542 40 V80" class="bl"/><text x="542" y="34" class="c sm b">2: local hidden variables</text>
+  <path d="M630 40 V80" class="ac"/><text x="630" y="100" class="c sm a">2√2 ≈ 2.83</text>
+  <text x="600" y="118" class="c sm a">quantum (observed)</text>
+  <text x="480" y="160" class="c sm">Experiments find S ≈ 2.7–2.8,</text>
+  <text x="480" y="178" class="c sm">many standard deviations above 2.</text>
+</svg>
+<figcaption><b>The CHSH test.</b> Left: the optimal measurement directions. Right: local hidden-variable theories can't exceed 2; entangled qubits reach 2√2.</figcaption>
+</figure>
+
+<h3>The experiments</h3>
+<p>Alain Aspect's group in Paris performed decisive tests in 1982 with entangled photons, switching the polarizer settings while the photons were in flight so that no signal could tell one side what the other had chosen. They found violations of Bell's inequality in line with quantum predictions. In 2015 three groups (Delft, Vienna and NIST) closed the remaining loopholes simultaneously. Aspect, Clauser and Zeilinger shared the 2022 Nobel Prize in Physics for this work. You will be able to run a CHSH test on real quantum hardware yourself after lesson 28.</p>
+<div class="key"><strong>Key idea</strong><p>Entangled particles are not carrying pre-written answers. No theory in which measurement results are determined by local properties can reproduce the observed correlations. Quantum correlations are genuinely stronger than classical ones.</p></div>
+
+<h2 id="no-signalling">No signalling</h2>
+<p>If measuring A instantly “sets” the state of B, can Alice use that to send Bob a message faster than light? No. Look at what Bob sees on his own. Whatever Alice does, measuring in any basis or not measuring at all, Bob's results are a 50/50 coin toss. For |Φ⁺⟩, if Alice measures Z, Bob's qubit is |0⟩ or |1⟩ with probability ½ each; if she measures X, it is |+⟩ or |−⟩ with probability ½ each. Either way, for any measurement Bob chooses, his outcome probabilities are identical. (Lesson 17 shows that both mixtures have the same density matrix, I/2.) The correlations only become visible when Alice and Bob compare their records, which requires an ordinary signal. Quantum mechanics is nonlocal in its correlations but respects relativity in its signals.</p>
+
+<h2 id="no-cloning">No cloning</h2>
+<p>A classical bit can be copied as often as you like. Can a quantum state? Suppose a machine took any unknown state |ψ⟩ and a blank qubit |0⟩ and produced two copies: U(|ψ⟩|0⟩) = |ψ⟩|ψ⟩. It would have to work for |0⟩ and |1⟩:</p>
+<div class="eq">U|0⟩|0⟩ = |0⟩|0⟩,&nbsp;&nbsp;&nbsp;&nbsp; U|1⟩|0⟩ = |1⟩|1⟩</div>
+<p>(CNOT does exactly this.) Now feed it |+⟩ = (|0⟩ + |1⟩)/√2. Because U is linear, it must give</p>
+<div class="eq">U|+⟩|0⟩ = (|00⟩ + |11⟩)/√2</div>
+<p>But a true copy would be |+⟩|+⟩ = (|00⟩ + |01⟩ + |10⟩ + |11⟩)/2, which is different. So no linear machine, and hence no quantum process, can copy arbitrary unknown states. This is the <strong>no-cloning theorem</strong> (Wootters, Zurek and Dieks, 1982).</p>
+<p>No-cloning has large consequences. It is why quantum key distribution is secure: an eavesdropper can't copy the photons to measure later without disturbing them. It is why entanglement can't signal (if Bob could clone his qubit he could tell |0⟩/|1⟩ mixtures from |+⟩/|−⟩ ones). And it is why quantum error correction (lesson 25) can't just keep backup copies of qubits, and had to be invented from scratch. Notice what CNOT <em>did</em> produce: not a copy but an entangled state. That is the general pattern: trying to copy quantum information entangles it instead.</p>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>In the hidden-variable derivation, check the value of A(B − B′) + A′(B + B′) for A = 1, A′ = −1, B = 1, B′ = −1.</summary><div><p>1 × (1 − (−1)) + (−1) × (1 + (−1)) = 2 + 0 = 2. Every one of the 16 combinations gives ±2.</p></div></details>
+<details class="ex"><summary>Show that for |Φ⁺⟩, measuring Z on both qubits gives correlation E = +1, and measuring Z on A and X on B gives E = 0. Are these consistent with E = cos(θ<sub>A</sub> − θ<sub>B</sub>)?</summary><div><p>ZZ: outcomes always equal (00 or 11), so the product is always +1, giving E = 1 = cos 0. ZX: after A's Z result Bob holds |0⟩ or |1⟩; his X measurement on either is 50/50, so the product is equally often ±1 and E = 0 = cos 90°. Consistent.</p></div></details>
+<details class="ex"><summary>Would a machine that copies only |0⟩ and |1⟩ (but not superpositions) violate no-cloning?</summary><div><p>No. CNOT with the target in |0⟩ copies those two orthogonal states perfectly. No-cloning forbids copying <em>unknown</em> states drawn from a set that includes non-orthogonal ones. Copying a known basis is fine, which is why classical information, a special case, can be copied.</p></div></details>
+<details class="ex"><summary>Alice and Bob share |Φ⁺⟩. Alice measures her qubit in the X basis and gets “−”. What state does Bob have now, and could he tell from his qubit alone that Alice measured?</summary><div><p>From |Φ⁺⟩ = (|++⟩ + |−−⟩)/√2, Bob now has |−⟩. But he doesn't know Alice's result, so from his perspective his qubit is |+⟩ or |−⟩ with probability ½ each, statistically identical to what he would have without her measurement. He cannot tell.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 16 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="entanglement.html"><small>← Lesson 15</small>Many Particles: Tensor Products and Entanglement</a><a class="next" href="decoherence.html"><small>Lesson 17 →</small>Decoherence and Mixed States</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

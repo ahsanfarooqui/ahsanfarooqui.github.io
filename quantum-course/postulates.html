@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13. The Rules of Quantum Mechanics — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="Everything so far distilled into a handful of postulates: states are vectors, observables are Hermitian matrices, evolution is unitary, and measurement follows the Born rule. Plus expectation values, the general uncertainty principle, and how to estimate probabilities from repeated runs, which is what every quantum program does.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/qsim.js" defer></script>
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:45%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a class="current" data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="postulates">
+<div class="crumb"><a href="index.html#quantum" style="color:inherit;text-decoration:none">Part III · Quantum Mechanics</a> <span class="lnum">Lesson 13 of 29</span></div>
+<h1>The Rules of Quantum Mechanics</h1>
+<p class="lede">Everything so far distilled into a handful of postulates: states are vectors, observables are Hermitian matrices, evolution is unitary, and measurement follows the Born rule. Plus expectation values, the general uncertainty principle, and how to estimate probabilities from repeated runs, which is what every quantum program does.</p>
+<div class="meta">About 6 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>State the postulates of quantum mechanics for a finite-dimensional system</li><li>Compute an expectation value ⟨ψ</li><li>A</li><li>ψ⟩</li><li>Use commutators to tell compatible from incompatible observables</li><li>Explain how to measure in any basis by rotating first</li><li>Estimate how many repetitions (shots) are needed to pin down a probability</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#the-postulates">The postulates</a></li><li><a href="#expectation-values">Expectation values</a></li><li><a href="#compatible-and-incompatible-observables">Compatible and incompatible observables</a></li><li><a href="#measuring-in-any-basis">Measuring in any basis</a></li><li><a href="#shots-estimating-probabilities">Shots: estimating probabilities</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="the-postulates">The postulates</h2>
+<p>Quantum mechanics can be stated as a short list of rules. Here they are for systems with a finite number of outcomes, which covers every qubit system. Each has appeared already; the point of this lesson is to see them together.</p>
+<table class="nums">
+<tr><th>#</th><th>Postulate</th><th>Where we met it</th></tr>
+<tr><td>1</td><td><b>States.</b> The state of an isolated system is a normalised vector |ψ⟩ in a complex vector space. Vectors differing only by a global phase represent the same state.</td><td>Lessons 7, 10</td></tr>
+<tr><td>2</td><td><b>Observables.</b> Every measurable quantity is a Hermitian matrix A. The possible results of measuring it are its eigenvalues.</td><td>Lessons 8, 12</td></tr>
+<tr><td>3</td><td><b>Measurement.</b> Measuring A on |ψ⟩ gives eigenvalue a<sub>k</sub> with probability |⟨e<sub>k</sub>|ψ⟩|², where |e<sub>k</sub>⟩ is the corresponding eigenvector, and leaves the system in |e<sub>k</sub>⟩.</td><td>Lessons 5, 10</td></tr>
+<tr><td>4</td><td><b>Evolution.</b> Between measurements, the state evolves by a unitary matrix: |ψ(t)⟩ = U(t)|ψ(0)⟩, with U determined by the Hamiltonian through the Schrödinger equation.</td><td>Lessons 11, 14</td></tr>
+<tr><td>5</td><td><b>Composite systems.</b> The state space of a combined system is the tensor product of the parts' spaces.</td><td>Lesson 15</td></tr>
+</table>
+<p>That is the whole theory as far as quantum computing is concerned. A quantum computation is: <strong>prepare</strong> a state (postulate 1), <strong>evolve</strong> it with a sequence of unitary gates (postulate 4), and <strong>measure</strong> (postulates 2 and 3), on a system of many qubits (postulate 5).</p>
+<p>A small refinement to postulate 3: if an eigenvalue is shared by several eigenvectors (it is “degenerate”), the probability is the sum of |⟨e<sub>k</sub>|ψ⟩|² over all of them, and the state afterwards is the projection of |ψ⟩ onto their span, renormalised. We will use this when we measure just one qubit of several (lesson 15).</p>
+
+<h2 id="expectation-values">Expectation values</h2>
+<p>If you measure the same observable on many identically prepared systems, the average of the results is the <strong>expectation value</strong>. Each eigenvalue a<sub>k</sub> appears with probability p<sub>k</sub>, so the average is Σ p<sub>k</sub>a<sub>k</sub>. There is a neat formula that avoids finding the eigenvectors:</p>
+<div class="eq">⟨A⟩ = ⟨ψ|A|ψ⟩ = Σ<sub>k</sub> a<sub>k</sub> |⟨e<sub>k</sub>|ψ⟩|²<span class="note">Sandwich the matrix between the bra and the ket</span></div>
+<p>Example: for |ψ⟩ = (√3/2)|0⟩ + (1/2)|1⟩ and A = Z, ⟨Z⟩ = (+1)(¾) + (−1)(¼) = ½. Directly: Z|ψ⟩ = (√3/2, −1/2), and ⟨ψ|Z|ψ⟩ = ¾ − ¼ = ½. Expectation values of Pauli matrices are what quantum chemistry and optimisation algorithms on today's hardware compute, using a tool Qiskit calls the <em>Estimator</em>.</p>
+<p>The spread of results is the standard deviation, ΔA = √(⟨A²⟩ − ⟨A⟩²). For Pauli matrices, A² = I, so ΔZ = √(1 − ⟨Z⟩²). In the example, ΔZ = √(1 − ¼) ≈ 0.87.</p>
+
+<h2 id="compatible-and-incompatible-observables">Compatible and incompatible observables</h2>
+<p>Two observables can both have definite values in the same state only if they share eigenvectors, and that happens exactly when their matrices commute. The <strong>commutator</strong> measures the failure to commute:</p>
+<div class="eq">[A, B] = AB − BA</div>
+<p>If [A, B] = 0, A and B are <strong>compatible</strong>: there is a basis in which both are sharp, and measuring one doesn't disturb the other. If not, they are incompatible, and there is a trade-off between their uncertainties, the general form of Heisenberg's principle (due to Robertson, 1929):</p>
+<div class="eq">ΔA · ΔB ≥ ½ |⟨ψ|[A, B]|ψ⟩|<span class="note">For position and momentum, [x, p] = iħ, giving Δx Δp ≥ ħ/2 (lesson 10)</span></div>
+<p>For the Pauli matrices, [X, Z] = XZ − ZX = 2XZ = −2iY, so ΔX · ΔZ ≥ |⟨Y⟩|. In the state |+y⟩, ⟨Y⟩ = 1, so X and Z can't both be sharp; indeed both are completely random there. On the other hand Z₁ and Z₂, measuring the Z of two different qubits, commute, so you can measure all the qubits in a computer at once without any of the measurements disturbing the others.</p>
+
+<h2 id="measuring-in-any-basis">Measuring in any basis</h2>
+<p>Real quantum computers measure in only one basis: each qubit's |0⟩/|1⟩ (Z) basis. How do you measure anything else? Rotate first. If U maps the basis you want onto the standard basis, then applying U and measuring Z gives exactly the probabilities of measuring in the original basis, because</p>
+<div class="eq">|⟨k|U|ψ⟩|² = |⟨e<sub>k</sub>|ψ⟩|²&nbsp;&nbsp; when&nbsp;&nbsp; ⟨e<sub>k</sub>| = ⟨k|U<span class="note">i.e. |e<sub>k</sub>⟩ = U†|k⟩: U rotates the wanted basis onto |0⟩, |1⟩, …</span></div>
+<ul>
+<li>To measure X: apply H, then measure. (H maps |+⟩ → |0⟩ and |−⟩ → |1⟩.)</li>
+<li>To measure Y: apply S† then H, then measure. (S† turns |±y⟩ into |±⟩.)</li>
+</ul>
+<p>You have already been doing this in the playgrounds: H followed by measurement is an X measurement.</p>
+
+<div class="qsim" data-n="1" data-circuit="H 0; S 0; S† 0; H 0" data-gates="H S S† X Z" data-title="Playground: prepare |+y⟩ with H, S; then measure Y with S†, H"></div>
+<p>The first two gates prepare |+y⟩ = (|0⟩ + i|1⟩)/√2; drag the slider back to step 2 and look at the amplitudes. The last two rotate the Y basis onto the Z basis, so the result is 0 with certainty, which means “+1 along y”. Remove the S† and you are measuring X instead: 50/50, as expected for a state that points along y.</p>
+
+<h2 id="shots-estimating-probabilities">Shots: estimating probabilities</h2>
+<p>A single measurement gives one outcome, not a probability. To learn the probabilities in a state you must prepare it many times and measure each copy. On quantum hardware each repetition is called a <strong>shot</strong>, and a typical program asks for a few thousand. The counts are random, so estimates have statistical error. If the true probability of an outcome is p and you take N shots, the fraction you observe has standard deviation</p>
+<div class="eq">σ = √( p(1 − p) / N )<span class="note">For p = 0.5 and N = 1000, σ ≈ 0.016: expect results like 0.484 or 0.516, not exactly 0.5</span></div>
+<p>To halve the error you need four times the shots. This matters in practice: a quantum algorithm is only useful if its answer shows up with high probability, so a few shots suffice to read it. Algorithms that need very precise probabilities can lose their advantage to sampling cost.</p>
+<div class="key"><strong>Key idea</strong><p>A quantum program is a recipe for preparing a state. Running it gives samples from the Born-rule distribution, one per shot. You never see the amplitudes directly; you infer what you need from the statistics, and you design algorithms so that the answer appears with high probability.</p></div>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Compute ⟨X⟩ and ⟨Z⟩ for |ψ⟩ = cos(θ/2)|0⟩ + sin(θ/2)|1⟩ (θ real).</summary><div><p>⟨Z⟩ = cos²(θ/2) − sin²(θ/2) = cos θ. X|ψ⟩ swaps the components, so ⟨X⟩ = 2 cos(θ/2) sin(θ/2) = sin θ. These are the z and x coordinates of a unit vector at angle θ from the z axis: the Bloch vector, lesson 18.</p></div></details>
+<details class="ex"><summary>Show that [X, Y] = 2iZ.</summary><div><p>XY = <span class="mat" style="--c:2"><span>0</span><span>1</span><span>1</span><span>0</span></span><span class="mat" style="--c:2"><span>0</span><span>−i</span><span>i</span><span>0</span></span> = <span class="mat" style="--c:2"><span>i</span><span>0</span><span>0</span><span>−i</span></span> = iZ. YX = <span class="mat" style="--c:2"><span>−i</span><span>0</span><span>0</span><span>i</span></span> = −iZ. So XY − YX = 2iZ.</p></div></details>
+<details class="ex"><summary>A circuit is meant to produce outcome 0 with probability 0.5. You run 4,000 shots and get 2,140 zeros. Is that consistent?</summary><div><p>Observed fraction 0.535. Expected σ = √(0.25/4000) ≈ 0.0079. The deviation 0.035 is about 4.4σ, very unlikely to be chance. Something other than shot noise is going on: on real hardware, likely a systematic error such as readout bias (lesson 25).</p></div></details>
+<details class="ex"><summary>Which gates should you apply before a Z-basis measurement to measure in the basis {|+i⟩, |−i⟩} = {(|0⟩ + i|1⟩)/√2, (|0⟩ − i|1⟩)/√2}?</summary><div><p>S† then H. S† multiplies the |1⟩ amplitude by −i, so |+i⟩ → (|0⟩ + |1⟩)/√2 = |+⟩ and |−i⟩ → |−⟩. H then maps these to |0⟩ and |1⟩. (In circuit order: S† first, then H.)</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 13 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="spin.html"><small>← Lesson 12</small>Spin and Stern–Gerlach: The Simplest Quantum System</a><a class="next" href="time-evolution.html"><small>Lesson 14 →</small>Time Evolution: How Hamiltonians Make Gates</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

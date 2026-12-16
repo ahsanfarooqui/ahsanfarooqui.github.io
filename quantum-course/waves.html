@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3. Waves, Superposition and Interference — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="Waves add. Because amplitudes can be positive or negative, two waves can reinforce or cancel, and the energy goes as the amplitude squared. These three facts, plus standing waves, are the classical seeds of almost everything quantum.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:10%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a class="current" data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="waves">
+<div class="crumb"><a href="index.html#classical" style="color:inherit;text-decoration:none">Part I · Classical Refresher</a> <span class="lnum">Lesson 3 of 29</span></div>
+<h1>Waves, Superposition and Interference</h1>
+<p class="lede">Waves add. Because amplitudes can be positive or negative, two waves can reinforce or cancel, and the energy goes as the amplitude squared. These three facts, plus standing waves, are the classical seeds of almost everything quantum.</p>
+<div class="meta">About 7 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Add waves using the superposition principle</li><li>Predict constructive and destructive interference from path differences</li><li>Explain why intensity is amplitude squared, and why that makes interference possible</li><li>Use phasors (rotating arrows) to add waves</li><li>Explain why confined waves have discrete frequencies</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#what-a-wave-is">What a wave is</a></li><li><a href="#superposition">Superposition</a></li><li><a href="#intensity-is-amplitude-squared">Intensity is amplitude squared</a></li><li><a href="#two-sources-many-paths">Two sources, many paths</a></li><li><a href="#phasors-waves-as-rotating-arrows">Phasors: waves as rotating arrows</a></li><li><a href="#standing-waves-and-discrete-frequencies">Standing waves and discrete frequencies</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="what-a-wave-is">What a wave is</h2>
+<p>A wave is a disturbance that travels while the medium stays roughly where it is: a ripple on a pond, a sound wave in air, a vibration on a guitar string. The simplest wave is a sinusoid travelling in the x direction:</p>
+<div class="eq">y(x, t) = A cos(kx − ωt + φ)<span class="note">A = amplitude, k = 2π/λ = wavenumber, ω = 2πf = angular frequency, φ = phase. The wave moves at speed v = ω/k = fλ</span></div>
+<p>At any fixed point, the medium oscillates exactly like the harmonic oscillator of lesson 2. The quantity kx − ωt + φ is the <strong>phase</strong> of the wave at that point and time: it tells you where in its cycle the oscillation is. Two points half a wavelength apart differ in phase by π (180°) and move in opposite directions.</p>
+
+<h2 id="superposition">Superposition</h2>
+<p>For most waves (light in a vacuum, small ripples, sound at normal volumes), the governing equation is <em>linear</em>. Its key consequence is the <strong>superposition principle</strong>:</p>
+<div class="key"><strong>Key idea</strong><p>If y₁ and y₂ are possible waves, then so is y₁ + y₂. When two waves overlap, the disturbance is simply the sum of the two. Each wave passes through the other unchanged.</p></div>
+<p>This sounds innocent, but it has a striking consequence. Amplitudes can be positive or negative, so the sum can be larger or smaller than either part. Add two identical waves in step and you get double the amplitude: <strong>constructive interference</strong>. Shift one by half a wavelength, so that its crests sit on the other's troughs, and they cancel completely: <strong>destructive interference</strong>.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 260" role="img" aria-label="Constructive and destructive interference">
+  <text x="160" y="22" class="c lg">In phase (Δφ = 0)</text>
+  <text x="500" y="22" class="c lg">Out of phase (Δφ = π)</text>
+  <path d="M20 70 Q 45 40 70 70 T 120 70 T 170 70 T 220 70 T 270 70 T 300 70" class="bl"/>
+  <path d="M20 70 Q 45 40 70 70 T 120 70 T 170 70 T 220 70 T 270 70 T 300 70" class="bl" transform="translate(0,60)"/>
+  <path d="M20 210 Q 45 150 70 210 T 120 210 T 170 210 T 220 210 T 270 210 T 300 210" class="ac"/>
+  <text x="305" y="74" class="sm b">y₁</text><text x="305" y="134" class="sm b">y₂</text><text x="305" y="214" class="sm a">sum</text>
+  <path d="M360 70 Q 385 40 410 70 T 460 70 T 510 70 T 560 70 T 610 70 T 640 70" class="bl"/>
+  <path d="M360 130 Q 385 160 410 130 T 460 130 T 510 130 T 560 130 T 610 130 T 640 130" class="bl"/>
+  <path d="M360 210 H640" class="ac"/>
+  <text x="500" y="240" class="c sm a">complete cancellation</text>
+  <text x="160" y="250" class="c sm a">double the amplitude</text>
+  <path d="M340 30 V250" class="thin"/>
+</svg>
+<figcaption><b>Interference.</b> The same two waves can double or annihilate each other depending only on their relative phase.</figcaption>
+</figure>
+
+<h2 id="intensity-is-amplitude-squared">Intensity is amplitude squared</h2>
+<p>The energy carried by a wave, and therefore its <strong>intensity</strong> (the brightness of light, the loudness of sound), is proportional to the <em>square</em> of the amplitude:</p>
+<div class="eq">I ∝ A²</div>
+<p>This is why interference is not just a rearrangement of energy into odd patterns. Suppose two waves each of amplitude A, and hence intensity A², arrive at a point. If intensities simply added, the result would always be 2A². But amplitudes add first:</p>
+<ul>
+<li>In phase: amplitude 2A, intensity <strong>4A²</strong>, twice the naive sum.</li>
+<li>Out of phase: amplitude 0, intensity <strong>0</strong>.</li>
+<li>Averaged over all relative phases, the extra term cancels and you get 2A². Energy is conserved overall; interference just moves it from the dark places to the bright ones.</li>
+</ul>
+<p>In general, for two waves of amplitudes A₁ and A₂ with a phase difference Δφ:</p>
+<div class="eq">I ∝ A₁² + A₂² + 2A₁A₂ cos Δφ<span class="note">The last term, the <b>interference term</b>, can be positive or negative</span></div>
+<div class="key"><strong>Key idea</strong><p>Add amplitudes, then square. Squaring after adding produces a cross term that depends on relative phase. This rule, “add then square”, is exactly the rule quantum mechanics uses for probabilities, and it is the reason quantum computers can do things ordinary probabilistic computers cannot.</p></div>
+
+<h2 id="two-sources-many-paths">Two sources, many paths</h2>
+<p>Interference depends on the phase difference, and a common way to get one is a difference in path length. Two sources emitting in step, a distance d apart, send waves to a distant screen. At an angle θ, one wave travels an extra distance d sin θ. Whenever that extra distance is a whole number of wavelengths the waves arrive in step and you see a bright fringe; at half-integers they cancel and you see a dark one.</p>
+<div class="eq">bright: d sin θ = nλ,&nbsp;&nbsp;&nbsp;&nbsp;dark: d sin θ = (n + ½)λ<span class="note">n = 0, ±1, ±2, …</span></div>
+<p>Thomas Young performed this experiment with light through two slits in 1801, and the stripes on the screen convinced physicists that light is a wave. Hold on to this experiment: in lesson 9 we will repeat it with single electrons and find the same stripes, which a particle has no business making.</p>
+
+<h2 id="phasors-waves-as-rotating-arrows">Phasors: waves as rotating arrows</h2>
+<p>Adding sinusoids with trigonometric identities quickly gets messy. There is a much better way, and it is the doorway to complex numbers. Represent each oscillation A cos(ωt + φ) as an arrow of length A, at angle ωt + φ, rotating anticlockwise at rate ω. The actual oscillating quantity is the arrow's shadow on the horizontal axis.</p>
+<p>All waves of the same frequency rotate together, so we can freeze the picture at t = 0 and simply add the arrows tip to tail, like ordinary vectors. The length of the resulting arrow is the amplitude of the sum, and its angle is the phase of the sum.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 250" role="img" aria-label="Adding two phasors">
+  <defs><marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="blf"/></marker>
+  <marker id="pb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="acf"/></marker></defs>
+  <path d="M40 200 H330" class="thin"/><path d="M60 230 V30" class="thin"/>
+  <path d="M60 200 L190 200" class="bl" marker-end="url(#pa)"/>
+  <text x="120" y="218" class="sm b">A₁ (φ = 0)</text>
+  <path d="M190 200 L255 87.4" class="bl" marker-end="url(#pa)"/>
+  <text x="232" y="150" class="sm b">A₂ (φ = 60°)</text>
+  <path d="M60 200 L255 87.4" class="ac" marker-end="url(#pb)"/>
+  <text x="120" y="130" class="sm a">sum</text>
+  <path d="M100 200 A 40 40 0 0 0 94.6 180" class="thin"/>
+  <text x="104" y="190" class="sm">30°</text>
+  <text x="190" y="30" class="c sm">two equal phasors 60° apart:</text>
+  <text x="190" y="48" class="c sm">sum has length √3 A, phase 30°</text>
+  <path d="M370 200 H640" class="thin"/><path d="M505 230 V30" class="thin"/>
+  <path d="M505 200 L625 200" class="bl" marker-end="url(#pa)"/>
+  <path d="M625 200 L505 200" class="bl" marker-end="url(#pa)" transform="translate(0,-14)"/>
+  <circle cx="505" cy="200" r="5" class="acf"/>
+  <text x="505" y="48" class="c sm">two equal phasors 180° apart:</text>
+  <text x="505" y="66" class="c sm">they cancel; the sum is zero</text>
+</svg>
+<figcaption><b>Phasor addition.</b> Each wave is an arrow whose length is its amplitude and whose angle is its phase. Waves of the same frequency add like vectors.</figcaption>
+</figure>
+<p>In Part II we will see that a phasor is exactly a <strong>complex number</strong>: the length is its magnitude and the angle is its phase. Quantum amplitudes are complex numbers for exactly this reason. They are phasors, and adding them is adding arrows that can point in any direction and therefore cancel.</p>
+
+<h2 id="standing-waves-and-discrete-frequencies">Standing waves and discrete frequencies</h2>
+<p>A wave confined between two walls, such as a guitar string pinned at both ends, reflects back and forth. The forward and backward waves superpose to form a <strong>standing wave</strong>: a pattern that oscillates in place, with fixed points of zero motion called nodes. Because the string is pinned, it must have a node at each end, so only certain wavelengths fit:</p>
+<div class="eq">L = nλ/2,&nbsp;&nbsp;&nbsp; so&nbsp;&nbsp;&nbsp; f<sub>n</sub> = n v / 2L,&nbsp;&nbsp; n = 1, 2, 3, …<span class="note">L = length of the string, v = wave speed. Only whole numbers of half-wavelengths fit</span></div>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 230" role="img" aria-label="First three standing-wave modes of a string">
+  <g>
+    <path d="M60 45 Q 330 -5 600 45" class="ac"/><path d="M60 45 Q 330 95 600 45" class="ac" opacity=".35"/>
+    <text x="620" y="50" class="sm">n = 1</text>
+    <path d="M60 115 Q 195 65 330 115 T 600 115" class="bl"/><path d="M60 115 Q 195 165 330 115 T 600 115" class="bl" opacity=".35"/>
+    <text x="620" y="120" class="sm">n = 2</text>
+    <path d="M60 185 Q 150 135 240 185 T 420 185 T 600 185" class="gr"/><path d="M60 185 Q 150 235 240 185 T 420 185 T 600 185" class="gr" opacity=".35"/>
+    <text x="620" y="190" class="sm">n = 3</text>
+    <path d="M60 20 V210 M600 20 V210" class="ln"/>
+  </g>
+</svg>
+<figcaption><b>The first three modes of a string fixed at both ends.</b> Only these discrete patterns, and superpositions of them, are possible. Confinement turns a continuum of possible waves into a ladder of discrete ones.</figcaption>
+</figure>
+<p>This is the first hint of quantization. Nothing about strings is quantum, yet confining a wave produces discrete, countable modes. When we discover in lesson 9 that electrons are waves, the discrete energy levels of atoms will follow from exactly this mechanism: the electron's wave is confined by the nucleus's attraction, and only certain patterns fit. And any vibration of the string, however complicated, is a superposition of these modes: the modes form a <em>basis</em> for all possible motions, an idea Part II makes precise.</p>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Two waves of equal amplitude A meet with a phase difference of 90°. What is the amplitude of the sum, and how does its intensity compare with one wave alone?</summary><div><p>Using phasors: two perpendicular arrows of length A add to an arrow of length √2 A (Pythagoras). Intensity ∝ (√2 A)² = 2A², exactly twice one wave. At 90° the interference term 2A₁A₂ cos 90° vanishes, so intensities simply add.</p></div></details>
+<details class="ex"><summary>Two loudspeakers 1.0 m apart play the same 680 Hz tone in phase (speed of sound 340 m/s). Is a listener at a point 3.25 m from one speaker and 3.00 m from the other in a loud or quiet spot?</summary><div><p>λ = v/f = 340/680 = 0.5 m. The path difference is 0.25 m = λ/2, so the waves arrive half a cycle apart and cancel: a quiet spot.</p></div></details>
+<details class="ex"><summary>Three waves of equal amplitude arrive at a point with phases 0°, 120° and 240°. What is the total amplitude?</summary><div><p>Zero. The three phasors are equal-length arrows at 120° to each other, forming a closed equilateral triangle when placed tip to tail. This is why three-phase electric power sums to zero in the neutral wire, and it is the same arithmetic behind the quantum Fourier transform in lesson 24.</p></div></details>
+<details class="ex"><summary>A guitar string 0.65 m long has fundamental frequency 110 Hz. What is the wave speed, and what are the next two allowed frequencies?</summary><div><p>f₁ = v/2L, so v = 2L f₁ = 2 × 0.65 × 110 = 143 m/s. The next modes are f₂ = 220 Hz and f₃ = 330 Hz, whole-number multiples of the fundamental.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 3 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="classical-state.html"><small>← Lesson 2</small>The Classical World: State, Energy and Determinism</a><a class="next" href="light-polarization.html"><small>Lesson 4 →</small>Light and Polarization</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

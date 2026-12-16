@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5. Where Classical Physics Breaks — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="Around 1900, a handful of experiments refused to fit classical physics: glowing hot objects, light knocking electrons out of metal, the sharp colours of atoms, and the mere existence of stable atoms. Each pointed to the same strange conclusion: energy comes in lumps.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:17%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a class="current" data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="cracks">
+<div class="crumb"><a href="index.html#classical" style="color:inherit;text-decoration:none">Part I · Classical Refresher</a> <span class="lnum">Lesson 5 of 29</span></div>
+<h1>Where Classical Physics Breaks</h1>
+<p class="lede">Around 1900, a handful of experiments refused to fit classical physics: glowing hot objects, light knocking electrons out of metal, the sharp colours of atoms, and the mere existence of stable atoms. Each pointed to the same strange conclusion: energy comes in lumps.</p>
+<div class="meta">About 8 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Explain the ultraviolet catastrophe and Planck's quantum hypothesis</li><li>Use E = hf to analyse the photoelectric effect</li><li>Explain why atoms have discrete spectral lines</li><li>Describe what happens to a single photon at a polarizer, and why it forces probability into physics</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#light-from-hot-objects">Light from hot objects</a></li><li><a href="#light-knocks-out-electrons-the-photoelectric-effect">Light knocks out electrons: the photoelectric effect</a></li><li><a href="#atoms-sharp-lines-and-impossible-stability">Atoms: sharp lines and impossible stability</a></li><li><a href="#one-photon-at-a-time">One photon at a time</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="light-from-hot-objects">Light from hot objects</h2>
+<p>Everything glows. A stove ring glows dull red, a light-bulb filament yellow-white, the Sun white; your own body glows in the infrared. An idealised perfect absorber and emitter is called a <strong>black body</strong>, and its glow depends only on its temperature. Measurements in the 1890s showed a spectrum that rises to a peak and then falls at short wavelengths, with the peak moving to shorter wavelengths as temperature rises (that is why hotter things look bluer).</p>
+<p>Classical physics predicted something absurd. Treat the radiation inside a hot cavity as a collection of standing electromagnetic waves (lesson 3). Classical statistical mechanics gives every mode the same average energy, k<sub>B</sub>T. But the number of possible modes grows without limit at shorter wavelengths, so the total energy would be infinite, almost all of it in the ultraviolet and beyond. This prediction, the <strong>ultraviolet catastrophe</strong>, says a warm oven should flood the kitchen with X-rays.</p>
+<p>In 1900 Max Planck found a formula that fitted the data perfectly, then looked for a reason. The only way he could derive it was to assume that the oscillators in the walls could exchange energy with the radiation only in whole-number multiples of a basic unit proportional to frequency:</p>
+<div class="eq">E = n h f,&nbsp;&nbsp; n = 0, 1, 2, …<span class="note">h = Planck's constant = 6.626 × 10⁻³⁴ J·s, f = frequency</span></div>
+<p>At high frequencies the unit hf is much larger than the typical thermal energy k<sub>B</sub>T, so those modes almost never get even one unit of energy, and the catastrophe disappears. Planck regarded the assumption as a mathematical trick. It turned out to be the first glimpse of a new physics.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 250" role="img" aria-label="Blackbody spectrum versus the classical prediction">
+  <path d="M70 210 H620" class="ln"/><path d="M70 210 V25" class="ln"/>
+  <text x="620" y="232" class="sm e">wavelength →</text><text x="76" y="30" class="sm">intensity</text>
+  <path d="M110 25 C 130 120, 170 180, 260 200 S 500 208, 620 209" class="ac" opacity=".9"/>
+  <text x="150" y="60" class="sm a">classical prediction</text><text x="150" y="76" class="sm a">(→ ∞ at short λ)</text>
+  <path d="M90 209 C 140 205, 170 70, 220 70 S 330 160, 420 190 S 560 207, 620 208" class="bl"/>
+  <text x="240" y="62" class="sm b">measured / Planck, 5800 K</text>
+  <path d="M90 209 C 160 207, 230 140, 290 140 S 400 185, 480 198 S 580 207, 620 208" class="gr"/>
+  <text x="330" y="134" class="sm g">4500 K</text>
+  <rect x="150" y="214" width="80" height="8" fill="url(#vis)"/>
+  <defs><linearGradient id="vis"><stop offset="0" stop-color="#7c3aed"/><stop offset=".3" stop-color="#2563eb"/><stop offset=".5" stop-color="#16a34a"/><stop offset=".7" stop-color="#eab308"/><stop offset="1" stop-color="#dc2626"/></linearGradient></defs>
+  <text x="190" y="244" class="c sm mu">visible</text>
+</svg>
+<figcaption><b>The ultraviolet catastrophe.</b> Real spectra peak and fall off; the classical theory climbs without limit at short wavelengths. Planck's quantized energy fixes it.</figcaption>
+</figure>
+
+<h2 id="light-knocks-out-electrons-the-photoelectric-effect">Light knocks out electrons: the photoelectric effect</h2>
+<p>Shine light on a clean metal surface and electrons can be ejected. Classical wave theory makes clear predictions about this: brighter light carries more energy, so it should eject electrons with more energy, and even dim light should eventually eject electrons once enough energy has soaked in. Experiment disagreed on every point:</p>
+<ul>
+<li>Below a certain <strong>threshold frequency</strong>, no electrons come out, however bright the light.</li>
+<li>Above it, electrons come out <strong>immediately</strong>, even in very dim light.</li>
+<li>The maximum electron energy depends on the light's <strong>frequency</strong>, not its brightness. Brightness changes only how <em>many</em> electrons come out.</li>
+</ul>
+<p>In 1905 Einstein took Planck's idea literally: light itself is made of lumps, later called <strong>photons</strong>, each carrying energy E = hf. An electron absorbs one photon whole. If hf is less than the energy W needed to escape the metal (the work function), nothing happens, however many photons arrive. Otherwise the electron leaves with kinetic energy</p>
+<div class="eq">K<sub>max</sub> = hf − W<span class="note">Einstein's photoelectric equation. W is a few electronvolts for common metals (1 eV = 1.602 × 10⁻¹⁹ J)</span></div>
+<p>Brighter light means more photons, so more electrons, but each still gets the same energy. This is the work for which Einstein received his Nobel Prize. Photons also carry momentum p = h/λ, which Arthur Compton confirmed in 1923 by bouncing X-rays off electrons.</p>
+
+<h2 id="atoms-sharp-lines-and-impossible-stability">Atoms: sharp lines and impossible stability</h2>
+<p>Heat a gas of hydrogen, pass its light through a prism, and you don't see a smooth rainbow but a few sharp, bright lines at precise wavelengths. Every element has its own pattern, a fingerprint used to identify the composition of distant stars. Why should an atom emit only certain colours?</p>
+<p>Worse, classical physics says atoms should not exist at all. By 1911 Rutherford had shown that an atom is a tiny positive nucleus with electrons around it. An electron orbiting a nucleus is an accelerating charge, and Maxwell's equations say accelerating charges radiate. The electron should lose energy and spiral into the nucleus in about 10⁻¹¹ seconds, emitting a continuous smear of colours on the way down.</p>
+<p>Niels Bohr's 1913 model cut the knot by decree: electrons occupy only certain allowed orbits with fixed energies, and they do not radiate while in them. Light is emitted only when an electron jumps from a higher level to a lower one, as a single photon carrying the energy difference:</p>
+<div class="eq">h f = E<sub>upper</sub> − E<sub>lower</sub>,&nbsp;&nbsp;&nbsp;&nbsp; E<sub>n</sub> = −13.6 eV / n²&nbsp;&nbsp; (hydrogen)<span class="note">n = 1, 2, 3, … The ground state, n = 1, is the lowest energy the electron can have</span></div>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 260" role="img" aria-label="Hydrogen energy levels and transitions">
+  <path d="M120 225 H360" class="ln"/><text x="370" y="229" class="sm">n = 1&nbsp;&nbsp;−13.6 eV</text>
+  <path d="M120 85 H360" class="ln"/><text x="370" y="89" class="sm">n = 2&nbsp;&nbsp;−3.40 eV</text>
+  <path d="M120 59 H360" class="ln"/><text x="370" y="63" class="sm">n = 3&nbsp;&nbsp;−1.51 eV</text>
+  <path d="M120 50 H360" class="ln"/><text x="370" y="46" class="sm">n = 4&nbsp;&nbsp;−0.85 eV</text>
+  <path d="M120 30 H360" class="dash"/><text x="370" y="26" class="sm mu">n = ∞&nbsp;&nbsp;0 eV (free)</text>
+  <defs><marker id="m5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="dot"/></marker></defs>
+  <path d="M160 59 V83" class="ac" marker-end="url(#m5)"/><text x="150" y="110" class="sm a e">656 nm</text><text x="150" y="124" class="sm a e">red</text>
+  <path d="M220 50 V83" class="bl" marker-end="url(#m5)"/><text x="232" y="110" class="sm b">486 nm</text>
+  <path d="M300 85 V223" class="vi" marker-end="url(#m5)"/><text x="306" y="160" class="sm v">122 nm (UV)</text>
+  <text x="530" y="150" class="sm">Each arrow is one photon,</text>
+  <text x="530" y="168" class="sm">hf = energy difference.</text>
+  <text x="530" y="194" class="sm mu">Discrete levels →</text>
+  <text x="530" y="212" class="sm mu">discrete colours.</text>
+</svg>
+<figcaption><b>Energy levels of hydrogen (vertical spacing compressed).</b> Transitions down to n = 2 give the visible Balmer lines; transitions to n = 1 are in the ultraviolet.</figcaption>
+</figure>
+<p>Bohr's model gets hydrogen's energies exactly right, but it is a patchwork: it gives no reason why only those orbits are allowed or why electrons in them don't radiate. The real explanation came in 1925–26 with the full theory of quantum mechanics. In lesson 11 you will see that the allowed energies are the standing-wave patterns of an electron wave confined by the nucleus, exactly as a guitar string allows only certain notes.</p>
+<div class="key"><strong>Key idea</strong><p>Energy is exchanged in discrete lumps. Light comes as photons of energy hf, and bound systems like atoms have discrete energy levels. A qubit is a system where we use just two of those levels, a lower one called |0⟩ and a higher one called |1⟩.</p></div>
+
+<h2 id="one-photon-at-a-time">One photon at a time</h2>
+<p>Now combine photons with the polarizers of lesson 4. Send light polarized at angle θ into a horizontal polarizer and Malus's law says a fraction cos²θ gets through. Turn the light down until photons arrive one at a time; modern single-photon sources and detectors make this routine. What does a single photon do?</p>
+<p>It cannot be split: detectors behind the polarizer either click with a full photon's worth of energy, or don't click at all. Each photon either passes or is absorbed. Yet after many photons, the fraction that passed is cos²θ. The only consistent description is this:</p>
+<div class="key"><strong>Key idea</strong><p>Each photon passes the polarizer with <em>probability</em> cos²θ. Identical photons, prepared identically, give different results, and nothing we know of decides which ones pass. A photon that passes leaves polarized along the polarizer's axis.</p></div>
+<p>This is the birth of the quantum rule for probability, and it is worth pausing on how strange it is. In classical physics, probability reflects ignorance: a coin toss is random because we don't know the initial conditions well enough. Here every photon was prepared in exactly the same way. There is, as far as every experiment has been able to tell (lesson 16 makes this precise), no hidden detail that decides the outcome. The randomness is fundamental.</p>
+<p>And note where the probability comes from: cos θ is an <em>amplitude</em>, the projection of one polarization arrow on another, and the probability is its square. The same experiment repeated with photons arriving one by one at a pair of slits gives a pattern built up dot by dot, each dot random, the stripes appearing only in aggregate. That is lesson 9.</p>
+
+<table class="nums">
+<tr><th>Quantity</th><th>Symbol</th><th>Value</th></tr>
+<tr><td>Planck's constant</td><td>h</td><td>6.626 × 10⁻³⁴ J·s</td></tr>
+<tr><td>Reduced Planck constant (h/2π)</td><td>ħ</td><td>1.055 × 10⁻³⁴ J·s</td></tr>
+<tr><td>Speed of light</td><td>c</td><td>2.998 × 10⁸ m/s</td></tr>
+<tr><td>Electron mass</td><td>m<sub>e</sub></td><td>9.109 × 10⁻³¹ kg</td></tr>
+<tr><td>Electronvolt</td><td>eV</td><td>1.602 × 10⁻¹⁹ J</td></tr>
+<tr><td>Boltzmann constant</td><td>k<sub>B</sub></td><td>1.381 × 10⁻²³ J/K</td></tr>
+</table>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>What is the energy, in eV, of one photon of green light (λ = 530 nm)?</summary><div><p>E = hc/λ = (6.626 × 10⁻³⁴ × 2.998 × 10⁸)/(530 × 10⁻⁹) = 3.75 × 10⁻¹⁹ J. Divide by 1.602 × 10⁻¹⁹: about 2.34 eV. A handy shortcut: E (eV) ≈ 1240 / λ (nm).</p></div></details>
+<details class="ex"><summary>Sodium has work function 2.28 eV. Will red light (700 nm) eject electrons? Will violet light (400 nm)? If so, with what maximum kinetic energy?</summary><div><p>Red: 1240/700 = 1.77 eV, below 2.28 eV, so no electrons however bright the light. Violet: 1240/400 = 3.10 eV, so electrons emerge with up to 3.10 − 2.28 = 0.82 eV.</p></div></details>
+<details class="ex"><summary>Use E<sub>n</sub> = −13.6 eV/n² to find the wavelength of the photon emitted in the n = 3 → n = 2 transition of hydrogen.</summary><div><p>ΔE = 13.6 (1/4 − 1/9) = 13.6 × 5/36 = 1.89 eV. λ = 1240/1.89 ≈ 656 nm, the red H-alpha line that colours emission nebulae.</p></div></details>
+<details class="ex"><summary>A superconducting qubit's two levels are separated by an energy corresponding to f = 5 GHz. Why must it be cooled to about 10 millikelvin? (Compare hf with k<sub>B</sub>T.)</summary><div><p>hf = 6.626 × 10⁻³⁴ × 5 × 10⁹ = 3.3 × 10⁻²⁴ J. At room temperature, k<sub>B</sub>T = 1.381 × 10⁻²³ × 300 = 4.1 × 10⁻²¹ J, about 1000 times larger, so thermal jiggling would constantly kick the qubit between levels. At 10 mK, k<sub>B</sub>T = 1.4 × 10⁻²⁵ J, about 24 times smaller than hf, so the qubit stays in |0⟩ almost all the time until we act on it. This is why quantum computers live in dilution refrigerators (lesson 25).</p></div></details>
+<details class="ex"><summary>A single photon polarized at 60° to the horizontal meets a horizontal polarizer. What is the probability it passes? If it passes, what is its polarization afterwards?</summary><div><p>Probability cos² 60° = ¼. If it passes, it is now horizontally polarized: the polarizer re-prepares it. All memory of the original 60° is gone.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 5 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="light-polarization.html"><small>← Lesson 4</small>Light and Polarization</a><a class="next" href="complex-numbers.html"><small>Lesson 6 →</small>Complex Numbers and Phase</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15. Many Particles: Tensor Products and Entanglement — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="Two qubits need four amplitudes, n qubits need 2ⁿ. Most of those states cannot be described qubit by qubit: they are entangled, with correlations stronger than any classical pair of objects can have. This exponential, inseparable state space is the raw material of quantum computing.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/qsim.js" defer></script>
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:52%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a class="current" data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="entanglement">
+<div class="crumb"><a href="index.html#quantum" style="color:inherit;text-decoration:none">Part III · Quantum Mechanics</a> <span class="lnum">Lesson 15 of 29</span></div>
+<h1>Many Particles: Tensor Products and Entanglement</h1>
+<p class="lede">Two qubits need four amplitudes, n qubits need 2ⁿ. Most of those states cannot be described qubit by qubit: they are entangled, with correlations stronger than any classical pair of objects can have. This exponential, inseparable state space is the raw material of quantum computing.</p>
+<div class="meta">About 6 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Build two-qubit states with the tensor product and write them as 4-component vectors</li><li>Test whether a two-qubit state is a product state or entangled</li><li>Compute the probabilities and post-measurement state when only one qubit is measured</li><li>Explain why describing n qubits takes 2ⁿ amplitudes</li><li>Create a Bell state in the playground and see its correlations</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#two-qubits-four-amplitudes">Two qubits, four amplitudes</a></li><li><a href="#entanglement">Entanglement</a></li><li><a href="#measuring-part-of-a-system">Measuring part of a system</a></li><li><a href="#creating-entanglement">Creating entanglement</a></li><li><a href="#the-exponential-wall">The exponential wall</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="two-qubits-four-amplitudes">Two qubits, four amplitudes</h2>
+<p>One qubit has two basis states. Two qubits together have four possible measurement outcomes, 00, 01, 10 and 11, so by the postulates their joint state is a vector with four complex amplitudes:</p>
+<div class="eq">|ψ⟩ = α₀₀|00⟩ + α₀₁|01⟩ + α₁₀|10⟩ + α₁₁|11⟩ = <span class="mat" style="--c:1"><span>α₀₀</span><span>α₀₁</span><span>α₁₀</span><span>α₁₁</span></span><span class="note">|ab⟩ means qubit 0 is in |a⟩ and qubit 1 in |b⟩. The probabilities |α|² sum to 1</span></div>
+<p>The basis states are built from single-qubit states by the <strong>tensor product</strong> ⊗: |ab⟩ = |a⟩ ⊗ |b⟩. In components, the tensor product of two vectors multiplies every entry of the first by the whole second vector:</p>
+<div class="eq"><span class="mat" style="--c:1"><span>a</span><span>b</span></span> ⊗ <span class="mat" style="--c:1"><span>c</span><span>d</span></span> = <span class="mat" style="--c:1"><span>ac</span><span>ad</span><span>bc</span><span>bd</span></span></div>
+<p>For example, if qubit 0 is in |+⟩ and qubit 1 in |0⟩, the joint state is (1/√2)(1, 1) ⊗ (1, 0) = (1/√2)(1, 0, 1, 0) = (|00⟩ + |10⟩)/√2. When each qubit has its own state like this, the joint state is called a <strong>product state</strong>. Measuring one qubit then tells you nothing about the other.</p>
+
+<h2 id="entanglement">Entanglement</h2>
+<p>Here is the twist. The tensor product of (a, b) and (c, d) always has a particular structure: entries 1 and 4 multiplied together equal entries 2 and 3 multiplied together, since (ac)(bd) = (ad)(bc). But the postulates allow <em>any</em> normalised four-component vector, and most of them do not have this structure. Consider</p>
+<div class="eq">|Φ⁺⟩ = (|00⟩ + |11⟩)/√2 = <sup>1</sup>⁄<sub>√2</sub><span class="mat" style="--c:1"><span>1</span><span>0</span><span>0</span><span>1</span></span></div>
+<p>Here α₀₀α₁₁ = ½ but α₀₁α₁₀ = 0. So there are no single-qubit states whose tensor product gives |Φ⁺⟩. Neither qubit has a state of its own; only the pair has a state. This is <strong>entanglement</strong>.</p>
+<div class="eq">α₀₀|00⟩ + α₀₁|01⟩ + α₁₀|10⟩ + α₁₁|11⟩ is a product state&nbsp; ⇔ &nbsp;α₀₀α₁₁ = α₀₁α₁₀<span class="note">A quick test for two qubits. If the two products differ, the state is entangled</span></div>
+<p>|Φ⁺⟩ is one of four maximally entangled two-qubit states, the <strong>Bell states</strong>:</p>
+<div class="eq">|Φ<sup>±</sup>⟩ = (|00⟩ ± |11⟩)/√2,&nbsp;&nbsp;&nbsp;&nbsp; |Ψ<sup>±</sup>⟩ = (|01⟩ ± |10⟩)/√2</div>
+
+<h2 id="measuring-part-of-a-system">Measuring part of a system</h2>
+<p>What happens if you measure only qubit 0 of a two-qubit state? The rule (the degenerate case of postulate 3):</p>
+<ul>
+<li>The probability that qubit 0 reads 0 is the sum of |α|² over all basis states where qubit 0 is 0: P(0) = |α₀₀|² + |α₀₁|².</li>
+<li>After getting 0, the state is what remains when you keep only those terms, renormalised: (α₀₀|00⟩ + α₀₁|01⟩)/√P(0).</li>
+</ul>
+<p>Apply it to |Φ⁺⟩. Qubit 0 reads 0 with probability ½, leaving |00⟩; or 1 with probability ½, leaving |11⟩. Either way, qubit 1 is now in a definite state <em>equal to the result for qubit 0</em>. Measure qubit 1 next and it agrees every time. Each qubit's result on its own is a fair coin toss, yet the two always match.</p>
+<p>That alone could be classical: imagine putting two copies of the same randomly chosen coin in two envelopes. The quantum difference shows up in other bases. Rewrite |Φ⁺⟩ in the X basis and you find</p>
+<div class="eq">(|00⟩ + |11⟩)/√2 = (|++⟩ + |−−⟩)/√2</div>
+<p>so if both qubits are measured in the X basis, the results also always agree. And in the Y basis they always disagree. A pair of classical envelopes can be correlated in one property, but no classical recipe reproduces the full pattern of correlations in every basis. Lesson 16 makes this precise with Bell's theorem.</p>
+
+<h2 id="creating-entanglement">Creating entanglement</h2>
+<p>Products of single-qubit gates, U₀ ⊗ U₁, act on each qubit separately and map product states to product states, so they can never create entanglement. You need an interaction, a genuine two-qubit gate. The standard one is the <strong>controlled-NOT</strong> (CNOT, or CX): it flips the second (target) qubit if and only if the first (control) qubit is 1.</p>
+<div class="eq">CNOT: |00⟩→|00⟩, |01⟩→|01⟩, |10⟩→|11⟩, |11⟩→|10⟩&nbsp;&nbsp;&nbsp;&nbsp; CNOT = <span class="mat" style="--c:4"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>1</span><span>0</span></span></div>
+<p>Start in |00⟩, apply H to qubit 0 to get (|00⟩ + |10⟩)/√2, then CNOT. The |10⟩ term becomes |11⟩, giving |Φ⁺⟩. Two gates make a Bell pair. Try it, and step through it with the slider:</p>
+<div class="qsim" data-n="2" data-circuit="H 0; CX 0 1" data-gates="H X Z S CX CZ" data-title="Playground: making a Bell state"></div>
+<p>Measure 1000 times: you will see only 00 and 11, roughly 500 each, never 01 or 10. Now add H to <em>both</em> qubits after the CNOT (measuring in the X basis): still only 00 and 11. Add X to qubit 1 before measuring and you get |Ψ⁺⟩-type anticorrelation: only 01 and 10.</p>
+<div class="key"><strong>Key idea</strong><p>An entangled state has a definite joint state but no individual states for its parts. Measuring one part instantly determines what the other will show, in a pattern of correlations no classical system can mimic. Entangling gates like CNOT are what make a collection of qubits more than a collection of separate coins.</p></div>
+
+<h2 id="the-exponential-wall">The exponential wall</h2>
+<p>Each added qubit doubles the number of basis states: n qubits have 2ⁿ basis states and need 2ⁿ complex amplitudes. The tensor product generalises in the obvious way, and for product states those amplitudes are determined by only 2n numbers. But a general entangled state has no such shortcut.</p>
+<table class="nums">
+<tr><th>Qubits</th><th>Amplitudes</th><th>Memory to store (16 bytes each)</th></tr>
+<tr><td>10</td><td>1,024</td><td>16 KB</td></tr>
+<tr><td>30</td><td>~10⁹</td><td>17 GB (a laptop)</td></tr>
+<tr><td>45</td><td>~3.5 × 10¹³</td><td>560 TB (a supercomputer)</td></tr>
+<tr><td>100</td><td>~1.3 × 10³⁰</td><td>more than all storage on Earth</td></tr>
+</table>
+<p>This is why classical computers struggle to simulate quantum systems, and why Richard Feynman suggested in 1981 that quantum systems should be simulated with quantum computers. It is tempting to conclude that a quantum computer “stores 2ⁿ numbers and processes them in parallel”. That is half true: the state does involve 2ⁿ amplitudes, but a measurement returns only n bits, sampled by the Born rule. The art of quantum algorithms (Part IV) is choreographing interference so that the n bits you read out carry the answer.</p>
+
+<div class="aside"><strong>Gates on one qubit of many</strong><p>Applying a gate U only to qubit 0 of two is the matrix U ⊗ I, where for matrices the tensor (Kronecker) product replaces each entry of the first matrix by that entry times the whole second matrix. X on qubit 0 is X ⊗ I, a 4 × 4 matrix that swaps |0b⟩ with |1b⟩. In lesson 26 you will build a simulator by doing exactly this with NumPy's <code>np.kron</code>.</p></div>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Compute |−⟩ ⊗ |1⟩ as a 4-component vector and in ket notation.</summary><div><p>(1/√2)(1, −1) ⊗ (0, 1) = (1/√2)(0, 1, 0, −1) = (|01⟩ − |11⟩)/√2.</p></div></details>
+<details class="ex"><summary>Is (|00⟩ + |01⟩ + |10⟩ + |11⟩)/2 entangled? What about (|00⟩ + |01⟩ + |10⟩ − |11⟩)/2?</summary><div><p>First: α₀₀α₁₁ = ¼ = α₀₁α₁₀, so it's a product state; in fact it is |+⟩|+⟩. Second: α₀₀α₁₁ = −¼ but α₀₁α₁₀ = ¼, so it is entangled. A single minus sign makes all the difference; this state is what a CZ gate makes from |+⟩|+⟩.</p></div></details>
+<details class="ex"><summary>Starting from |Ψ⁻⟩ = (|01⟩ − |10⟩)/√2, qubit 0 is measured and gives 1. What is the state of qubit 1?</summary><div><p>Keep the terms where qubit 0 is 1: only −|10⟩. Renormalised (dropping the global sign) the state is |10⟩, so qubit 1 is |0⟩. In |Ψ⁻⟩ the two qubits always disagree, in every basis: it is the spin singlet of two electrons.</p></div></details>
+<details class="ex"><summary>Show that (|00⟩ + |11⟩)/√2 = (|++⟩ + |−−⟩)/√2.</summary><div><p>Expand: |++⟩ = (|00⟩ + |01⟩ + |10⟩ + |11⟩)/2, |−−⟩ = (|00⟩ − |01⟩ − |10⟩ + |11⟩)/2. Sum: (2|00⟩ + 2|11⟩)/2 = |00⟩ + |11⟩. Divide by √2 on both sides.</p></div></details>
+<details class="ex"><summary>In the playground, build a circuit that makes (|01⟩ + |10⟩)/√2 from |00⟩.</summary><div><p>H on qubit 0, CNOT 0 → 1, then X on qubit 1. Or: X on qubit 1 first, then H on qubit 0 and CNOT. Both give |Ψ⁺⟩.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 15 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="time-evolution.html"><small>← Lesson 14</small>Time Evolution: How Hamiltonians Make Gates</a><a class="next" href="bell.html"><small>Lesson 16 →</small>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

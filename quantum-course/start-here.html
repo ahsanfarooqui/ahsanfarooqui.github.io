@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1. Start Here: The Road from Newton to Qubits — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="What this course will teach you, what you need to bring, how the lessons fit together, and how to use the exercises and the in-browser circuit playground.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/qsim.js" defer></script>
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:3%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a class="current" data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="start-here">
+<div class="crumb"><a href="index.html#classical" style="color:inherit;text-decoration:none">Part I · Classical Refresher</a> <span class="lnum">Lesson 1 of 29</span></div>
+<h1>Start Here: The Road from Newton to Qubits</h1>
+<p class="lede">What this course will teach you, what you need to bring, how the lessons fit together, and how to use the exercises and the in-browser circuit playground.</p>
+<div class="meta">About 6 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Describe the five parts of the course and why they come in that order</li><li>Know which notation and conventions the course uses</li><li>Use the circuit playground to run your first quantum circuit</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#why-a-whole-course">Why a whole course?</a></li><li><a href="#what-you-need-to-bring">What you need to bring</a></li><li><a href="#how-each-lesson-works">How each lesson works</a></li><li><a href="#notation-you-will-meet">Notation you will meet</a></li><li><a href="#your-first-quantum-circuit">Your first quantum circuit</a></li><li><a href="#how-to-study-with-this-course">How to study with this course</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="why-a-whole-course">Why a whole course?</h2>
+<p>Most introductions to quantum computing start with a sentence like “a qubit can be 0 and 1 at the same time.” That sentence is not exactly wrong, but it is not useful either: it does not tell you why a quantum computer can be faster, why it is so hard to build, or what your code is actually doing when it runs. To understand those things you need a modest amount of genuine quantum mechanics, and quantum mechanics only makes sense against the background of the classical physics it replaced.</p>
+<p>So this course takes the long way round, but not a slow one. We start from Newton, go through waves and light, notice where classical physics fails, learn the mathematics quantum theory is written in, build quantum mechanics from experiments, and then turn that physics into computation. By the last lessons you will write programs, run them on a real quantum processor in a lab, and be able to explain every line.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 680 190" role="img" aria-label="The five parts of the course as a path">
+  <path d="M40 95 H640" class="dash"/>
+  <g>
+    <circle cx="80" cy="95" r="34" class="fl"/><text x="80" y="91" class="c sm">Part I</text><text x="80" y="107" class="c sm">Classical</text>
+    <circle cx="210" cy="95" r="34" class="fl"/><text x="210" y="91" class="c sm">Part II</text><text x="210" y="107" class="c sm">Math</text>
+    <circle cx="340" cy="95" r="34" class="bls"/><text x="340" y="91" class="c sm">Part III</text><text x="340" y="107" class="c sm">Quantum</text>
+    <circle cx="470" cy="95" r="34" class="bls"/><text x="470" y="91" class="c sm">Part IV</text><text x="470" y="107" class="c sm">Computing</text>
+    <circle cx="600" cy="95" r="34" class="acs"/><text x="600" y="91" class="c sm">Part V</text><text x="600" y="107" class="c sm">Hands-on</text>
+  </g>
+  <text x="80" y="160" class="c sm mu">waves, light,</text><text x="80" y="176" class="c sm mu">what broke</text>
+  <text x="210" y="160" class="c sm mu">complex numbers,</text><text x="210" y="176" class="c sm mu">vectors, matrices</text>
+  <text x="340" y="160" class="c sm mu">spin, measurement,</text><text x="340" y="176" class="c sm mu">entanglement</text>
+  <text x="470" y="160" class="c sm mu">gates, circuits,</text><text x="470" y="176" class="c sm mu">algorithms</text>
+  <text x="600" y="160" class="c sm mu">simulator, Qiskit,</text><text x="600" y="176" class="c sm mu">real hardware</text>
+  <text x="80" y="40" class="c sm">lessons 1–5</text><text x="210" y="40" class="c sm">6–8</text><text x="340" y="40" class="c sm">9–17</text><text x="470" y="40" class="c sm">18–25</text><text x="600" y="40" class="c sm">26–29</text>
+</svg>
+<figcaption><b>The route.</b> Each part depends on the one before it. If you are confident about a part, skim it, but do try its exercises before you skip ahead.</figcaption>
+</figure>
+
+<h2 id="what-you-need-to-bring">What you need to bring</h2>
+<p>The course assumes roughly what a good high-school or first-year university physics course gives you:</p>
+<ul>
+<li><strong>Mechanics:</strong> velocity, acceleration, force, F = ma, kinetic and potential energy, momentum.</li>
+<li><strong>Waves:</strong> wavelength, frequency, the idea that waves can add up and cancel.</li>
+<li><strong>Some electricity and light:</strong> that light is an electromagnetic wave, that charges feel forces in fields.</li>
+<li><strong>Algebra and trigonometry:</strong> solving equations, sin and cos, the unit circle, square roots.</li>
+</ul>
+<p>Calculus helps in a few places (the Schrödinger equation is a differential equation), but every result we need is stated in words as well, so you can follow without it. You do <em>not</em> need to know any linear algebra or complex numbers: Part II teaches exactly as much as the rest of the course uses, and no more.</p>
+<p>For Part V you need a computer that can run Python 3.10 or newer. Lesson 26 walks you through installation.</p>
+
+<h2 id="how-each-lesson-works">How each lesson works</h2>
+<p>Every lesson opens with a short list of goals and closes with exercises. Inside, you will meet a few recurring elements:</p>
+<div class="key"><strong>Key idea</strong><p>Orange boxes hold the one idea from a section that you must not lose. If you read nothing else on a second pass, read these.</p></div>
+<div class="aside"><strong>Digression</strong><p>Blue boxes are side stories: history, deeper mathematics, or engineering details. They are interesting but you can skip them without losing the thread.</p></div>
+<details class="ex"><summary>Exercises look like this. Try to answer before you open them.</summary><div><p>The answer, with working, is hidden inside. Testing yourself before you look is the single most effective way to learn from a text like this one, so resist the click for at least a minute.</p></div></details>
+<p>Equations appear in boxes like this one, with a note explaining each symbol:</p>
+<div class="eq">E = h f<span class="note">E = energy of one photon, h = Planck's constant (6.63 × 10⁻³⁴ J·s), f = frequency</span></div>
+
+<h2 id="notation-you-will-meet">Notation you will meet</h2>
+<p>Quantum mechanics has its own notation, which Part II introduces properly. As a preview, so that the symbols are not alarming when they appear:</p>
+<table class="nums">
+<tr><th>Symbol</th><th>Read as</th><th>Meaning</th></tr>
+<tr><td>|ψ⟩</td><td>“ket psi”</td><td>A quantum state, written as a column vector</td></tr>
+<tr><td>|0⟩, |1⟩</td><td>“ket zero”, “ket one”</td><td>The two basis states of a qubit</td></tr>
+<tr><td>⟨φ|ψ⟩</td><td>“bracket phi psi”</td><td>Inner product: how much of state ψ lies along φ</td></tr>
+<tr><td>i</td><td>“i”</td><td>The imaginary unit, i² = −1</td></tr>
+<tr><td>|α|²</td><td>“mod alpha squared”</td><td>The probability attached to amplitude α</td></tr>
+<tr><td>H, X, Z, CX</td><td>gate names</td><td>Operations on qubits (Hadamard, NOT, phase flip, controlled-NOT)</td></tr>
+<tr><td>ħ</td><td>“h-bar”</td><td>Planck's constant divided by 2π, 1.055 × 10⁻³⁴ J·s</td></tr>
+</table>
+<p>One convention matters right away. When we write a state of several qubits such as |01⟩, the <strong>first</strong> digit belongs to qubit 0, the second to qubit 1, and so on. This is the usual textbook order. Qiskit, the programming library we use in Part V, prints bitstrings in the reverse order; lesson 27 shows how to handle that.</p>
+
+<h2 id="your-first-quantum-circuit">Your first quantum circuit</h2>
+<p>Throughout the course you will find interactive <em>circuit playgrounds</em> like the one below. Each runs a small quantum simulator entirely in your browser. Horizontal lines are qubits, each starting in state |0⟩; boxes are gates, applied from left to right. The table shows the resulting quantum state: one row for each possible measurement outcome, with its <em>amplitude</em>, its <em>phase</em> and its <em>probability</em>.</p>
+<p>The circuit below applies one gate, H (the Hadamard gate), to a single qubit. Press <b>Measure 1000 times</b> a few times and watch the counts. Then try adding a second H (click the wire with H selected) and measure again.</p>
+<div class="qsim" data-n="1" data-circuit="H 0" data-gates="H X Z" data-title="Playground: one qubit, one Hadamard"></div>
+<p>With one H, you get 0 about half the time and 1 the other half: a fair coin. With two H gates in a row you get 0 every single time. A coin flipped twice is still random, so whatever the qubit is doing between the two gates, it is not simply “randomly 0 or 1”. Explaining exactly what it <em>is</em> doing, and why that difference is the source of all quantum computing power, is what the next 28 lessons are for. (The short answer, which will make full sense by lesson 19, is that the two paths leading to 1 have amplitudes of opposite sign and cancel, just as two waves can.)</p>
+
+<h2 id="how-to-study-with-this-course">How to study with this course</h2>
+<ul>
+<li><strong>Go in order.</strong> Later lessons use earlier ones without repeating them.</li>
+<li><strong>Use a notebook.</strong> When a lesson multiplies a matrix by a vector, do it yourself on paper. The arithmetic is short and it is how the ideas move from the page into your head.</li>
+<li><strong>Play.</strong> The playgrounds are there to be broken. Change circuits, predict the result, then check.</li>
+<li><strong>Mark progress.</strong> The button at the end of each lesson records your progress in this browser, and the syllabus shows where you left off.</li>
+</ul>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>In the playground, which single gate turns |0⟩ into |1⟩ with certainty? Verify it.</summary><div><p>The X gate (the quantum NOT). Clear the circuit, select X, click the wire: the table shows |1⟩ with probability 100%, and 1000 measurements give 1000 ones.</p></div></details>
+<details class="ex"><summary>Build H, then Z, then H. What do you get? How is that different from H followed by H?</summary><div><p>H Z H gives |1⟩ with certainty, whereas H H gives |0⟩. The Z gate in the middle does not change any probability on its own (after one H, the qubit is 50/50 with or without Z), yet it completely changes the final outcome. Z flips the <em>sign</em> of the |1⟩ amplitude, which swaps which outcome the second H's interference picks out. Signs and phases that are invisible to a single measurement but decisive for interference are a central theme of the course.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 1 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="next" href="classical-state.html"><small>Lesson 2 →</small>The Classical World: State, Energy and Determinism</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

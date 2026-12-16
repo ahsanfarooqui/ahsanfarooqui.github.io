@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11. The Schrödinger Equation — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="The Schrödinger equation is the quantum version of &quot;energy drives motion&quot;. It explains why bound particles have discrete energy levels, why states of definite energy just spin their phase, and how a superposition of two levels beats like a clock: the physical heart of a qubit.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:38%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a class="current" data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="schrodinger">
+<div class="crumb"><a href="index.html#quantum" style="color:inherit;text-decoration:none">Part III · Quantum Mechanics</a> <span class="lnum">Lesson 11 of 29</span></div>
+<h1>The Schrödinger Equation</h1>
+<p class="lede">The Schrödinger equation is the quantum version of "energy drives motion". It explains why bound particles have discrete energy levels, why states of definite energy just spin their phase, and how a superposition of two levels beats like a clock: the physical heart of a qubit.</p>
+<div class="meta">About 7 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Write the time-dependent and time-independent Schrödinger equations and say what each term means</li><li>Derive the energy levels of a particle in a box from standing waves</li><li>Explain why energy eigenstates are "stationary" and what the factor e^(−iEt/ħ) does</li><li>Show that a two-level superposition acquires a relative phase at frequency (E₁ − E₀)/h</li><li>Describe tunnelling and the quantum harmonic oscillator</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#the-equation">The equation</a></li><li><a href="#stationary-states">Stationary states</a></li><li><a href="#a-particle-in-a-box">A particle in a box</a></li><li><a href="#superpositions-of-energy-levels-beat">Superpositions of energy levels beat</a></li><li><a href="#tunnelling">Tunnelling</a></li><li><a href="#the-quantum-harmonic-oscillator">The quantum harmonic oscillator</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="the-equation">The equation</h2>
+<p>In lesson 2 the Hamiltonian, energy as a function of the state, determined how a classical state moves. In 1926 Erwin Schrödinger found the corresponding rule for wavefunctions. For a particle of mass m in a potential V(x):</p>
+<div class="eq">iħ ∂ψ/∂t = −(ħ²/2m) ∂²ψ/∂x² + V(x) ψ<span class="note">Left: rate of change of the wavefunction. Right: the Hamiltonian acting on ψ. The first term is kinetic energy, the second potential energy</span></div>
+<p>Written compactly, with Ĥ standing for “the energy operator” on the right-hand side:</p>
+<div class="eq">iħ d|ψ⟩/dt = Ĥ |ψ⟩<span class="note">The time-dependent Schrödinger equation. For a qubit, Ĥ is a 2 × 2 Hermitian matrix and |ψ⟩ a 2-component vector</span></div>
+<p>Compare it with classical mechanics. Kinetic energy p²/2m has become −(ħ²/2m)∂²/∂x²: momentum is represented by the operation −iħ ∂/∂x, which, acting on the plane wave e<sup>ipx/ħ</sup> of lesson 10, gives back p times the wave. The equation is first order in time, so knowing ψ now determines ψ at all later times. And it is <strong>linear</strong>: if ψ₁ and ψ₂ are solutions, so is any superposition aψ₁ + bψ₂. That linearity is why superposition, interference and everything that follows from them survive as time goes on.</p>
+<div class="key"><strong>Key idea</strong><p>Between measurements, quantum states evolve deterministically and linearly, driven by the Hamiltonian. All the randomness of quantum mechanics enters at measurement, through the Born rule.</p></div>
+
+<h2 id="stationary-states">Stationary states</h2>
+<p>The most important solutions are states of definite energy. Look for solutions where the shape doesn't change and only an overall factor varies with time: ψ(x, t) = φ(x) e<sup>−iEt/ħ</sup>. Substituting gives the <strong>time-independent Schrödinger equation</strong></p>
+<div class="eq">Ĥ φ = E φ<span class="note">An eigenvalue equation (lesson 8): the allowed energies E are the eigenvalues of the Hamiltonian, the φ its eigenvectors</span></div>
+<p>An energy eigenstate's time dependence is the factor e<sup>−iEt/ħ</sup>, an arrow of length 1 spinning at angular frequency E/ħ. That is a global phase, which (lesson 6) has no observable effect. Every probability is constant in time; nothing measurable changes. Such states are called <strong>stationary states</strong>, and they answer Bohr's puzzle from lesson 5: an electron in an energy eigenstate of an atom does not radiate, because nothing about its charge distribution |φ|² is moving.</p>
+
+<h2 id="a-particle-in-a-box">A particle in a box</h2>
+<p>The simplest bound system: a particle trapped between two impenetrable walls a distance L apart. Inside, V = 0; the walls force ψ = 0 at x = 0 and x = L. Inside, the time-independent equation says the second derivative of φ is proportional to −φ, so φ is a sine wave. To vanish at both walls it must fit a whole number of half-wavelengths into L, exactly like the guitar string of lesson 3:</p>
+<div class="eq">φ<sub>n</sub>(x) = √(2/L) sin(nπx/L),&nbsp;&nbsp;&nbsp;&nbsp; E<sub>n</sub> = n²h² / 8mL²,&nbsp;&nbsp; n = 1, 2, 3, …<span class="note">The wavelength is λ = 2L/n, so momentum p = h/λ = nh/2L, and E = p²/2m</span></div>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 270" role="img" aria-label="Particle in a box: wavefunctions and energy levels">
+  <path d="M120 20 V250 M360 20 V250" class="ln" stroke-width="4"/>
+  <path d="M120 250 H360" class="ln"/>
+  <path d="M120 222 H360" class="dash"/><path d="M120 222 Q 240 180 360 222" class="bl"/>
+  <text x="375" y="226" class="sm">n = 1&nbsp;&nbsp; E₁</text>
+  <path d="M120 166 H360" class="dash"/><path d="M120 166 Q 180 126 240 166 T 360 166" class="gr"/>
+  <text x="375" y="170" class="sm">n = 2&nbsp;&nbsp; 4E₁</text>
+  <path d="M120 74 H360" class="dash"/><path d="M120 74 Q 160 34 200 74 T 280 74 T 360 74" class="ac"/>
+  <text x="375" y="78" class="sm">n = 3&nbsp;&nbsp; 9E₁</text>
+  <text x="240" y="268" class="c sm">x = 0 to L</text>
+  <text x="480" y="130" class="sm">Energy grows as n².</text>
+  <text x="480" y="150" class="sm">The lowest energy E₁</text>
+  <text x="480" y="170" class="sm">is not zero: confinement</text>
+  <text x="480" y="190" class="sm">always costs energy.</text>
+</svg>
+<figcaption><b>The first three states of a particle in a box</b>, each drawn at the height of its energy. They are the standing waves of lesson 3, now with discrete energies.</figcaption>
+</figure>
+<p>Quantization, which Planck and Bohr had to impose by hand, now falls out of the mathematics: <strong>confining a wave allows only discrete standing-wave patterns, and therefore discrete energies</strong>. Real atoms are three-dimensional and the nucleus's 1/r potential is not a box, but the same mechanism produces hydrogen's −13.6 eV/n² levels. Quantum dots, tiny crystals a few nanometres across, are near-literal boxes, and their colour depends on their size through the 1/L² in this formula.</p>
+
+<h2 id="superpositions-of-energy-levels-beat">Superpositions of energy levels beat</h2>
+<p>Here is the result that matters most for qubits. Take a system with two relevant energy levels, a ground state |0⟩ with energy E₀ and an excited state |1⟩ with energy E₁. Each evolves by its own phase factor, so a superposition evolves as</p>
+<div class="eq">α|0⟩ + β|1⟩&nbsp; → &nbsp;α e<sup>−iE₀t/ħ</sup>|0⟩ + β e<sup>−iE₁t/ħ</sup>|1⟩ = e<sup>−iE₀t/ħ</sup> ( α|0⟩ + β e<sup>−i(E₁−E₀)t/ħ</sup>|1⟩ )</div>
+<p>The factor in front is a global phase and doesn't matter. What's left is a <strong>relative phase</strong> between the two components that rotates steadily at angular frequency ω = (E₁ − E₀)/ħ, i.e. at frequency f = (E₁ − E₀)/h, which is exactly the frequency of a photon that would carry the energy difference (lesson 5).</p>
+<p>The probabilities |α|² and |β|² never change. But the relative phase changes the results of interference experiments: wait a time t and then apply a Hadamard, and the probability of reading 0 oscillates like (1 + cos ωt)/2 (lesson 9's formula with φ = ωt). The superposition is a clock ticking at the transition frequency. This is precisely how atomic clocks work, and it is the quantum version of the Larmor precession of lesson 2.</p>
+<div class="key"><strong>Key idea</strong><p>A qubit made from two energy levels has a built-in clock: its relative phase advances at f = (E₁ − E₀)/h. Quantum hardware either tracks this rotation precisely (working in a “rotating frame”) or exploits it to perform phase gates.</p></div>
+
+<h2 id="tunnelling">Tunnelling</h2>
+<p>Classically, a ball that lacks the energy to climb a hill is reflected. Quantum mechanically the wavefunction doesn't stop abruptly at a barrier; inside it decays exponentially rather than oscillating, and if the barrier is thin enough a small part emerges on the far side. The particle has a probability of <strong>tunnelling</strong> through, which falls roughly as e<sup>−2κd</sup> for barrier thickness d, where κ = √(2m(V − E))/ħ.</p>
+<p>Tunnelling explains alpha decay, makes flash memory and scanning tunnelling microscopes possible, limits how thin transistor insulators can be, and is central to quantum computer hardware: the <strong>Josephson junction</strong>, the key component of superconducting qubits, is a thin insulating barrier through which pairs of electrons tunnel (lesson 25).</p>
+
+<h2 id="the-quantum-harmonic-oscillator">The quantum harmonic oscillator</h2>
+<p>For the mass on a spring of lesson 2, V = ½mω²x², the Schrödinger equation gives equally spaced levels:</p>
+<div class="eq">E<sub>n</sub> = ħω (n + ½),&nbsp;&nbsp;&nbsp; n = 0, 1, 2, …</div>
+<p>This is the precise version of Planck's hypothesis (energies in steps of hf = ħω), plus a zero-point energy ½ħω. The equal spacing is a problem if you want to build a qubit from an oscillator, such as an electrical LC circuit: a pulse at frequency ω that drives the 0 → 1 transition also drives 1 → 2, 2 → 3 and so on, so the system wouldn't stay in a two-level space. Superconducting qubits solve this by adding a Josephson junction, which makes the oscillator <em>anharmonic</em>, so the 1 → 2 transition has a different frequency from 0 → 1 and the bottom two levels can be addressed on their own.</p>
+
+<table class="nums">
+<tr><th>System</th><th>Allowed energies</th><th>Spacing</th></tr>
+<tr><td>Particle in a box</td><td>n²h²/8mL²</td><td>grows with n</td></tr>
+<tr><td>Harmonic oscillator</td><td>ħω(n + ½)</td><td>constant</td></tr>
+<tr><td>Hydrogen atom</td><td>−13.6 eV/n²</td><td>shrinks with n</td></tr>
+<tr><td>Transmon qubit (lesson 25)</td><td>almost oscillator-like</td><td>shrinks slightly with n (≈ 200–300 MHz less per level)</td></tr>
+</table>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>An electron is confined in a box 1 nm wide. Find E₁ in eV, and the wavelength of the photon emitted in the 2 → 1 transition.</summary><div><p>E₁ = h²/8mL² = (6.63 × 10⁻³⁴)² / (8 × 9.11 × 10⁻³¹ × 10⁻¹⁸) ≈ 6.0 × 10⁻²⁰ J ≈ 0.38 eV. E₂ − E₁ = 3E₁ ≈ 1.13 eV, so λ ≈ 1240/1.13 ≈ 1100 nm (near infrared).</p></div></details>
+<details class="ex"><summary>Show that ψ(x, t) = φ(x) e<sup>−iEt/ħ</sup> has a probability density that does not depend on time.</summary><div><p>|ψ|² = |φ(x)|² |e<sup>−iEt/ħ</sup>|² = |φ(x)|² × 1, because a pure phase has modulus 1.</p></div></details>
+<details class="ex"><summary>A qubit's levels are separated by f = 5 GHz. Starting in |+⟩, how long until its state is |−⟩ (ignoring the global phase)?</summary><div><p>The relative phase advances by 2πf t. We need a phase of π: t = 1/(2f) = 0.1 ns. In a superconducting quantum computer this rotation is tracked in software rather than fought against.</p></div></details>
+<details class="ex"><summary>The energy eigenstates of the Hamiltonian Ĥ = (ε/2) Z are |0⟩ and |1⟩. What are their energies, and what happens to |+⟩ over time?</summary><div><p>Z|0⟩ = |0⟩, so E₀ = +ε/2; Z|1⟩ = −|1⟩, so E₁ = −ε/2. Then |+⟩ evolves to (e<sup>−iεt/2ħ</sup>|0⟩ + e<sup>iεt/2ħ</sup>|1⟩)/√2, which up to a global phase is (|0⟩ + e<sup>iεt/ħ</sup>|1⟩)/√2: the relative phase rotates at angular frequency ε/ħ. After t = πħ/ε it becomes |−⟩. Lesson 14 shows that this is a Z rotation, and that a Z gate is just this evolution run for the right time.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 11 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="wavefunction.html"><small>← Lesson 10</small>The Wavefunction and the Born Rule</a><a class="next" href="spin.html"><small>Lesson 12 →</small>Spin and Stern–Gerlach: The Simplest Quantum System</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

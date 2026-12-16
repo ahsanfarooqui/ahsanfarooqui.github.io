@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12. Spin and Stern–Gerlach: The Simplest Quantum System — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="An electron is a tiny magnet whose orientation, measured along any axis, is only ever &quot;up&quot; or &quot;down&quot;. Spin is a perfect two-level quantum system, the original qubit, and chains of Stern–Gerlach magnets show every rule of quantum measurement in action.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:41%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a class="current" data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="spin">
+<div class="crumb"><a href="index.html#quantum" style="color:inherit;text-decoration:none">Part III · Quantum Mechanics</a> <span class="lnum">Lesson 12 of 29</span></div>
+<h1>Spin and Stern–Gerlach: The Simplest Quantum System</h1>
+<p class="lede">An electron is a tiny magnet whose orientation, measured along any axis, is only ever "up" or "down". Spin is a perfect two-level quantum system, the original qubit, and chains of Stern–Gerlach magnets show every rule of quantum measurement in action.</p>
+<div class="meta">About 6 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Describe the Stern–Gerlach experiment and why its result is surprising</li><li>Predict the outcomes of sequential spin measurements along different axes</li><li>Write spin states along x, y and z in the z basis</li><li>Connect spin measurements to the Pauli matrices</li><li>Write the spin state pointing in an arbitrary direction</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#silver-atoms-in-a-magnetic-field">Silver atoms in a magnetic field</a></li><li><a href="#measurements-in-sequence">Measurements in sequence</a></li><li><a href="#spin-as-a-vector-in-two-dimensions">Spin as a vector in two dimensions</a></li><li><a href="#the-pauli-matrices-are-spin">The Pauli matrices are spin</a></li><li><a href="#spin-along-any-direction">Spin along any direction</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="silver-atoms-in-a-magnetic-field">Silver atoms in a magnetic field</h2>
+<p>In 1922 Otto Stern and Walther Gerlach sent a beam of silver atoms through a magnet whose field was deliberately non-uniform, stronger near one pole than the other. A silver atom has one unpaired electron, so it behaves like a tiny magnet with moment μ. In a non-uniform field, a magnet feels a force that depends on its orientation: atoms whose moment points “up” along the field gradient are pushed up, those pointing “down” are pushed down, and those in between are pushed by intermediate amounts.</p>
+<p>The atoms leave a hot oven with their magnets pointing in random directions. Classically you would expect a continuous smear on the detector plate, from fully up to fully down. Instead Stern and Gerlach found <strong>two separate spots</strong>, one up and one down, and nothing in between.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 230" role="img" aria-label="Stern-Gerlach experiment">
+  <rect x="20" y="95" width="60" height="40" rx="5" class="fl"/><text x="50" y="120" class="c sm">oven</text>
+  <path d="M80 115 H220" class="ac"/>
+  <path d="M220 60 H360 L340 100 H240 Z" class="fl2"/><text x="290" y="80" class="c sm">N</text>
+  <path d="M220 170 H360 V150 Q 290 125 220 150 Z" class="fl"/><text x="290" y="162" class="c sm">S</text>
+  <path d="M220 115 Q 330 112 460 50" class="ac"/>
+  <path d="M220 115 Q 330 118 460 180" class="ac"/>
+  <rect x="460" y="20" width="10" height="190" class="fl2"/>
+  <ellipse cx="465" cy="50" rx="7" ry="10" class="acf"/><ellipse cx="465" cy="180" rx="7" ry="10" class="acf"/>
+  <text x="490" y="54" class="sm">spin up along z (+ħ/2)</text><text x="490" y="184" class="sm">spin down along z (−ħ/2)</text>
+  <path d="M520 95 V135" class="dash"/>
+  <text x="490" y="112" class="sm mu">classical expectation:</text><text x="490" y="128" class="sm mu">a continuous smear</text>
+  
+  <text x="290" y="215" class="c sm">non-uniform magnet (field gradient along z)</text>
+</svg>
+<figcaption><b>The Stern–Gerlach experiment.</b> Atoms with randomly oriented magnetic moments split into exactly two beams. The measured component of the magnetic moment along the field axis takes only two values.</figcaption>
+</figure>
+<p>The explanation, worked out by 1925, is that the electron has an intrinsic angular momentum called <strong>spin</strong>, and that its component along any chosen axis can take only two values, +ħ/2 or −ħ/2. We call these “spin up” and “spin down” along that axis. The electron is not literally a spinning ball (a sphere of the electron's size would have to rotate faster than light), but it carries angular momentum and a magnetic moment as if it were. Particles of this kind are called <strong>spin-½</strong>. Electrons, protons and neutrons are all spin-½, and so are the nuclei used as qubits in NMR experiments.</p>
+
+<h2 id="measurements-in-sequence">Measurements in sequence</h2>
+<p>The real power of the experiment appears when you chain Stern–Gerlach magnets, which we'll call SG-z, SG-x and so on by the axis of their field. Block one output beam of the first magnet and send the other into the next. Three experiments tell you almost everything:</p>
+<ol>
+<li><strong>SG-z, keep “up”, then SG-z again.</strong> All atoms come out “up”. A measurement repeated immediately gives the same answer. The first magnet really did prepare a definite state.</li>
+<li><strong>SG-z, keep “up”, then SG-x.</strong> Half come out +x and half −x. A state with definite z-spin has completely random x-spin.</li>
+<li><strong>SG-z, keep “up”; SG-x, keep “+x”; then SG-z again.</strong> Half come out up along z and half down. The x measurement has erased the z information: atoms that were all “z-up” are now random in z.</li>
+</ol>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 160" role="img" aria-label="Three sequential Stern-Gerlach measurements">
+  <rect x="20" y="60" width="70" height="40" rx="5" class="bls"/><text x="55" y="85" class="c">SG-z</text>
+  <path d="M90 70 H130" class="ac"/><text x="96" y="62" class="sm">↑z</text>
+  <path d="M90 92 H110" class="ac"/><path d="M110 85 V100" class="ln" stroke-width="3"/><text x="104" y="118" class="sm mu">blocked</text>
+  <rect x="140" y="50" width="70" height="40" rx="5" class="acs"/><text x="175" y="75" class="c">SG-x</text>
+  <path d="M210 60 H250" class="ac"/><text x="214" y="52" class="sm">+x: 50%</text>
+  <path d="M210 82 H230" class="ac"/><path d="M230 75 V90" class="ln" stroke-width="3"/><text x="212" y="106" class="sm mu">−x: 50%</text>
+  <rect x="260" y="40" width="70" height="40" rx="5" class="bls"/><text x="295" y="65" class="c">SG-z</text>
+  <path d="M330 50 H380" class="ac"/><text x="385" y="54" class="sm">↑z: 50% of these</text>
+  <path d="M330 72 H380" class="ac"/><text x="385" y="76" class="sm">↓z: 50% of these</text>
+  <text x="330" y="140" class="c sm">The ↓z atoms reappear even though every atom entering SG-x was ↑z.</text>
+</svg>
+<figcaption><b>Measuring x scrambles z.</b> This is the three-polarizer experiment of lesson 4 in another guise. An intermediate measurement along a different axis re-prepares the state.</figcaption>
+</figure>
+<p>Experiment 3 is the decisive one. If each atom had definite values of both z-spin and x-spin, the atoms entering the last magnet would all still be z-up and would all exit up. They don't. The spin simply does not have a definite x-value and a definite z-value at the same time. Measuring one disturbs the other: these are <em>incompatible</em> observables.</p>
+
+<h2 id="spin-as-a-vector-in-two-dimensions">Spin as a vector in two dimensions</h2>
+<p>Every observation fits if we describe the spin by a two-component state vector, using the z-basis states as the basis:</p>
+<div class="eq">|↑⟩ = |0⟩ = <span class="mat" style="--c:1"><span>1</span><span>0</span></span>,&nbsp;&nbsp;&nbsp; |↓⟩ = |1⟩ = <span class="mat" style="--c:1"><span>0</span><span>1</span></span>,&nbsp;&nbsp;&nbsp; |ψ⟩ = α|↑⟩ + β|↓⟩</div>
+<p>The spin states along x and y are superpositions of these:</p>
+<div class="eq">|+x⟩ = (|↑⟩ + |↓⟩)/√2,&nbsp;&nbsp; |−x⟩ = (|↑⟩ − |↓⟩)/√2,&nbsp;&nbsp;&nbsp; |+y⟩ = (|↑⟩ + i|↓⟩)/√2,&nbsp;&nbsp; |−y⟩ = (|↑⟩ − i|↓⟩)/√2</div>
+<p>Check the experiments with the Born rule. For experiment 2: |⟨+x|↑⟩|² = |1/√2|² = ½. For experiment 3: the state after the SG-x is |+x⟩, and |⟨↑|+x⟩|² = ½. Everything matches. These are the states |+⟩ and |−⟩ from Part II, and the circular-polarization-like states (1, ±i)/√2. Spin, polarization and the qubit share the same mathematics.</p>
+
+<h2 id="the-pauli-matrices-are-spin">The Pauli matrices are spin</h2>
+<p>The observable “spin along z” must have eigenvalues ±ħ/2 with eigenvectors |↑⟩ and |↓⟩. Similarly for x and y. The matrices that do this are the Pauli matrices of lesson 8, scaled:</p>
+<div class="eq">S<sub>x</sub> = (ħ/2) X,&nbsp;&nbsp;&nbsp; S<sub>y</sub> = (ħ/2) Y,&nbsp;&nbsp;&nbsp; S<sub>z</sub> = (ħ/2) Z<span class="note">X, Y, Z have eigenvalues ±1, with eigenvectors |±x⟩, |±y⟩, |↑⟩/|↓⟩ respectively</span></div>
+<p>The Pauli matrices don't commute (XZ = −ZX, lesson 8), and that is exactly the mathematical statement that x-spin and z-spin can't both be definite. In quantum computing, “measure Z” means measure in the |0⟩/|1⟩ basis, and “measure X” means measure in the |+⟩/|−⟩ basis. The names come straight from spin.</p>
+
+<h2 id="spin-along-any-direction">Spin along any direction</h2>
+<p>A Stern–Gerlach magnet can be pointed in any direction, given by a polar angle θ from the z axis and an azimuthal angle φ around it. Whichever way it points, it gives two outcomes. The state that is certainly “up” along that direction is</p>
+<div class="eq">|n⟩ = cos(θ/2) |↑⟩ + e<sup>iφ</sup> sin(θ/2) |↓⟩<span class="note">θ = angle from the z axis (0 to π), φ = angle around the z axis from x (0 to 2π)</span></div>
+<p>Check: θ = 0 gives |↑⟩; θ = π gives e<sup>iφ</sup>|↓⟩, which is |↓⟩ up to a global phase; θ = π/2, φ = 0 gives |+x⟩; θ = π/2, φ = π/2 gives |+y⟩. In fact <em>every</em> normalised two-component state is, up to a global phase, of this form. Every possible spin state is “up along some direction”. This gives a beautiful picture of a qubit as an arrow pointing to a spot on a sphere, called the Bloch sphere, which is the subject of lesson 18.</p>
+<p>Notice the <strong>half angles</strong>. Spin up and spin down along z point in opposite directions in space (θ = 0 and θ = π), yet their state vectors are orthogonal, at 90° in the state space. Angles in physical space are doubled relative to angles in state space. One curious consequence: rotating a spin-½ particle through 360° multiplies its state by −1. A full 720° is needed to return exactly to the start. This sign is a global phase for a single particle, but it has been observed in neutron interference experiments, where one path's neutrons are rotated and the other path's are not.</p>
+<div class="key"><strong>Key idea</strong><p>Spin-½ is a perfect qubit: two basis states, any superposition is “up” along some direction, and measuring along a direction gives up with probability cos²(Δ/2), where Δ is the angle between the spin direction and the magnet. Nature built qubits long before we did.</p></div>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>A spin is prepared up along z, then measured along an axis tilted 60° from z. What is the probability of “up” along the new axis?</summary><div><p>P = cos²(60°/2) = cos²30° = ¾. (Using the formula above with θ = 60°: |⟨n|↑⟩|² = cos²(θ/2).)</p></div></details>
+<details class="ex"><summary>Verify that |+y⟩ = (|↑⟩ + i|↓⟩)/√2 is an eigenvector of Y with eigenvalue +1.</summary><div><p>Y(1, i)/√2 = (−i·i, i·1)/√2 = (1, i)/√2. Yes, eigenvalue +1.</p></div></details>
+<details class="ex"><summary>In experiment 3, what fraction of the atoms that left the first magnet (as z-up) end up z-down at the end?</summary><div><p>½ survive SG-x in the +x beam, then ½ of those come out z-down: ¼ of the original z-up atoms.</p></div></details>
+<details class="ex"><summary>Spins are prepared “up” along x. Along which axis would a measurement give a certain result, and along which axes would it be 50/50?</summary><div><p>Along x, certainly up. Along z and along y, 50/50: |⟨↑|+x⟩|² = ½ and |⟨+y|+x⟩|² = |(1 + (−i)(1))/2|² = |1 − i|²/4 = ½. Any axis perpendicular to x gives 50/50.</p></div></details>
+<details class="ex"><summary>Write the state for spin up along the direction θ = 90°, φ = 45° (halfway between x and y in the equatorial plane).</summary><div><p>cos 45°|↑⟩ + e<sup>iπ/4</sup> sin 45°|↓⟩ = (|↑⟩ + e<sup>iπ/4</sup>|↓⟩)/√2. In quantum-computing language, this is T|+⟩: the T gate rotates the state by 45° around the z axis.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 12 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="schrodinger.html"><small>← Lesson 11</small>The Schrödinger Equation</a><a class="next" href="postulates.html"><small>Lesson 13 →</small>The Rules of Quantum Mechanics</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

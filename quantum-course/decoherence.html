@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17. Decoherence and Mixed States — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="Real qubits are never perfectly isolated. Every stray interaction leaks information into the environment, and, exactly as with which-path detectors, the leaked information destroys interference. Density matrices describe this; T₁ and T₂ times measure it; and it is the central engineering problem of quantum computing.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:59%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a class="current" data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="decoherence">
+<div class="crumb"><a href="index.html#quantum" style="color:inherit;text-decoration:none">Part III · Quantum Mechanics</a> <span class="lnum">Lesson 17 of 29</span></div>
+<h1>Decoherence and Mixed States</h1>
+<p class="lede">Real qubits are never perfectly isolated. Every stray interaction leaks information into the environment, and, exactly as with which-path detectors, the leaked information destroys interference. Density matrices describe this; T₁ and T₂ times measure it; and it is the central engineering problem of quantum computing.</p>
+<div class="meta">About 6 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Write density matrices for pure states and for classical mixtures</li><li>Explain the meaning of diagonal entries (populations) and off-diagonal entries (coherences)</li><li>Show that one half of a Bell pair is described by the maximally mixed state</li><li>Explain decoherence as entanglement with the environment</li><li>Define T₁ and T₂ and use them to estimate how many gates a qubit can perform</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#two-kinds-of-uncertainty">Two kinds of uncertainty</a></li><li><a href="#the-density-matrix">The density matrix</a></li><li><a href="#half-of-an-entangled-pair-is-mixed">Half of an entangled pair is mixed</a></li><li><a href="#decoherence-the-environment-is-watching">Decoherence: the environment is watching</a></li><li><a href="#t-and-t">T₁ and T₂</a></li><li><a href="#the-bloch-picture-of-noise">The Bloch picture of noise</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="two-kinds-of-uncertainty">Two kinds of uncertainty</h2>
+<p>Lesson 10 showed that |+⟩ = (|0⟩ + |1⟩)/√2, a superposition, is not the same as a qubit that is “|0⟩ or |1⟩ with probability ½ each”, a classical mixture. Both give 50/50 in the Z basis, but after a Hadamard the first gives 0 every time and the second remains 50/50. We need a description that handles both kinds of uncertainty, quantum and classical, in one framework. That is the <strong>density matrix</strong>.</p>
+
+<h2 id="the-density-matrix">The density matrix</h2>
+<p>For a pure state |ψ⟩, the density matrix is the outer product ρ = |ψ⟩⟨ψ| (lesson 8). If a system is in state |ψ<sub>i</sub>⟩ with classical probability p<sub>i</sub>, its density matrix is the weighted average</p>
+<div class="eq">ρ = Σ<sub>i</sub> p<sub>i</sub> |ψ<sub>i</sub>⟩⟨ψ<sub>i</sub>|<span class="note">p<sub>i</sub> = ordinary probabilities from ignorance (e.g. a noisy preparation). They add; they never interfere</span></div>
+<p>Compare our two examples:</p>
+<div class="eq">|+⟩⟨+| = ½<span class="mat" style="--c:2"><span>1</span><span>1</span><span>1</span><span>1</span></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; versus &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;½|0⟩⟨0| + ½|1⟩⟨1| = ½<span class="mat" style="--c:2"><span>1</span><span>0</span><span>0</span><span>1</span></span> = I/2</div>
+<ul>
+<li>The <strong>diagonal</strong> entries are the probabilities of 0 and 1, called <em>populations</em>. They are the same for both.</li>
+<li>The <strong>off-diagonal</strong> entries, called <em>coherences</em>, hold the relative phase information. The superposition has them; the mixture doesn't. They are what a Hadamard turns into a difference in outcome probabilities.</li>
+</ul>
+<p>The rules of quantum mechanics carry over: the probability of outcome k is the diagonal entry ⟨k|ρ|k⟩; a gate U transforms ρ → UρU†; and the expectation value of an observable A is the trace (sum of diagonal entries) of ρA. A useful test: a state is pure if and only if Tr(ρ²) = 1. For I/2, Tr(ρ²) = ½, the smallest possible for a qubit: it is the <strong>maximally mixed state</strong>, a perfectly random qubit.</p>
+
+<h2 id="half-of-an-entangled-pair-is-mixed">Half of an entangled pair is mixed</h2>
+<p>Density matrices also describe a part of a larger system. Take the Bell state |Φ⁺⟩ = (|00⟩ + |11⟩)/√2 and ask: what is the state of qubit 0 alone, as seen by someone who can't access qubit 1? Lesson 16 showed that every measurement on qubit 0 gives 50/50, whatever basis. The only density matrix with that property is I/2. Formally, one “traces out” qubit 1 (computes the <em>reduced density matrix</em>), and the result is I/2.</p>
+<p>This is remarkable. The pair is in a definite pure state, but each half is maximally random. All of the information is in the correlations; none is in the parts. And it is the key to understanding decoherence.</p>
+
+<h2 id="decoherence-the-environment-is-watching">Decoherence: the environment is watching</h2>
+<p>Recall the which-path rule from lesson 9: if any record exists of which alternative happened, interference vanishes. Now imagine a qubit in state α|0⟩ + β|1⟩ interacting with something in its environment, say a stray electromagnetic mode, a defect in a material, or a nuclear spin, whose state ends up slightly different depending on whether the qubit is |0⟩ or |1⟩:</p>
+<div class="eq">(α|0⟩ + β|1⟩)|E⟩ &nbsp;→&nbsp; α|0⟩|E₀⟩ + β|1⟩|E₁⟩</div>
+<p>The qubit has become entangled with its environment. If the environment states |E₀⟩ and |E₁⟩ are perfectly distinguishable (orthogonal), the environment has a complete which-path record, and, exactly like half of a Bell pair, the qubit alone is described by a mixture:</p>
+<div class="eq">ρ = <span class="mat" style="--c:2"><span>|α|²</span><span>αβ*⟨E₁|E₀⟩</span><span>α*β⟨E₀|E₁⟩</span><span>|β|²</span></span>&nbsp;&nbsp; → &nbsp;&nbsp;<span class="mat" style="--c:2"><span>|α|²</span><span>0</span><span>0</span><span>|β|²</span></span>&nbsp;&nbsp; as&nbsp; ⟨E₀|E₁⟩ → 0<span class="note">Populations are untouched; coherences are multiplied by the overlap of the environment states</span></div>
+<p>Nobody needs to look at the environment. Nothing even needs to be “measured” in the everyday sense. The mere existence of the record turns a superposition into what looks, from the qubit's point of view, like a classical coin. This process is <strong>decoherence</strong>. In practice it happens gradually, as countless tiny interactions accumulate, and the coherences decay smoothly towards zero.</p>
+<div class="key"><strong>Key idea</strong><p>Decoherence is unwanted entanglement with the environment. It erases the phase relationships that quantum algorithms rely on, turning quantum superpositions into classical randomness. It is also why the everyday world looks classical: large objects are constantly and irreversibly recorded by light, air molecules and everything else around them.</p></div>
+
+<h2 id="t-and-t">T₁ and T₂</h2>
+<p>Engineers summarise a qubit's decoherence with two times.</p>
+<ul>
+<li><strong>T₁, energy relaxation:</strong> an excited qubit |1⟩ spontaneously decays to |0⟩, giving its energy to the environment. The population of |1⟩ decays as e<sup>−t/T₁</sup>. Measured by preparing |1⟩, waiting, and measuring.</li>
+<li><strong>T₂, dephasing:</strong> the coherences decay as e<sup>−t/T₂</sup>, because random fluctuations in the qubit's frequency scramble its relative phase, and because relaxation destroys phase information too. Measured by preparing |+⟩, waiting, and applying H (a Ramsey experiment, the Mach–Zehnder of lesson 9 with a delay in the middle). Always T₂ ≤ 2T₁.</li>
+</ul>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 240" role="img" aria-label="T1 decay of population and T2 decay of coherence">
+  <path d="M60 190 H320" class="ln"/><path d="M60 190 V30" class="ln"/>
+  <text x="190" y="225" class="c sm">time</text><text x="66" y="40" class="sm">P(1)</text>
+  <path d="M60 40 C 110 110, 170 160, 320 185" class="ac"/>
+  <text x="190" y="20" class="c sm">T₁: prepare |1⟩, wait, measure</text>
+  <path d="M120 190 V185" class="ln"/><text x="120" y="206" class="c sm">T₁</text>
+  <path d="M390 115 H640" class="ln"/><path d="M390 190 V30" class="ln"/>
+  <text x="515" y="225" class="c sm">delay</text><text x="396" y="40" class="sm">P(0) after H</text>
+  <path d="M390 40 C 400 40, 405 190, 415 190 C 425 190, 428 52, 438 52 C 448 52, 451 178, 461 178 C 471 178, 474 70, 484 70 C 494 70, 497 160, 507 160 C 517 160, 520 86, 530 86 C 540 86, 543 144, 553 144 C 563 144, 566 100, 576 100 C 586 100, 589 130, 599 130 C 609 130, 612 108, 622 112 L 640 115" class="bl"/>
+  <path d="M390 40 C 470 90, 540 105, 640 112" class="dash"/><path d="M390 190 C 470 140, 540 125, 640 118" class="dash"/>
+  <text x="515" y="20" class="c sm">T₂: prepare |+⟩, wait, H, measure</text>
+  <text x="600" y="70" class="sm mu e">envelope ∝ e<tspan baseline-shift="super" font-size="9">−t/T₂</tspan></text>
+</svg>
+<figcaption><b>The two decoherence times.</b> Left: an excited qubit decays to |0⟩. Right: a Ramsey experiment shows fringes (from slight detuning) whose contrast fades as the coherence decays, approaching 50/50, the maximally mixed state.</figcaption>
+</figure>
+
+<table class="nums">
+<tr><th>Platform</th><th>Typical T₂ (2020s)</th><th>Two-qubit gate time</th><th>Gates per coherence time</th></tr>
+<tr><td>Superconducting (transmon)</td><td>100–300 µs</td><td>~100–500 ns</td><td>~10³</td></tr>
+<tr><td>Trapped ions</td><td>~1 s or more</td><td>~10–200 µs</td><td>~10⁴</td></tr>
+<tr><td>Neutral atoms</td><td>~1 s</td><td>~0.2–1 µs</td><td>~10⁵–10⁶</td></tr>
+</table>
+<p>The ratio of coherence time to gate time limits how deep a circuit can be before noise wins. In practice, gate errors (from imperfect control) matter as much as idle decoherence: with two-qubit gate errors around 0.1–1%, a circuit with a few thousand such gates has very little chance of running error-free. That is why today's devices are called NISQ (Noisy Intermediate-Scale Quantum) machines, and why lesson 25's error correction is the field's central goal.</p>
+
+<h2 id="the-bloch-picture-of-noise">The Bloch picture of noise</h2>
+<p>Lesson 18 will draw a pure qubit state as a point on the surface of a sphere. Mixed states are points <em>inside</em> it. Dephasing shrinks the state towards the vertical axis (coherences vanish); relaxation pulls it towards the north pole |0⟩. The maximally mixed state I/2 is the centre of the sphere. A noisy computation is one where the state slowly sinks into the ball.</p>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Write the density matrix of |−⟩ and of |1⟩. Which has coherences?</summary><div><p>|−⟩⟨−| = ½<span class="mat" style="--c:2"><span>1</span><span>−1</span><span>−1</span><span>1</span></span>: coherences of −½. |1⟩⟨1| = <span class="mat" style="--c:2"><span>0</span><span>0</span><span>0</span><span>1</span></span>: none. |1⟩ is pure but has no coherences in the Z basis because it is a Z eigenstate. Coherence is basis-dependent.</p></div></details>
+<details class="ex"><summary>Show that an equal mixture of |+⟩ and |−⟩ has the same density matrix as an equal mixture of |0⟩ and |1⟩. Why does this mean entanglement can't signal?</summary><div><p>½|+⟩⟨+| + ½|−⟩⟨−| = ¼<span class="mat" style="--c:2"><span>2</span><span>0</span><span>0</span><span>2</span></span> = I/2, the same as ½|0⟩⟨0| + ½|1⟩⟨1|. All predictions follow from ρ, so the two preparations are physically indistinguishable. When Alice measures her half of a Bell pair in the Z or X basis, Bob's qubit becomes one of these two mixtures, which he can't tell apart (lesson 16).</p></div></details>
+<details class="ex"><summary>Compute Tr(ρ²) for ρ = <span class="mat" style="--c:2"><span>0.9</span><span>0</span><span>0</span><span>0.1</span></span>. Is it pure?</summary><div><p>ρ² = diag(0.81, 0.01), trace 0.82 &lt; 1: mixed (mostly |0⟩, with some classical uncertainty).</p></div></details>
+<details class="ex"><summary>A qubit has T₂ = 100 µs. After a 20 µs idle period, by what factor have its coherences shrunk? If its two-qubit gates take 300 ns, how many gate times fit in T₂?</summary><div><p>e<sup>−20/100</sup> = e<sup>−0.2</sup> ≈ 0.82, an 18% loss of contrast. 100 µs / 0.3 µs ≈ 330 gate times, which is why circuits on such hardware must be short.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 17 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="bell.html"><small>← Lesson 16</small>Bell's Theorem, No-Cloning and the Limits of Entanglement</a><a class="next" href="qubits-bloch.html"><small>Lesson 18 →</small>Qubits and the Bloch Sphere</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

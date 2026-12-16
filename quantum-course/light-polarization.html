@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. Light and Polarization — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="Light&#x27;s polarization is a two-component arrow, and polarizers measure it by projection. Bases, projections, the cos² rule and the role of relative phase all appear here in classical form; a qubit turns out to be the same mathematics with a twist.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:14%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a class="current" data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="light-polarization">
+<div class="crumb"><a href="index.html#classical" style="color:inherit;text-decoration:none">Part I · Classical Refresher</a> <span class="lnum">Lesson 4 of 29</span></div>
+<h1>Light and Polarization</h1>
+<p class="lede">Light's polarization is a two-component arrow, and polarizers measure it by projection. Bases, projections, the cos² rule and the role of relative phase all appear here in classical form; a qubit turns out to be the same mathematics with a twist.</p>
+<div class="meta">About 7 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Describe light as an electromagnetic wave with a polarization direction</li><li>Apply Malus's law to chains of polarizers</li><li>Write a polarization in a horizontal/vertical or diagonal basis</li><li>Explain why circular polarization needs a relative phase between components</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#light-is-an-electromagnetic-wave">Light is an electromagnetic wave</a></li><li><a href="#polarization-is-a-two-component-arrow">Polarization is a two-component arrow</a></li><li><a href="#polarizers-project">Polarizers project</a></li><li><a href="#the-three-polarizer-surprise">The three-polarizer surprise</a></li><li><a href="#bases-there-is-more-than-one-way-to-describe-an-arrow">Bases: there is more than one way to describe an arrow</a></li><li><a href="#circular-polarization-and-relative-phase">Circular polarization and relative phase</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="light-is-an-electromagnetic-wave">Light is an electromagnetic wave</h2>
+<p>In the 1860s James Clerk Maxwell showed that changing electric fields create magnetic fields and vice versa, and that together they can travel through empty space as a self-sustaining wave at speed c = 1/√(μ₀ε₀) ≈ 3.00 × 10⁸ m/s. That speed was already known: it is the speed of light. Light is an electromagnetic wave.</p>
+<p>In a light wave travelling along z, the electric field <b>E</b> oscillates at right angles to the direction of travel, in the x–y plane, and the magnetic field oscillates at right angles to both. The intensity is proportional to the square of the field amplitude, I ∝ E₀², exactly as for any wave (lesson 3). Visible light has wavelengths from about 400 nm (violet) to 700 nm (red), so frequencies around 5 × 10¹⁴ Hz.</p>
+
+<h2 id="polarization-is-a-two-component-arrow">Polarization is a two-component arrow</h2>
+<p>The direction in which the electric field oscillates is called the <strong>polarization</strong>. Because E always lies in the x–y plane, any polarization can be described by just two numbers: how much of the oscillation is along x (horizontal, H) and how much along y (vertical, V). For light linearly polarized at angle θ to the horizontal, with amplitude E₀,</p>
+<div class="eq">E = E₀ (cos θ <b>x̂</b> + sin θ <b>ŷ</b>) cos(kz − ωt)<span class="note">x̂, ŷ = unit vectors. The polarization is the arrow (cos θ, sin θ), a unit vector in a two-dimensional space</span></div>
+<p>The pair (cos θ, sin θ) is a unit vector, a direction in a two-dimensional space. Horizontal light is (1, 0); vertical light is (0, 1); light at 45° is (1/√2, 1/√2). Everything about the polarization lives in this two-dimensional arrow, which is why polarization is the best classical picture of a qubit.</p>
+
+<h2 id="polarizers-project">Polarizers project</h2>
+<p>A polarizing filter has a transmission axis. It lets through the component of the electric field along that axis and absorbs the component perpendicular to it. The light that comes out is polarized along the axis, with amplitude reduced by the projection cos θ, where θ is the angle between the incoming polarization and the axis. Since intensity goes as amplitude squared:</p>
+<div class="eq">I<sub>out</sub> = I<sub>in</sub> cos² θ<span class="note">Malus's law (1809). θ = angle between the light's polarization and the polarizer's axis</span></div>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 260" role="img" aria-label="Projection of a polarization vector onto a polarizer axis">
+  <defs><marker id="m4a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="blf"/></marker>
+  <marker id="m4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="acf"/></marker></defs>
+  <path d="M60 200 L300 200" class="dash"/>
+  <text x="300" y="218" class="sm e mu">polarizer axis</text>
+  <path d="M80 200 L209.9 125" class="bl" marker-end="url(#m4a)"/>
+  <text x="150" y="140" class="sm b">E (amplitude E₀)</text>
+  <path d="M209.9 125 V200" class="dash"/>
+  <path d="M80 200 L209.9 200" class="ac" marker-end="url(#m4b)"/>
+  <text x="140" y="232" class="sm a">E₀ cos θ passes</text>
+  <path d="M125 200 A 45 45 0 0 0 119 177.5" class="thin"/><text x="130" y="192" class="sm">θ</text>
+  <rect x="390" y="60" width="16" height="150" class="fl2"/><path d="M398 70 V200" class="ln"/>
+  <rect x="510" y="60" width="16" height="150" class="fl2"/><path d="M460 135 H600" class="thin"/>
+  <path d="M340 135 H388" class="ac"/>
+  <path d="M408 135 H508" class="ac"/>
+  <text x="398" y="50" class="c sm">V</text><text x="518" y="50" class="c sm">H</text>
+  <text x="560" y="128" class="c sm a">0</text>
+  <text x="460" y="240" class="c sm">crossed polarizers: nothing gets through</text>
+</svg>
+<figcaption><b>Left: a polarizer keeps only the projection of E onto its axis.</b> The transmitted intensity is E₀² cos²θ. <b>Right:</b> after a vertical polarizer the light is purely vertical, so a horizontal polarizer (θ = 90°) blocks it completely.</figcaption>
+</figure>
+
+<h2 id="the-three-polarizer-surprise">The three-polarizer surprise</h2>
+<p>Here is a classic demonstration, and you can do it with three pairs of sunglasses or polarizing camera filters. Put a vertical polarizer and a horizontal polarizer in a line: no light comes through, because the horizontal filter blocks all the vertical light. Now slide a third polarizer, at 45°, <em>between</em> them. Light reappears.</p>
+<p>Adding a filter, which can only remove light, has increased the light getting through. Malus's law explains it. After the vertical filter the light is vertical. The 45° filter passes cos² 45° = ½ of it, and the light leaving it is polarized at 45°, which now has a horizontal component. The horizontal filter passes cos² 45° = ½ of that. Overall ½ × ½ = ¼ of the light leaving the first filter makes it through.</p>
+<div class="key"><strong>Key idea</strong><p>A polarizer doesn't just filter: it <em>re-prepares</em> the light. Whatever comes out is polarized along the filter's axis, with no memory of what went in. In quantum mechanics, measurement behaves exactly like this.</p></div>
+
+<h2 id="bases-there-is-more-than-one-way-to-describe-an-arrow">Bases: there is more than one way to describe an arrow</h2>
+<p>We wrote polarization in terms of horizontal and vertical components, but nothing is special about those directions. We could equally use the diagonal directions D (at +45°) and A (antidiagonal, at −45°). In H/V components,</p>
+<div class="eq">D = (H + V)/√2,&nbsp;&nbsp;&nbsp;&nbsp; A = (H − V)/√2<span class="note">and conversely H = (D + A)/√2, V = (D − A)/√2</span></div>
+<p>Any polarization can be written as a combination of H and V, or equally as a combination of D and A. A pair of perpendicular directions used this way is called a <strong>basis</strong>. Horizontally polarized light is “pure H” in the H/V basis but is an equal mixture of D and A in the diagonal basis. Neither description is more correct; they are the same arrow described from two different viewpoints.</p>
+<p>That is precisely the situation of a qubit. The qubit state |0⟩ will play the role of H, |1⟩ of V, and the states |+⟩ = (|0⟩ + |1⟩)/√2 and |−⟩ = (|0⟩ − |1⟩)/√2 of D and A. Notice that D and A differ only in the <em>sign</em> of one component. That sign is invisible to an H/V polarizer (both give 50/50) but decisive to a diagonal one.</p>
+
+<h2 id="circular-polarization-and-relative-phase">Circular polarization and relative phase</h2>
+<p>So far the x and y components have oscillated in step. What if they are a quarter-cycle apart?</p>
+<div class="eq">E<sub>x</sub> = E₀ cos(ωt),&nbsp;&nbsp;&nbsp; E<sub>y</sub> = E₀ cos(ωt − 90°) = E₀ sin(ωt)</div>
+<p>Then the tip of the field vector traces a circle: the light is <strong>circularly polarized</strong>. With the opposite relative phase, +90° instead of −90°, it circles the other way. Other relative phases give ellipses.</p>
+<p>This shows that two real numbers, the sizes of the x and y components, are not enough to describe polarization. We also need the <strong>relative phase</strong> between them. The natural way to hold a size and a phase together is a complex number (the phasors of lesson 3). So in general a polarization is a pair of <em>complex</em> numbers, the Jones vector, and circular polarization is written (1, i)/√2, where i encodes the 90° phase lag. A wave plate, a slab of birefringent crystal that delays one component relative to the other, changes this phase and can turn linear polarization into circular and back.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 200" role="img" aria-label="Linear, diagonal and circular polarization patterns">
+  <g transform="translate(110 100)"><path d="M-60 0 H60 M0 -60 V60" class="thin"/><path d="M-50 0 H50" class="ac"/><text y="85" class="c sm">H: (1, 0)</text></g>
+  <g transform="translate(260 100)"><path d="M-60 0 H60 M0 -60 V60" class="thin"/><path d="M-35 35 L35 -35" class="ac"/><text y="85" class="c sm">D: (1, 1)/√2</text></g>
+  <g transform="translate(410 100)"><path d="M-60 0 H60 M0 -60 V60" class="thin"/><path d="M-35 -35 L35 35" class="ac"/><text y="85" class="c sm">A: (1, −1)/√2</text></g>
+  <g transform="translate(560 100)"><path d="M-60 0 H60 M0 -60 V60" class="thin"/><circle r="40" class="ac"/><path d="M36 -18 L40 -2 L48 -14" class="ac"/><text y="85" class="c sm">circular: (1, i)/√2</text></g>
+</svg>
+<figcaption><b>Four polarizations, each a two-component vector.</b> D and A differ only by the sign of the vertical component. Circular light needs a complex component: i means “a quarter-cycle behind”.</figcaption>
+</figure>
+
+<div class="aside"><strong>Where this is going</strong><p>Everything in this lesson is classical, and the analogy with a qubit is close: a two-component complex vector of unit length, bases, projections and cos² rules. What classical optics cannot explain is what happens when the light is so dim that it arrives as single, indivisible photons. A photon cannot be partly absorbed: a single photon either passes a 45° polarizer or it doesn't. Malus's ½ must then become a probability. That step, from intensities to probabilities, is the subject of lesson 5 and, in full, lesson 10.</p></div>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Unpolarized light of intensity I₀ passes through a vertical polarizer and then one at 30° to the vertical. What intensity emerges?</summary><div><p>A polarizer passes half of unpolarized light (the average of cos²θ over all angles is ½), so I₀/2 leaves the first. The second passes cos² 30° = ¾ of that. Result: 3I₀/8.</p></div></details>
+<details class="ex"><summary>Instead of one 45° filter between crossed polarizers, use two, at 30° and 60°. What fraction of the light leaving the first filter now gets through?</summary><div><p>Each step rotates by 30° and passes cos² 30° = ¾. There are three steps (0°→30°→60°→90°), so (¾)³ ≈ 0.42, more than the ¼ achieved with one intermediate filter. With N filters in tiny steps, (cos²(90°/N))ᴺ → 1: you can rotate polarization almost losslessly. The quantum version of this is the quantum Zeno effect.</p></div></details>
+<details class="ex"><summary>Write vertical polarization V in the diagonal (D, A) basis. What fraction of vertical light passes a D polarizer? An A polarizer?</summary><div><p>V = (D − A)/√2. The component along D is 1/√2 and along A is −1/√2. Intensities are the squares: ½ through D and ½ through A. The minus sign does not affect these intensities, but it distinguishes V from H = (D + A)/√2.</p></div></details>
+<details class="ex"><summary>Light polarized as (1, i)/√2 hits a horizontal polarizer. What fraction gets through?</summary><div><p>The horizontal component is 1/√2, so the intensity fraction is |1/√2|² = ½. For the vertical one, the component is i/√2 and we need its size squared: |i/√2|² = ½. (For complex numbers, “size squared” means |z|², which lesson 6 defines. For i it equals 1.)</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 4 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="waves.html"><small>← Lesson 3</small>Waves, Superposition and Interference</a><a class="next" href="cracks.html"><small>Lesson 5 →</small>Where Classical Physics Breaks</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

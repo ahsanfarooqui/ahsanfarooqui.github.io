@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20. Multi-Qubit Gates and Circuits — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="Controlled gates let one qubit&#x27;s state steer another&#x27;s, creating entanglement. With CNOT plus single-qubit gates you can build any quantum computation; with the Toffoli gate you can embed any classical computation. This lesson covers the multi-qubit toolkit and the &quot;oracle&quot; construction that every quantum algorithm uses.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/qsim.js" defer></script>
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:69%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a class="current" data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="multi-qubit-gates">
+<div class="crumb"><a href="index.html#computing" style="color:inherit;text-decoration:none">Part IV · Quantum Computing</a> <span class="lnum">Lesson 20 of 29</span></div>
+<h1>Multi-Qubit Gates and Circuits</h1>
+<p class="lede">Controlled gates let one qubit's state steer another's, creating entanglement. With CNOT plus single-qubit gates you can build any quantum computation; with the Toffoli gate you can embed any classical computation. This lesson covers the multi-qubit toolkit and the "oracle" construction that every quantum algorithm uses.</p>
+<div class="meta">About 6 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Write the action and matrix of CNOT, CZ, SWAP and Toffoli</li><li>Build Bell and GHZ states from</li><li>00…0⟩</li><li>Explain why CZ is symmetric and why CNOT's control and target swap in the X basis</li><li>Explain universality: which gate sets can build any unitary</li><li>Construct the reversible oracle U_f</li><li>x⟩</li><li>y⟩ =</li><li>x⟩</li><li>y ⊕ f(x)⟩ for a classical function f</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#controlled-gates">Controlled gates</a></li><li><a href="#entangling-circuits">Entangling circuits</a></li><li><a href="#a-surprise-cnot-runs-backwards-in-the-x-basis">A surprise: CNOT runs backwards in the X basis</a></li><li><a href="#classical-logic-inside-a-quantum-computer">Classical logic inside a quantum computer</a></li><li><a href="#universality">Universality</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="controlled-gates">Controlled gates</h2>
+<p>A <strong>controlled-U</strong> gate applies U to a target qubit if and only if a control qubit is |1⟩. On basis states this is a simple “if”; applied to superpositions it acts on every branch at once and typically creates entanglement.</p>
+<p>The <strong>CNOT</strong> (CX) is controlled-X. With control q₀ and target q₁, writing states as |q₀q₁⟩:</p>
+<div class="eq">|00⟩ → |00⟩,&nbsp; |01⟩ → |01⟩,&nbsp; |10⟩ → |11⟩,&nbsp; |11⟩ → |10⟩&nbsp;&nbsp;&nbsp; i.e.&nbsp;&nbsp; |a, b⟩ → |a, b ⊕ a⟩<span class="note">⊕ is addition mod 2 (exclusive OR): 0⊕0 = 0, 0⊕1 = 1, 1⊕0 = 1, 1⊕1 = 0</span></div>
+<p>The <strong>CZ</strong> (controlled-Z) multiplies the amplitude of |11⟩ by −1 and leaves the other three alone:</p>
+<div class="eq">CZ = <span class="mat" style="--c:4"><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>−1</span></span></div>
+<p>CZ is <strong>symmetric</strong>: it only cares whether both qubits are 1, so there is no difference between control and target, and circuit diagrams draw it as two dots joined by a line. CZ and CNOT are interchangeable using Hadamards on the target, because HZH = X:</p>
+<div class="eq">CNOT = (I ⊗ H) · CZ · (I ⊗ H)</div>
+<p>The <strong>SWAP</strong> gate exchanges two qubits' states: |ab⟩ → |ba⟩. It can be built from three CNOTs alternating in direction. On hardware where qubits can only interact with their neighbours, compilers insert SWAPs to move quantum information around the chip, and those extra gates are a major source of error.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 200" role="img" aria-label="Circuit symbols for CNOT, CZ, SWAP and Toffoli">
+  <g transform="translate(40 0)">
+    <path d="M0 60 H100 M0 140 H100" class="ln"/><circle cx="50" cy="60" r="6" class="blf"/><path d="M50 60 V154" class="bl"/><circle cx="50" cy="140" r="14" class="bl"/><path d="M36 140 H64" class="bl"/>
+    <text x="50" y="185" class="c sm">CNOT (CX)</text><text x="-5" y="64" class="sm e">control</text><text x="-5" y="144" class="sm e">target</text>
+  </g>
+  <g transform="translate(220 0)">
+    <path d="M0 60 H100 M0 140 H100" class="ln"/><circle cx="50" cy="60" r="6" class="blf"/><circle cx="50" cy="140" r="6" class="blf"/><path d="M50 60 V140" class="bl"/>
+    <text x="50" y="185" class="c sm">CZ (symmetric)</text>
+  </g>
+  <g transform="translate(360 0)">
+    <path d="M0 60 H100 M0 140 H100" class="ln"/><path d="M42 52 L58 68 M58 52 L42 68 M42 132 L58 148 M58 132 L42 148" class="bl"/><path d="M50 60 V140" class="bl"/>
+    <text x="50" y="185" class="c sm">SWAP</text>
+  </g>
+  <g transform="translate(510 0)">
+    <path d="M0 40 H100 M0 90 H100 M0 140 H100" class="ln"/><circle cx="50" cy="40" r="6" class="blf"/><circle cx="50" cy="90" r="6" class="blf"/><path d="M50 40 V154" class="bl"/><circle cx="50" cy="140" r="14" class="bl"/><path d="M36 140 H64" class="bl"/>
+    <text x="50" y="185" class="c sm">Toffoli (CCX)</text>
+  </g>
+</svg>
+<figcaption><b>Standard multi-qubit gate symbols.</b> A filled dot is a control (“if this qubit is 1”); ⊕ is a NOT on the target.</figcaption>
+</figure>
+
+<h2 id="entangling-circuits">Entangling circuits</h2>
+<p>Lesson 15 built the Bell state |Φ⁺⟩ with H then CNOT. Extending the pattern with more CNOTs creates the n-qubit <strong>GHZ state</strong> (after Greenberger, Horne and Zeilinger):</p>
+<div class="eq">|GHZ⟩ = (|000⟩ + |111⟩)/√2<span class="note">H on q₀, then CNOT q₀→q₁, then CNOT q₁→q₂ (or q₀→q₂)</span></div>
+<div class="qsim" data-n="3" data-circuit="H 0; CX 0 1; CX 1 2" data-gates="H X Z S T CX CZ SWAP" data-title="Playground: a three-qubit GHZ state"></div>
+<p>Measuring gives 000 or 111, never anything else: all three qubits agree. GHZ states are used to benchmark hardware, since noise quickly lets the other six outcomes creep in. Try replacing the last CNOT with a CZ and see what changes (and what doesn't) in the amplitude column.</p>
+
+<h2 id="a-surprise-cnot-runs-backwards-in-the-x-basis">A surprise: CNOT runs backwards in the X basis</h2>
+<p>CNOT looks one-directional: information flows from control to target. Now sandwich it between Hadamards on both qubits. You get a CNOT with control and target <em>exchanged</em>:</p>
+<div class="eq">(H ⊗ H) · CNOT<sub>0→1</sub> · (H ⊗ H) = CNOT<sub>1→0</sub></div>
+<p>In the ± basis, the “target” is the one that controls. This is the simplest example of <strong>phase kickback</strong>: when the target is in an eigenstate of X (|+⟩ or |−⟩), the CNOT leaves the target alone and instead puts a phase onto the control. Lesson 22 builds the first quantum algorithms on this effect. The lesson for now: on a quantum computer, “which qubit is affected” depends on the basis you look in.</p>
+
+<h2 id="classical-logic-inside-a-quantum-computer">Classical logic inside a quantum computer</h2>
+<p>Quantum gates are unitary, so they are reversible, but ordinary logic gates like AND throw information away: from AND's output 0 you can't tell whether the inputs were 00, 01 or 10. The fix is to keep the inputs. The <strong>Toffoli</strong> gate (controlled-controlled-NOT) does</p>
+<div class="eq">|a, b, c⟩ → |a, b, c ⊕ (a AND b)⟩</div>
+<p>With c = 0 the third qubit receives a AND b, and the inputs are preserved. Toffoli gates (with NOTs) are universal for classical reversible computation, so <strong>any classical computation can be run on a quantum computer</strong>, with at most a modest overhead. Crucially, it can then run on superpositions of inputs.</p>
+<h3>The oracle construction</h3>
+<p>For any classical function f that maps n bits to one bit, the reversible construction gives a unitary called an <strong>oracle</strong> (or black box) for f:</p>
+<div class="eq">U<sub>f</sub> |x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩<span class="note">x = n-bit input register, y = one output qubit. U<sub>f</sub> is its own inverse</span></div>
+<p>Feed it a superposition of all inputs, and one application produces a state that involves f evaluated on every input:</p>
+<div class="eq">U<sub>f</sub> ( 1/√2ⁿ Σ<sub>x</sub> |x⟩ ) |0⟩ = 1/√2ⁿ Σ<sub>x</sub> |x⟩|f(x)⟩</div>
+<p>This is the famous “quantum parallelism”. But be careful with the hype: measuring this state gives you one random x and its f(x), no better than evaluating f once on a random input. The values are all “in there”, but you can't read them out. Useful algorithms add a further step: interference that makes a <em>global</em> property of f (one that depends on all the values together) show up in a measurement. That's what the next three lessons do.</p>
+
+<h2 id="universality">Universality</h2>
+<p>Which gates do you need to build any quantum computation? The key results:</p>
+<ul>
+<li><strong>CNOT plus all single-qubit gates</strong> can build any unitary on any number of qubits exactly.</li>
+<li><strong>{H, T, CNOT}</strong> (the “Clifford + T” set) can approximate any unitary to any accuracy. This is the standard set for fault-tolerant computing.</li>
+<li>Any entangling two-qubit gate (CZ, iSWAP, ECR and so on) can replace CNOT. Different hardware has different native gates; IBM's current processors use CZ or ECR, and the compiler converts CNOT into these with single-qubit gates.</li>
+</ul>
+<p>Universality doesn't mean efficiency. Most unitaries on n qubits need exponentially many gates. Quantum algorithms are valuable precisely when a useful transformation has a short circuit.</p>
+<div class="key"><strong>Key idea</strong><p>Controlled gates make one qubit's evolution depend on another's state; applied to superpositions they create entanglement. CNOT plus single-qubit rotations is universal. Any classical function can be built as a reversible oracle U<sub>f</sub>, but querying it on a superposition is only useful when interference extracts a global property.</p></div>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Apply CNOT (control q₀) to |+⟩|0⟩, |0⟩|+⟩, and |+⟩|+⟩. Which results are entangled?</summary><div><p>|+⟩|0⟩ = (|00⟩ + |10⟩)/√2 → (|00⟩ + |11⟩)/√2: entangled. |0⟩|+⟩: control is |0⟩, so nothing happens: product. |+⟩|+⟩ = ½(|00⟩ + |01⟩ + |10⟩ + |11⟩) → ½(|00⟩ + |01⟩ + |11⟩ + |10⟩), the same state: product. CNOT entangles only for suitable inputs.</p></div></details>
+<details class="ex"><summary>Apply CNOT (control q₀) to |+⟩|−⟩. What happens to each qubit?</summary><div><p>|+⟩|−⟩ = ½(|0⟩ + |1⟩)(|0⟩ − |1⟩). On the |1⟩ branch of the control, X acts on |−⟩, giving −|−⟩. Result: ½(|0⟩ − |1⟩)|−⟩ = |−⟩|−⟩. The target is unchanged; the control flipped from |+⟩ to |−⟩. That's phase kickback.</p></div></details>
+<details class="ex"><summary>Verify that three CNOTs (0→1, 1→0, 0→1) swap the states |10⟩ → |01⟩.</summary><div><p>|10⟩ → (CNOT 0→1) |11⟩ → (CNOT 1→0) |01⟩ → (CNOT 0→1, control is 0) |01⟩. ✓ Similarly |01⟩ → |01⟩ → |11⟩ → |10⟩.</p></div></details>
+<details class="ex"><summary>Write the truth table of U<sub>f</sub> for the one-bit function f(x) = NOT x, and give a circuit for it.</summary><div><p>U<sub>f</sub>|x, y⟩ = |x, y ⊕ (1 − x)⟩: |00⟩→|01⟩, |01⟩→|00⟩, |10⟩→|10⟩, |11⟩→|11⟩. Circuit: CNOT (control x, target y) followed by X on y. (CNOT adds x; the X adds 1; together y ⊕ x ⊕ 1 = y ⊕ NOT x.)</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 20 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="single-qubit-gates.html"><small>← Lesson 19</small>Single-Qubit Gates</a><a class="next" href="teleportation.html"><small>Lesson 21 →</small>Teleportation and Superdense Coding</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

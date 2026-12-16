@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6. Complex Numbers and Phase — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="Quantum amplitudes are complex numbers, and the reason is the phasor from lesson 3: a size and an angle bundled together. This lesson builds just enough complex arithmetic to handle every amplitude in the course.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:21%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a class="current" data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="complex-numbers">
+<div class="crumb"><a href="index.html#math" style="color:inherit;text-decoration:none">Part II · The Mathematical Toolkit</a> <span class="lnum">Lesson 6 of 29</span></div>
+<h1>Complex Numbers and Phase</h1>
+<p class="lede">Quantum amplitudes are complex numbers, and the reason is the phasor from lesson 3: a size and an angle bundled together. This lesson builds just enough complex arithmetic to handle every amplitude in the course.</p>
+<div class="meta">About 7 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Add, multiply and conjugate complex numbers</li><li>Convert between a + bi and polar form r e^(iθ)</li><li>Use Euler's formula and explain why multiplying by e^(iθ) is a rotation</li><li>Compute</li><li>z</li><li>² and explain why a global phase is unobservable</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#why-we-need-them">Why we need them</a></li><li><a href="#arithmetic">Arithmetic</a></li><li><a href="#polar-form-and-euler-s-formula">Polar form and Euler's formula</a></li><li><a href="#multiplication-is-rotation">Multiplication is rotation</a></li><li><a href="#adding-amplitudes-where-phase-matters">Adding amplitudes: where phase matters</a></li><li><a href="#global-phase-versus-relative-phase">Global phase versus relative phase</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="why-we-need-them">Why we need them</h2>
+<p>In lesson 3 we described a wave by an arrow: its length is the amplitude, its angle the phase, and waves add by adding arrows. In lesson 4 circular polarization needed one component to be “a quarter-cycle behind” the other. Complex numbers are the natural algebra of such arrows. They let us add, scale and rotate phasors with ordinary-looking arithmetic, and quantum mechanics is written in them from top to bottom.</p>
+<p>There is nothing mystical here. The imaginary unit i is defined by</p>
+<div class="eq">i² = −1</div>
+<p>and a <strong>complex number</strong> is z = a + bi, where a and b are ordinary real numbers called the real part and imaginary part. Geometrically, z is the point (a, b), or the arrow to it, in the <strong>complex plane</strong>: real part along the horizontal axis, imaginary part up the vertical one.</p>
+
+<h2 id="arithmetic">Arithmetic</h2>
+<p>Complex numbers obey all the usual rules of algebra, with i² replaced by −1 whenever it appears.</p>
+<ul>
+<li><strong>Adding</strong> adds real and imaginary parts separately, exactly like adding arrows tip to tail: (2 + 3i) + (1 − i) = 3 + 2i.</li>
+<li><strong>Multiplying</strong> expands the brackets: (2 + 3i)(1 − i) = 2 − 2i + 3i − 3i² = 2 + i + 3 = 5 + i.</li>
+<li>The <strong>complex conjugate</strong> z* flips the sign of the imaginary part: if z = a + bi, then z* = a − bi. Geometrically it reflects the arrow in the real axis.</li>
+<li>The <strong>modulus</strong> |z| is the length of the arrow, and the quantity we will use most is its square:</li>
+</ul>
+<div class="eq">|z|² = z* z = (a − bi)(a + bi) = a² + b²<span class="note">Always a real, non-negative number. This is the quantity that becomes a probability</span></div>
+<p>Dividing uses the conjugate to make the denominator real: 1/z = z*/|z|². For example 1/i = −i/1 = −i.</p>
+
+<h2 id="polar-form-and-euler-s-formula">Polar form and Euler's formula</h2>
+<p>An arrow can be described by its length r = |z| and its angle θ (the <strong>argument</strong> or <strong>phase</strong>) instead of its components. From trigonometry, a = r cos θ and b = r sin θ, so z = r(cos θ + i sin θ). Leonhard Euler discovered the identity that makes this form so powerful:</p>
+<div class="eq">e<sup>iθ</sup> = cos θ + i sin θ<span class="note">Euler's formula. θ in radians. e<sup>iθ</sup> is the arrow of length 1 at angle θ</span></div>
+<p>So every complex number can be written z = r e<sup>iθ</sup>. A few values worth memorising:</p>
+<table class="nums">
+<tr><th>θ</th><th>e<sup>iθ</sup></th><th>Arrow points</th></tr>
+<tr><td>0</td><td>1</td><td>right</td></tr>
+<tr><td>π/4 (45°)</td><td>(1 + i)/√2</td><td>up-right diagonal</td></tr>
+<tr><td>π/2 (90°)</td><td>i</td><td>up</td></tr>
+<tr><td>π (180°)</td><td>−1</td><td>left</td></tr>
+<tr><td>3π/2 (270°)</td><td>−i</td><td>down</td></tr>
+<tr><td>2π (360°)</td><td>1</td><td>right again</td></tr>
+</table>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 300" role="img" aria-label="Complex plane with a number in Cartesian and polar form, and multiplication as rotation">
+  <defs><marker id="m6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="blf"/></marker>
+  <marker id="m6a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="acf"/></marker></defs>
+  <path d="M30 160 H300" class="thin"/><path d="M160 290 V20" class="thin"/>
+  <text x="300" y="176" class="sm e mu">Re</text><text x="166" y="28" class="sm mu">Im</text>
+  <circle cx="160" cy="160" r="100" class="dash"/>
+  <path d="M160 160 L246.6 110" class="bl" marker-end="url(#m6)"/>
+  <path d="M246.6 110 V160" class="dash"/><path d="M160 110 H246.6" class="dash"/>
+  <text x="254" y="104" class="sm b">z = a + bi = r e<tspan baseline-shift="super" font-size="9">iθ</tspan></text>
+  <text x="203" y="178" class="sm">a</text><text x="252" y="140" class="sm">b</text>
+  <path d="M195 160 A 35 35 0 0 0 190.3 142.5" class="thin"/><text x="200" y="152" class="sm">θ</text>
+  <path d="M160 160 L246.6 210" class="dash"/><text x="252" y="222" class="sm mu">z* = a − bi</text>
+  <text x="166" y="276" class="sm mu">unit circle |z| = 1</text>
+  <path d="M370 160 H640" class="thin"/><path d="M500 290 V20" class="thin"/>
+  <circle cx="500" cy="160" r="100" class="dash"/>
+  <path d="M500 160 L586.6 110" class="bl" marker-end="url(#m6)"/>
+  <path d="M500 160 L500 60" class="ac" marker-end="url(#m6a)"/>
+  <path d="M500 160 L413.4 110" class="ac" marker-end="url(#m6a)"/>
+  <path d="M570 120 A 80 80 0 0 0 512 82" class="thin"/>
+  <text x="592" y="104" class="sm b">e<tspan baseline-shift="super" font-size="9">iπ/6</tspan></text>
+  <text x="506" y="54" class="sm a">× e<tspan baseline-shift="super" font-size="9">iπ/3</tspan> → i</text>
+  <text x="408" y="100" class="sm a e">× e<tspan baseline-shift="super" font-size="9">iπ/3</tspan> again</text>
+  <text x="505" y="276" class="c sm">multiplying by e<tspan baseline-shift="super" font-size="9">iφ</tspan> rotates by φ</text>
+</svg>
+<figcaption><b>Left:</b> a complex number as an arrow, in components (a, b) or length and angle (r, θ). Its conjugate is the mirror image. <b>Right:</b> multiplying by a unit-length complex number rotates the arrow without changing its length.</figcaption>
+</figure>
+
+<h2 id="multiplication-is-rotation">Multiplication is rotation</h2>
+<p>Polar form makes multiplication easy, because exponents add:</p>
+<div class="eq">(r₁ e<sup>iθ₁</sup>)(r₂ e<sup>iθ₂</sup>) = r₁r₂ e<sup>i(θ₁ + θ₂)</sup><span class="note">Lengths multiply, angles add</span></div>
+<p>In particular, multiplying by e<sup>iφ</sup>, which has length 1, <strong>rotates</strong> an arrow by φ without changing its length. Multiplying by i rotates by 90°; multiplying by −1 rotates by 180°. This is why “i means a quarter-cycle behind (or ahead)” in lesson 4: it is a 90° rotation of the phasor.</p>
+<p>A rotating phasor is now very compact. The oscillation A cos(ωt + φ) is the real part of A e<sup>i(ωt + φ)</sup>, an arrow of length A spinning at rate ω. We will meet the factor e<sup>−iEt/ħ</sup> in lesson 11: it is the rotating phase that every quantum state of definite energy carries.</p>
+<div class="key"><strong>Key idea</strong><p>A complex number is an arrow with a length and a phase. |z|² gives the length squared, which will be a probability. Multiplying by e<sup>iφ</sup> only rotates the phase, and |e<sup>iφ</sup> z|² = |z|²: a phase change alone never changes a probability.</p></div>
+
+<h2 id="adding-amplitudes-where-phase-matters">Adding amplitudes: where phase matters</h2>
+<p>Multiplying by a phase never changes a modulus. Adding, however, depends crucially on phase. Take two complex numbers of length 1/√2:</p>
+<ul>
+<li>Same phase: 1/√2 + 1/√2 = √2, and |√2|² = 2.</li>
+<li>Opposite phase: 1/√2 + (−1/√2) = 0, and |0|² = 0.</li>
+<li>90° apart: 1/√2 + i/√2, with |·|² = ½ + ½ = 1.</li>
+</ul>
+<p>In general</p>
+<div class="eq">|z₁ + z₂|² = |z₁|² + |z₂|² + 2|z₁||z₂| cos(θ₁ − θ₂)</div>
+<p>which is the interference formula from lesson 3, now in complex-number language. The interference term depends only on the <em>relative</em> phase θ₁ − θ₂.</p>
+
+<h2 id="global-phase-versus-relative-phase">Global phase versus relative phase</h2>
+<p>This leads to an idea that will matter constantly when we talk about qubits. Suppose a quantum state is described by two amplitudes, α and β. If we multiply <em>both</em> by the same phase e<sup>iφ</sup>, then</p>
+<ul>
+<li>every probability |α|², |β|² is unchanged, and</li>
+<li>every interference term, which depends on the angle between α and β, is unchanged too, because both arrows rotated together.</li>
+</ul>
+<p>So a <strong>global phase</strong>, one shared by all amplitudes, has no observable effect at all. Two states that differ only by a global phase are physically the same state. A <strong>relative phase</strong>, a difference between the phases of different amplitudes, is physical: it changes interference, and therefore outcomes. The states (1, 1)/√2 and (1, −1)/√2 differ by a relative phase of π, and they are as different as diagonal and antidiagonal polarization.</p>
+
+<div class="aside"><strong>“Imaginary” is a bad name</strong><p>Descartes coined “imaginary” as an insult, and the name stuck. Complex numbers are no less real than negative numbers, which also seemed absurd to many mathematicians a few centuries ago (“how can I have minus three apples?”). Negative numbers are the right tool for quantities with a direction along a line; complex numbers are the right tool for quantities with a direction in a plane, such as phasors. In quantum mechanics there is good evidence that the complex numbers are essential: experiments in 2021 and 2022 showed that real-valued versions of quantum theory make predictions that differ from what is observed.</p></div>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Compute (3 + 4i)(3 − 4i), and |3 + 4i|.</summary><div><p>(3 + 4i)(3 − 4i) = 9 − 12i + 12i − 16i² = 9 + 16 = 25. This is z z* = |z|², so |3 + 4i| = 5.</p></div></details>
+<details class="ex"><summary>Write −1 + i in polar form.</summary><div><p>r = √(1 + 1) = √2. The point (−1, 1) is at 135° = 3π/4. So −1 + i = √2 e<sup>i3π/4</sup>.</p></div></details>
+<details class="ex"><summary>Show that e<sup>iπ</sup> = −1, and compute i<sup>4</sup>, i<sup>3</sup> and e<sup>iπ/2</sup> · e<sup>iπ/2</sup>.</summary><div><p>e<sup>iπ</sup> = cos π + i sin π = −1 + 0 = −1. i⁴ = (i²)² = 1; i³ = i² · i = −i. e<sup>iπ/2</sup> · e<sup>iπ/2</sup> = e<sup>iπ</sup> = −1, consistent with i · i = −1: two quarter-turns make a half-turn.</p></div></details>
+<details class="ex"><summary>Let α = 1/√2 and β = e<sup>iφ</sup>/√2. Find |α + β|² as a function of φ. For which φ is it largest, smallest, and equal to 1?</summary><div><p>|α + β|² = ½|1 + e<sup>iφ</sup>|² = ½(1 + 1 + 2 cos φ) = 1 + cos φ. Largest (2) at φ = 0, smallest (0) at φ = π, and equal to 1 at φ = ±π/2. We will meet exactly this formula when a qubit's phase is converted into a measurable probability by a Hadamard gate (lesson 19).</p></div></details>
+<details class="ex"><summary>The pairs (1, i)/√2 and (i, −1)/√2 describe two states. Are they physically the same state?</summary><div><p>Yes. (i, −1)/√2 = i · (1, i)/√2, since i · 1 = i and i · i = −1. They differ by the global phase i = e<sup>iπ/2</sup>, which is unobservable.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 6 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="cracks.html"><small>← Lesson 5</small>Where Classical Physics Breaks</a><a class="next" href="vectors-dirac.html"><small>Lesson 7 →</small>Vectors, Inner Products and Dirac Notation</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

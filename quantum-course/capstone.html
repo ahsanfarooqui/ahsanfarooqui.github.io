@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>29. Capstone: From Code to Physics, and Where to Go Next — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="Two complete experiments to run on real hardware, Grover&#x27;s search and a Bell test, followed by a line-by-line account of what physically happens when your program runs, a one-page cheat sheet of the whole course, a glossary, and suggestions for what to learn next.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:100%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a class="current" data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="capstone">
+<div class="crumb"><a href="index.html#practice" style="color:inherit;text-decoration:none">Part V · Hands-On Programming</a> <span class="lnum">Lesson 29 of 29</span></div>
+<h1>Capstone: From Code to Physics, and Where to Go Next</h1>
+<p class="lede">Two complete experiments to run on real hardware, Grover's search and a Bell test, followed by a line-by-line account of what physically happens when your program runs, a one-page cheat sheet of the whole course, a glossary, and suggestions for what to learn next.</p>
+<div class="meta">About 17 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Run a complete quantum algorithm on hardware and compare it with the ideal result</li><li>Test Bell's inequality on a quantum computer</li><li>Explain, step by step, what physically happens to the qubits when a program runs</li><li>Know where to go next in quantum computing</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#project-1-grover-s-search-on-real-hardware">Project 1: Grover's search on real hardware</a></li><li><a href="#project-2-test-bell-s-inequality-yourself">Project 2: Test Bell's inequality yourself</a></li><li><a href="#what-actually-happens-when-your-program-runs">What actually happens when your program runs</a></li><li><a href="#cheat-sheet">Cheat sheet</a></li><li><a href="#glossary">Glossary</a></li><li><a href="#where-to-go-next">Where to go next</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="project-1-grover-s-search-on-real-hardware">Project 1: Grover's search on real hardware</h2>
+<p>This script brings the course together. It builds Grover's search for any 3-bit marked item, computes the optimal number of iterations, shows the ideal result, transpiles for a device, runs it, and prints both histograms. With <code>USE_HARDWARE = False</code> it rehearses on a noisy fake device; set it to <code>True</code> (after lesson 28's account setup) to use a real processor.</p>
+<pre class="file" data-file="qk_capstone.py"><code>"""Capstone: Grover's search, end to end, on a simulator or a real quantum computer."""
+import math
+from qiskit import QuantumCircuit
+from qiskit.primitives import StatevectorSampler
+from qiskit.transpiler import generate_preset_pass_manager
+from qiskit_ibm_runtime import SamplerV2 as Sampler
+
+USE_HARDWARE = False           <span class="cm"># set to True to run on a real IBM quantum computer</span>
+MARKED = "110"                 <span class="cm"># the item to search for (Qiskit order: q2 q1 q0)</span>
+SHOTS = 4000
+n = len(MARKED)
+
+
+def phase_flip(qc, bits):
+    """Multiply the amplitude of |bits&gt; by -1 (bits in Qiskit order)."""
+    zeros = [q for q in range(n) if bits[n - 1 - q] == "0"]
+    if zeros:
+        qc.x(zeros)
+    qc.h(n - 1)
+    qc.mcx(list(range(n - 1)), n - 1)
+    qc.h(n - 1)
+    if zeros:
+        qc.x(zeros)
+
+
+def grover_circuit(marked):
+    iterations = math.floor(math.pi / 4 * math.sqrt(2**n))
+    qc = QuantumCircuit(n)
+    qc.h(range(n))
+    for _ in range(iterations):
+        phase_flip(qc, marked)          <span class="cm"># oracle</span>
+        qc.h(range(n))                  <span class="cm"># diffuser: H, flip |00..0&gt;, H</span>
+        phase_flip(qc, "0" * n)
+        qc.h(range(n))
+    qc.measure_all()
+    return qc, iterations
+
+
+def show(title, counts, shots):
+    print(f"\n{title}")
+    for bits, c in sorted(counts.items(), key=lambda kv: -kv[1]):
+        print(f"  {bits}  {c / shots:6.1%}  {'<span class="cm">#' * round(40 * c / shots)}")</span>
+
+
+qc, k = grover_circuit(MARKED)
+print(f"Searching {2**n} items for {MARKED} with {k} Grover iterations")
+
+<span class="cm"># 1. The ideal answer, from an exact simulation</span>
+ideal = StatevectorSampler().run([qc], shots=SHOTS).result()[0].data.meas.get_counts()
+show("Ideal simulation", ideal, SHOTS)
+
+<span class="cm"># 2. A real device, or a noisy copy of one</span>
+if USE_HARDWARE:
+    from qiskit_ibm_runtime import QiskitRuntimeService
+    backend = QiskitRuntimeService().least_busy(operational=True, simulator=False)
+else:
+    from qiskit_ibm_runtime.fake_provider import FakeBrisbane
+    backend = FakeBrisbane()
+
+isa = generate_preset_pass_manager(backend=backend, optimization_level=3).run(qc)
+print(f"\nTranspiled for {backend.name}: depth {isa.depth()}, gates {dict(isa.count_ops())}")
+
+sampler = Sampler(mode=backend)
+sampler.options.default_shots = SHOTS
+if USE_HARDWARE:
+    sampler.options.dynamical_decoupling.enable = True
+job = sampler.run([isa])
+print("Job ID:", job.job_id())
+counts = job.result()[0].data.meas.get_counts()
+show(f"Results from {backend.name}", counts, SHOTS)
+
+best = max(counts, key=counts.get)
+print(f"\nMost frequent result: {best} -&gt; {'found it!' if best == MARKED else 'noise won this time'}")</code></pre>
+<p>Output from a rehearsal run:</p>
+<pre class="out">Searching 8 items for 110 with 2 Grover iterations
+
+Ideal simulation
+  110   94.7%  ######################################
+  100    0.8%
+  010    0.8%
+  101    0.8%
+  000    0.8%
+  001    0.7%
+  111    0.7%
+  011    0.7%
+
+Transpiled for fake_brisbane: depth 172, gates {'rz': 134, 'sx': 85, 'ecr': 37, 'x': 8, 'measure': 3, 'barrier': 1}
+Job ID: 72bef0d9-25bc-4dac-a0ab-c085844f3481
+
+Results from fake_brisbane
+  110   74.8%  ##############################
+  010    5.2%  ##
+  100    4.9%  ##
+  111    3.9%  ##
+  000    3.4%  #
+  101    2.8%  #
+  011    2.6%  #
+  001    2.5%  #
+
+Most frequent result: 110 -> found it!</pre>
+<p>The ideal 94.7% matches sin²(5θ) with sin θ = 1/√8. On the noisy device, about 37 two-qubit gates at roughly 0.5–1% error each take it down to 75%, but the marked item still stands far above the 12.5% a random guess would give. Real hardware results vary from day to day with calibration; newer Heron-generation processors usually do better than this older noise snapshot.</p>
+
+<h2 id="project-2-test-bell-s-inequality-yourself">Project 2: Test Bell's inequality yourself</h2>
+<p>Lesson 16 showed that local hidden-variable theories must satisfy |S| ≤ 2 in the CHSH test, while entangled qubits can reach 2√2 ≈ 2.83. This script runs the four CHSH correlations with the Estimator primitive (lesson 27). Alice's settings are Z and X; Bob's are the rotated observables (Z ± X)/√2.</p>
+<pre class="file" data-file="qk_chsh.py"><code>import numpy as np
+from qiskit import QuantumCircuit
+from qiskit.quantum_info import SparsePauliOp
+from qiskit.transpiler import generate_preset_pass_manager
+from qiskit_ibm_runtime import EstimatorV2 as Estimator
+from qiskit_ibm_runtime.fake_provider import FakeManilaV2
+
+backend = FakeManilaV2()     <span class="cm"># a small 5-qubit noisy simulator; on real hardware use service.least_busy(...)</span>
+
+<span class="cm"># Bell state |Phi+&gt;: qubit 0 is Alice's, qubit 1 is Bob's</span>
+qc = QuantumCircuit(2)
+qc.h(0)
+qc.cx(0, 1)
+
+<span class="cm"># Alice measures Z (a = 0 deg) or X (a' = 90 deg).</span>
+<span class="cm"># Bob measures along b = 45 deg, (Z + X)/sqrt2, or b' = 135 deg, (-Z + X)/sqrt2.</span>
+<span class="cm"># Qiskit Pauli labels read right to left: "XZ" means Z on qubit 0 and X on qubit 1.</span>
+r = 1 / np.sqrt(2)
+E = {
+    "ab":   SparsePauliOp.from_list([("ZZ", r), ("XZ", r)]),
+    "ab'":  SparsePauliOp.from_list([("ZZ", -r), ("XZ", r)]),
+    "a'b":  SparsePauliOp.from_list([("ZX", r), ("XX", r)]),
+    "a'b'": SparsePauliOp.from_list([("ZX", -r), ("XX", r)]),
+}
+
+pm = generate_preset_pass_manager(backend=backend, optimization_level=1)
+isa = pm.run(qc)
+obs = [op.apply_layout(isa.layout) for op in E.values()]   <span class="cm"># match the device's qubit layout</span>
+
+estimator = Estimator(mode=backend)
+evs = estimator.run([(isa, obs)]).result()[0].data.evs
+for name, ev in zip(E, evs):
+    print(f"E({name}) = {ev:+.3f}")
+S = evs[0] - evs[1] + evs[2] + evs[3]
+print(f"S = {S:.3f}   (local hidden variables: at most 2; quantum ideal: {2*np.sqrt(2):.3f})")</code></pre>
+<pre class="out">E(ab) = +0.704
+E(ab') = -0.696
+E(a'b) = +0.676
+E(a'b') = +0.724
+S = 2.800   (local hidden variables: at most 2; quantum ideal: 2.828)</pre>
+<p>To run it on real hardware, replace the backend line with <code>backend = QiskitRuntimeService().least_busy(operational=True, simulator=False)</code> (and import <code>QiskitRuntimeService</code>). The Estimator automatically applies readout-error mitigation on IBM hardware. A result clearly above 2 is a small-scale version of the experiment that won the 2022 Nobel Prize, run from your laptop. (It doesn't close the loopholes that a real Bell test must: the qubits are millimetres apart and the settings are chosen in advance. Those experiments used separated labs and fast random switching.)</p>
+
+<h2 id="what-actually-happens-when-your-program-runs">What actually happens when your program runs</h2>
+<p>The course goal was that you'd understand not just how to write a quantum program but what happens underneath. Here is the full chain for the Bell-pair job of lesson 28, with the lessons that explain each step.</p>
+<table class="nums">
+<tr><th>Your code</th><th>What physically happens</th><th>Lessons</th></tr>
+<tr><td><code>QuantumCircuit(2)</code></td><td>Nothing yet: you are writing a recipe. Physically, each transmon in a dilution refrigerator at ~10 mK relaxes to its ground state |0⟩, since k<sub>B</sub>T is far below hf.</td><td>5, 11, 25</td></tr>
+<tr><td><code>qc.h(0)</code></td><td>The transpiler rewrites H as R<sub>z</sub>(π/2) · √X · R<sub>z</sub>(π/2). The R<sub>z</sub>'s are bookkeeping: the control system shifts the phase of later microwave pulses. √X is a ~30 ns shaped microwave pulse at the qubit's ~5 GHz frequency: a Rabi rotation by π/2 that takes the Bloch vector from the north pole to the equator.</td><td>14, 18, 19</td></tr>
+<tr><td><code>qc.cx(0, 1)</code></td><td>Becomes single-qubit rotations plus a native two-qubit gate (ECR or CZ): a few hundred nanoseconds of microwave drive through a coupler, during which the two circuits interact via a Hamiltonian involving both. The pair ends up in (|00⟩ + |11⟩)/√2, an entangled state with no individual qubit states.</td><td>14, 15, 20</td></tr>
+<tr><td>(meanwhile)</td><td>Throughout, stray couplings to defects, radiation and control noise slowly entangle the qubits with their environment, shrinking their coherences (T₂) and draining energy (T₁). Every gate is slightly imperfect.</td><td>17, 25</td></tr>
+<tr><td><code>measure_all()</code></td><td>A microwave tone probes each qubit's readout resonator. Its frequency depends on the qubit's state, so the reflected signal, amplified and digitised, is classified as 0 or 1. This is a Z-basis measurement: the Born rule picks 00 or 11 at random, and the superposition is gone.</td><td>10, 13, 25</td></tr>
+<tr><td><code>shots=4000</code></td><td>The whole sequence (reset, gates, measurement) repeats 4,000 times, taking a few hundred microseconds each. Each repetition gives one sample.</td><td>13</td></tr>
+<tr><td><code>get_counts()</code></td><td>The samples are tallied. Their frequencies estimate |amplitude|² with error √(p(1 − p)/N), plus the device's noise: a few percent of 01 and 10 that the ideal state never produces.</td><td>13, 17, 25</td></tr>
+</table>
+<p>Every one of those rows is something you can now explain from first principles: why the qubit starts in |0⟩, why a microwave pulse rotates it, why the result is random, why the answer is a histogram and not a number, and why it isn't perfect.</p>
+
+<h2 id="cheat-sheet">Cheat sheet</h2>
+<table class="nums">
+<tr><th>Concept</th><th>One line</th></tr>
+<tr><td>State</td><td>|ψ⟩ = Σ c<sub>x</sub>|x⟩, a normalised vector of 2ⁿ complex amplitudes; global phase is unobservable</td></tr>
+<tr><td>Born rule</td><td>P(x) = |c<sub>x</sub>|² = |⟨x|ψ⟩|²; afterwards the state is |x⟩</td></tr>
+<tr><td>Interference</td><td>Add amplitudes over indistinguishable paths, then square</td></tr>
+<tr><td>Qubit</td><td>cos(θ/2)|0⟩ + e<sup>iφ</sup>sin(θ/2)|1⟩, a point on the Bloch sphere</td></tr>
+<tr><td>Gates</td><td>Unitary matrices, U = e<sup>−iĤt/ħ</sup>; single-qubit gates are rotations of the Bloch sphere</td></tr>
+<tr><td>Key gates</td><td>X bit flip · Z phase flip · H swaps Z and X bases · S, T quarter and eighth turns about z · CNOT entangles</td></tr>
+<tr><td>Measuring other bases</td><td>Rotate first: H for X; S† then H for Y</td></tr>
+<tr><td>Entanglement</td><td>Joint state not a product; Bell pair (|00⟩ + |11⟩)/√2 from H + CNOT</td></tr>
+<tr><td>Phase kickback</td><td>U<sub>f</sub>|x⟩|−⟩ = (−1)<sup>f(x)</sup>|x⟩|−⟩</td></tr>
+<tr><td>Algorithm pattern</td><td>Split (H) → mark with phases (oracle) → interfere (H, QFT, diffuser) → measure</td></tr>
+<tr><td>Grover</td><td>~(π/4)√N iterations; quadratic speed-up</td></tr>
+<tr><td>Shor</td><td>Factoring → period finding → phase estimation with QFT; exponential speed-up</td></tr>
+<tr><td>Limits</td><td>No cloning · no signalling · n qubits yield at most n bits · decoherence (T₁, T₂)</td></tr>
+<tr><td>Qiskit</td><td>Bitstrings read right to left (qubit 0 rightmost) · transpile to ISA before running · Sampler for counts, Estimator for expectation values</td></tr>
+</table>
+
+<h2 id="glossary">Glossary</h2>
+<table class="nums">
+<tr><td><b>Amplitude</b></td><td>A complex number attached to a basis state; its squared magnitude is a probability.</td></tr>
+<tr><td><b>Ancilla</b></td><td>A helper qubit used during a computation, e.g. to hold a syndrome or an oracle output.</td></tr>
+<tr><td><b>Backend</b></td><td>A device or simulator that runs circuits.</td></tr>
+<tr><td><b>Coherence</b></td><td>Preserved phase relationships between amplitudes; off-diagonal density-matrix entries.</td></tr>
+<tr><td><b>Decoherence</b></td><td>Loss of coherence through unwanted entanglement with the environment.</td></tr>
+<tr><td><b>Depth</b></td><td>The number of sequential gate layers in a circuit.</td></tr>
+<tr><td><b>Fidelity</b></td><td>How close an actual state or gate is to the ideal one (1 = perfect).</td></tr>
+<tr><td><b>ISA circuit</b></td><td>A circuit expressed in a device's native gates and physical qubits.</td></tr>
+<tr><td><b>Logical qubit</b></td><td>An error-corrected qubit encoded in many physical qubits.</td></tr>
+<tr><td><b>NISQ</b></td><td>Noisy Intermediate-Scale Quantum: today's 50–1,000+ qubit devices without full error correction.</td></tr>
+<tr><td><b>Observable</b></td><td>A measurable quantity, represented by a Hermitian matrix.</td></tr>
+<tr><td><b>Oracle</b></td><td>A circuit that evaluates a function reversibly, as U<sub>f</sub> or as a phase flip.</td></tr>
+<tr><td><b>Primitive</b></td><td>Qiskit's Sampler (returns samples) or Estimator (returns expectation values).</td></tr>
+<tr><td><b>Shot</b></td><td>One run of a circuit ending in one measurement result.</td></tr>
+<tr><td><b>Superposition</b></td><td>A state with non-zero amplitude on more than one basis state.</td></tr>
+<tr><td><b>Transpilation</b></td><td>Compiling a circuit for a specific device: native gates, layout, routing, optimisation.</td></tr>
+<tr><td><b>Unitary</b></td><td>A matrix with U†U = I; reversible, length-preserving; every gate is one.</td></tr>
+</table>
+
+<h2 id="where-to-go-next">Where to go next</h2>
+<ul>
+<li><strong>IBM Quantum Learning</strong> (quantum.cloud.ibm.com/learning): free courses by IBM, including John Watrous's “Basics of Quantum Information” and “Fundamentals of Quantum Algorithms”, which take this course's material further with Qiskit throughout.</li>
+<li><strong>The Qiskit documentation</strong> (quantum.cloud.ibm.com/docs): guides and tutorials on the transpiler, primitives, error mitigation, and algorithms like VQE and QAOA.</li>
+<li><strong>Nielsen and Chuang, <em>Quantum Computation and Quantum Information</em></strong>: the standard graduate textbook. After this course, chapters 1, 2, 4, 5 and 6 are within reach.</li>
+<li><strong>Scott Aaronson, <em>Quantum Computing Since Democritus</em></strong>: a lively tour of what quantum computers can and cannot do, and why.</li>
+<li><strong>John Preskill's lecture notes</strong> (Caltech Physics 219), free online: deeper on quantum information, error correction and fault tolerance.</li>
+<li><strong>Leonard Susskind and Art Friedman, <em>Quantum Mechanics: The Theoretical Minimum</em></strong>: if you want more of Part III's physics at a similar level.</li>
+</ul>
+<p>And keep experimenting. Change the marked item, the number of iterations, the number of qubits. Build the teleportation circuit with real mid-circuit measurement (<code>qc.measure</code> then <code>with qc.if_test(...)</code>) and run it on hardware. Try the QFT from <code>qiskit.circuit.library</code>. Every experiment you run is now one you can explain.</p>
+<div class="key"><strong>Key idea</strong><p>A quantum program is a recipe for steering amplitudes so that wrong answers cancel and right answers reinforce, executed by physical systems whose evolution follows the Schrödinger equation and whose measurement follows the Born rule. You now know each link in that chain, from Newton to qubits.</p></div>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Change <code>MARKED</code> in the capstone to a 4-bit string. How many iterations are used, and what ideal success probability do you expect?</summary><div><p>n = 4, N = 16: floor((π/4) × 4) = 3 iterations. sin θ = 1/4, θ ≈ 14.48°, so sin²(7θ) = sin²(101.4°) ≈ 0.96. On hardware, expect much lower: the 4-qubit multi-controlled Z needs many more two-qubit gates.</p></div></details>
+<details class="ex"><summary>In the CHSH script, what value of S would you expect if the qubits were in the product state |0⟩|0⟩ instead of a Bell state?</summary><div><p>For |00⟩, ⟨Z⊗Z⟩ = 1 and every term involving X on either qubit has expectation 0. E(ab) = 1/√2, E(ab′) = −1/√2, E(a′b) = 0, E(a′b′) = 0. S = 1/√2 + 1/√2 = √2 ≈ 1.41, within the classical bound. Without entanglement, no violation.</p></div></details>
+<details class="ex"><summary>Explain to a friend, in three sentences, why a quantum computer is not simply “trying every answer in parallel”.</summary><div><p>A sample answer: a quantum computer can put its register into a superposition that involves every input, but measuring it gives just one random outcome. Speed-ups come only when an algorithm makes the amplitudes of wrong answers cancel through interference, so that the right answer becomes likely. That is only possible for problems with special structure, which is why quantum computers are expected to excel at some tasks (factoring, simulating molecules) and not others.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 29 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="real-hardware.html"><small>← Lesson 28</small>Running on a Real Quantum Computer</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

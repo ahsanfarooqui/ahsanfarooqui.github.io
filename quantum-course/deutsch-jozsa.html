@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22. First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="The simplest quantum algorithms already show the core trick. Put an oracle&#x27;s output qubit in |−⟩ and the function&#x27;s value comes back as a phase on the input (phase kickback); Hadamards then turn those phases into a measurable answer. One query does what classical computing needs many for.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/qsim.js" defer></script>
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:76%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a class="current" data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="deutsch-jozsa">
+<div class="crumb"><a href="index.html#computing" style="color:inherit;text-decoration:none">Part IV · Quantum Computing</a> <span class="lnum">Lesson 22 of 29</span></div>
+<h1>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</h1>
+<p class="lede">The simplest quantum algorithms already show the core trick. Put an oracle's output qubit in |−⟩ and the function's value comes back as a phase on the input (phase kickback); Hadamards then turn those phases into a measurable answer. One query does what classical computing needs many for.</p>
+<div class="meta">About 6 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Derive phase kickback and turn a bit oracle into a phase oracle</li><li>Solve Deutsch's problem with one query</li><li>Use the identity for H applied to every qubit of</li><li>x⟩</li><li>Run Deutsch–Jozsa and Bernstein–Vazirani and explain what they prove (and don't) about quantum speed-ups</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#phase-kickback">Phase kickback</a></li><li><a href="#deutsch-s-problem">Deutsch's problem</a></li><li><a href="#hadamards-on-many-qubits">Hadamards on many qubits</a></li><li><a href="#deutsch-jozsa">Deutsch–Jozsa</a></li><li><a href="#bernstein-vazirani">Bernstein–Vazirani</a></li><li><a href="#what-these-algorithms-prove">What these algorithms prove</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="phase-kickback">Phase kickback</h2>
+<p>Lesson 20 introduced the oracle U<sub>f</sub>|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩ for a function f with one output bit. Now prepare the output qubit in |−⟩ = (|0⟩ − |1⟩)/√2. If f(x) = 0, the output is unchanged. If f(x) = 1, the oracle applies X to it, and X|−⟩ = −|−⟩. Either way:</p>
+<div class="eq">U<sub>f</sub> |x⟩|−⟩ = (−1)<sup>f(x)</sup> |x⟩|−⟩<span class="note">The output qubit never changes; the function value has been “kicked back” as a sign on the input</span></div>
+<p>This is <strong>phase kickback</strong>, the same effect as the CNOT that acts backwards in the X basis (lesson 20). The output qubit is now just a spectator, and we have a <strong>phase oracle</strong>: it multiplies each input basis state by +1 or −1 according to f. On a superposition of inputs, the oracle writes f into the relative phases:</p>
+<div class="eq">Σ<sub>x</sub> c<sub>x</sub>|x⟩ &nbsp;→&nbsp; Σ<sub>x</sub> (−1)<sup>f(x)</sup> c<sub>x</sub>|x⟩</div>
+<p>Phases are invisible to direct measurement, but lesson 19 showed that Hadamards turn phases into probabilities. That's the recipe: <strong>split (H), mark with phases (oracle), recombine (H), measure</strong>, the Mach–Zehnder pattern of lesson 9 scaled up.</p>
+
+<h2 id="deutsch-s-problem">Deutsch's problem</h2>
+<p>The first quantum algorithm, due to David Deutsch (1985), solves a deliberately simple problem. A function f takes one bit to one bit. There are four such functions: two are <em>constant</em> (f(0) = f(1)) and two are <em>balanced</em> (f(0) ≠ f(1)). Given the oracle, decide which kind f is.</p>
+<p>Classically you must evaluate f twice: f(0) alone tells you nothing about whether f(1) matches. Quantum mechanically, once is enough:</p>
+<ol>
+<li>Start with |0⟩|1⟩. Apply H to both: |+⟩|−⟩.</li>
+<li>Apply U<sub>f</sub>. By phase kickback the input becomes [(−1)<sup>f(0)</sup>|0⟩ + (−1)<sup>f(1)</sup>|1⟩]/√2.</li>
+<li>Apply H to the input and measure it.</li>
+</ol>
+<p>If f is constant, the two signs are equal and the input qubit is ±|+⟩, so H gives |0⟩. If balanced, the signs differ, the input is ±|−⟩, and H gives |1⟩. One query, a certain answer: 0 means constant, 1 means balanced. Notice that we learned a <em>global</em> property (do f(0) and f(1) agree?) without learning either value.</p>
+
+<h2 id="hadamards-on-many-qubits">Hadamards on many qubits</h2>
+<p>To scale up we need one identity. Apply H to each of n qubits in a basis state |x⟩ = |x₁x₂…x<sub>n</sub>⟩. Each qubit becomes (|0⟩ + (−1)<sup>x<sub>i</sub></sup>|1⟩)/√2; multiplying out:</p>
+<div class="eq">H<sup>⊗n</sup> |x⟩ = 1/√2ⁿ Σ<sub>z</sub> (−1)<sup>x·z</sup> |z⟩<span class="note">The sum runs over all 2ⁿ bit strings z. x·z = x₁z₁ + x₂z₂ + … + x<sub>n</sub>z<sub>n</sub> (mod 2), the bitwise dot product</span></div>
+<p>In particular, H<sup>⊗n</sup>|00…0⟩ is the uniform superposition of all 2ⁿ strings, with all signs +. And since H<sup>⊗n</sup> is its own inverse, the amplitude of |00…0⟩ after applying H<sup>⊗n</sup> to any state is the average of that state's amplitudes times √2ⁿ.</p>
+
+<h2 id="deutsch-jozsa">Deutsch–Jozsa</h2>
+<p>Deutsch and Jozsa (1992) generalised to n input bits. Now f maps n bits to one bit and is promised to be either constant (the same for all 2ⁿ inputs) or balanced (0 on exactly half the inputs and 1 on the other half). Which is it?</p>
+<ol>
+<li>Start with |0⟩<sup>⊗n</sup>|1⟩; apply H to everything.</li>
+<li>Apply U<sub>f</sub>: the input register becomes 1/√2ⁿ Σ<sub>x</sub> (−1)<sup>f(x)</sup>|x⟩.</li>
+<li>Apply H<sup>⊗n</sup> to the input register and measure it.</li>
+</ol>
+<p>The amplitude of the outcome 00…0 is the average of the signs:</p>
+<div class="eq">amplitude(00…0) = (1/2ⁿ) Σ<sub>x</sub> (−1)<sup>f(x)</sup><span class="note">= ±1 if f is constant; = 0 if f is balanced (equal numbers of +1 and −1 cancel)</span></div>
+<p>Constant: you always measure 00…0. Balanced: you never do. One query decides with certainty. A deterministic classical algorithm, in the worst case, must check 2ⁿ⁻¹ + 1 inputs: if the first half all agree, only one more can tell you whether f is constant.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 220" role="img" aria-label="Deutsch-Jozsa circuit">
+  <text x="10" y="44" class="sm">|0⟩</text><text x="10" y="84" class="sm">|0⟩</text><text x="10" y="124" class="sm">|0⟩</text><text x="10" y="174" class="sm">|1⟩</text>
+  <path d="M40 40 H560 M40 80 H560 M40 120 H560 M40 170 H470" class="ln"/>
+  <text x="25" y="104" class="sm mu">⋮</text>
+  <g><rect x="70" y="24" width="30" height="32" rx="4" class="bls"/><text x="85" y="45" class="c">H</text>
+  <rect x="70" y="64" width="30" height="32" rx="4" class="bls"/><text x="85" y="85" class="c">H</text>
+  <rect x="70" y="104" width="30" height="32" rx="4" class="bls"/><text x="85" y="125" class="c">H</text>
+  <rect x="70" y="154" width="30" height="32" rx="4" class="bls"/><text x="85" y="175" class="c">H</text></g>
+  <rect x="160" y="18" width="150" height="172" rx="6" class="acs"/><text x="235" y="100" class="c">U<tspan baseline-shift="sub" font-size="10">f</tspan></text><text x="235" y="122" class="c sm">oracle</text>
+  <g><rect x="370" y="24" width="30" height="32" rx="4" class="bls"/><text x="385" y="45" class="c">H</text>
+  <rect x="370" y="64" width="30" height="32" rx="4" class="bls"/><text x="385" y="85" class="c">H</text>
+  <rect x="370" y="104" width="30" height="32" rx="4" class="bls"/><text x="385" y="125" class="c">H</text></g>
+  <g><rect x="470" y="22" width="36" height="36" rx="4" class="fl"/><path d="M476 50 A 12 12 0 0 1 500 50" class="ln"/><path d="M488 50 L497 34" class="ln"/>
+  <rect x="470" y="62" width="36" height="36" rx="4" class="fl"/><path d="M476 90 A 12 12 0 0 1 500 90" class="ln"/><path d="M488 90 L497 74" class="ln"/>
+  <rect x="470" y="102" width="36" height="36" rx="4" class="fl"/><path d="M476 130 A 12 12 0 0 1 500 130" class="ln"/><path d="M488 130 L497 114" class="ln"/></g>
+  <text x="570" y="70" class="sm">all 0 →</text><text x="570" y="88" class="sm">constant</text>
+  <text x="570" y="114" class="sm">else →</text><text x="570" y="132" class="sm">balanced</text>
+  <text x="85" y="212" class="c sm mu">split</text><text x="235" y="212" class="c sm mu">mark (phase kickback)</text><text x="385" y="212" class="c sm mu">recombine</text><text x="488" y="212" class="c sm mu">read</text>
+</svg>
+<figcaption><b>The Deutsch–Jozsa circuit.</b> The bottom qubit starts in |1⟩ so that H puts it in |−⟩, enabling phase kickback. The same circuit shape serves Bernstein–Vazirani.</figcaption>
+</figure>
+
+<h2 id="bernstein-vazirani">Bernstein–Vazirani</h2>
+<p>Same circuit, different promise. Suppose f(x) = s·x (mod 2) for some secret n-bit string s, and you want to find s. Classically, each query reveals one bit of information about s: query f(100…0) to get s₁, f(010…0) to get s₂, and so on. That takes n queries. Quantum mechanically, after the oracle the register holds 1/√2ⁿ Σ<sub>x</sub> (−1)<sup>s·x</sup>|x⟩, which is exactly H<sup>⊗n</sup>|s⟩ by the identity above. Applying H<sup>⊗n</sup> again returns |s⟩. <strong>One query reveals all n bits.</strong></p>
+<p>The oracle for f(x) = s·x is easy to build: a CNOT from each input qubit where s has a 1 to the output qubit. Here it is for s = 101 (three input qubits q₀q₁q₂, output q₃):</p>
+<div class="qsim" data-n="4" data-circuit="X 3; H 0; H 1; H 2; H 3; CX 0 3; CX 2 3; H 0; H 1; H 2; H 3" data-gates="H X Z CX" data-title="Playground: Bernstein–Vazirani with secret s = 101"></div>
+<p>The outcome is always 1011: the first three digits are s = 101, and the last digit is the output qubit, returned from |−⟩ to |1⟩ by the final H. Change the secret by moving the CNOTs: CNOTs from q₀ and q₁ (removing the one from q₂) encode s = 110, and so on. Use the slider to look at the state just after the oracle: all eight inputs have equal probability, and s is hidden entirely in the signs.</p>
+
+<h2 id="what-these-algorithms-prove">What these algorithms prove</h2>
+<p>Be honest about the speed-ups. Deutsch–Jozsa's advantage is real against <em>deterministic</em> classical algorithms but almost vanishes against randomised ones: query a handful of random inputs, and if f is balanced you'll almost certainly see both values quickly. Bernstein–Vazirani's advantage, n queries versus 1, is only linear. And all such results are about <strong>query complexity</strong>: they count calls to a black box, not total running time.</p>
+<p>Their importance is conceptual. They show cleanly that interference can extract a global property of a function from a single evaluation on a superposition, and they introduced the techniques (phase kickback, Hadamard transforms) on which bigger results build. Simon's algorithm (1994) used the same structure to get an exponential query separation for finding a hidden period, and that inspired Peter Shor's factoring algorithm (lesson 24).</p>
+<div class="key"><strong>Key idea</strong><p>Phase kickback turns a function evaluation into phases on the input register; Hadamards then convert a pattern of phases into a definite measurement result. The quantum advantage comes from interference across all inputs at once, not from reading out all f(x) values, which is impossible.</p></div>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Build the oracle for each of the four one-bit functions f(x) = 0, 1, x, NOT x using X and CNOT gates.</summary><div><p>f = 0: do nothing. f = 1: X on the output. f = x: CNOT from input to output. f = NOT x: CNOT then X on the output. Running Deutsch's algorithm, the first two give 0 (constant), the last two give 1 (balanced).</p></div></details>
+<details class="ex"><summary>Using H<sup>⊗n</sup>|x⟩ = 1/√2ⁿ Σ (−1)<sup>x·z</sup>|z⟩, write H<sup>⊗2</sup>|11⟩.</summary><div><p>x = 11: x·z = z₁ + z₂ mod 2. Signs: z = 00 → +, 01 → −, 10 → −, 11 → +. So ½(|00⟩ − |01⟩ − |10⟩ + |11⟩) = |−⟩|−⟩.</p></div></details>
+<details class="ex"><summary>In Deutsch–Jozsa with n = 2, take the balanced function f(x) = x₁ (the first bit). What is measured?</summary><div><p>This is Bernstein–Vazirani with s = 10, so the output is always 10. Not 00, as required for a balanced function. In general, balanced functions can give any outcome except 00…0.</p></div></details>
+<details class="ex"><summary>In the playground, change the circuit so that the secret is s = 011. What do you measure?</summary><div><p>Use CNOTs from q₁ and q₂ to q₃ (remove CX 0 3). The result is 0111: s = 011, then the output qubit's 1.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 22 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="teleportation.html"><small>← Lesson 21</small>Teleportation and Superdense Coding</a><a class="next" href="grover.html"><small>Lesson 23 →</small>Grover's Search</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>7. Vectors, Inner Products and Dirac Notation — From Newton to Qubits</title>
+<meta name="claude:search" content="A free introductory course of 29 lessons that takes a reader who knows basic physics from a refresher of classical mechanics, waves and light, through complex numbers, linear algebra and Dirac notation, to quantum mechanics (wavefunctions, spin, measurement, entanglement, Bell's theorem, decoherence) and on to quantum computing: qubits, the Bloch sphere, gates, circuits, teleportation, Deutsch-Jozsa, Grover, the quantum Fourier transform and Shor's algorithm. It ends with hands-on lessons that build a quantum simulator in Python and write and run Qiskit programs on real IBM quantum hardware. Includes an in-browser quantum circuit playground and exercises with answers.">
+<meta name="description" content="A quantum state is a vector, an arrow in a space that may have complex components. This lesson builds the vector toolkit (bases, components, inner products, normalisation) and the bra-ket notation physicists use to write it compactly.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%236d28d9' stroke-width='2'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.5' fill='none' stroke='%236d28d9' stroke-width='1.4'/%3E%3Cpath d='M16 16 L23 7' stroke='%23c2410c' stroke-width='2.4'/%3E%3Ccircle cx='23' cy='7' r='2.6' fill='%23c2410c'/%3E%3C/svg%3E">
+<script src="assets/progress.js" defer></script>
+</head>
+<body>
+<header class="topbar"><div class="inner">
+<a class="brand" href="index.html">Newton <span>→</span> Qubits</a>
+<nav><a href="index.html#syllabus">Syllabus</a><a href="about.html">About</a><a href="../">Main site</a></nav>
+</div></header>
+<div class="courseprog" style="--p:24%"></div>
+<div class="layout">
+<aside class="sidebar"><h4>Part I · Classical Refresher</h4><ul><li><a data-slug="start-here" href="start-here.html"><i><span>1</span></i>Start Here: The Road from Newton to Qubits</a></li><li><a data-slug="classical-state" href="classical-state.html"><i><span>2</span></i>The Classical World: State, Energy and Determinism</a></li><li><a data-slug="waves" href="waves.html"><i><span>3</span></i>Waves, Superposition and Interference</a></li><li><a data-slug="light-polarization" href="light-polarization.html"><i><span>4</span></i>Light and Polarization</a></li><li><a data-slug="cracks" href="cracks.html"><i><span>5</span></i>Where Classical Physics Breaks</a></li></ul><h4>Part II · The Mathematical Toolkit</h4><ul><li><a data-slug="complex-numbers" href="complex-numbers.html"><i><span>6</span></i>Complex Numbers and Phase</a></li><li><a class="current" data-slug="vectors-dirac" href="vectors-dirac.html"><i><span>7</span></i>Vectors, Inner Products and Dirac Notation</a></li><li><a data-slug="matrices-operators" href="matrices-operators.html"><i><span>8</span></i>Matrices, Eigenvalues and Unitary Operators</a></li></ul><h4>Part III · Quantum Mechanics</h4><ul><li><a data-slug="double-slit" href="double-slit.html"><i><span>9</span></i>The Double Slit: Particles That Interfere</a></li><li><a data-slug="wavefunction" href="wavefunction.html"><i><span>10</span></i>The Wavefunction and the Born Rule</a></li><li><a data-slug="schrodinger" href="schrodinger.html"><i><span>11</span></i>The Schrödinger Equation</a></li><li><a data-slug="spin" href="spin.html"><i><span>12</span></i>Spin and Stern–Gerlach: The Simplest Quantum System</a></li><li><a data-slug="postulates" href="postulates.html"><i><span>13</span></i>The Rules of Quantum Mechanics</a></li><li><a data-slug="time-evolution" href="time-evolution.html"><i><span>14</span></i>Time Evolution: How Hamiltonians Make Gates</a></li><li><a data-slug="entanglement" href="entanglement.html"><i><span>15</span></i>Many Particles: Tensor Products and Entanglement</a></li><li><a data-slug="bell" href="bell.html"><i><span>16</span></i>Bell's Theorem, No-Cloning and the Limits of Entanglement</a></li><li><a data-slug="decoherence" href="decoherence.html"><i><span>17</span></i>Decoherence and Mixed States</a></li></ul><h4>Part IV · Quantum Computing</h4><ul><li><a data-slug="qubits-bloch" href="qubits-bloch.html"><i><span>18</span></i>Qubits and the Bloch Sphere</a></li><li><a data-slug="single-qubit-gates" href="single-qubit-gates.html"><i><span>19</span></i>Single-Qubit Gates</a></li><li><a data-slug="multi-qubit-gates" href="multi-qubit-gates.html"><i><span>20</span></i>Multi-Qubit Gates and Circuits</a></li><li><a data-slug="teleportation" href="teleportation.html"><i><span>21</span></i>Teleportation and Superdense Coding</a></li><li><a data-slug="deutsch-jozsa" href="deutsch-jozsa.html"><i><span>22</span></i>First Algorithms: Phase Kickback, Deutsch–Jozsa and Bernstein–Vazirani</a></li><li><a data-slug="grover" href="grover.html"><i><span>23</span></i>Grover's Search</a></li><li><a data-slug="qft-shor" href="qft-shor.html"><i><span>24</span></i>The Quantum Fourier Transform and Shor's Algorithm</a></li><li><a data-slug="hardware-noise" href="hardware-noise.html"><i><span>25</span></i>Real Quantum Hardware, Noise and Error Correction</a></li></ul><h4>Part V · Hands-On Programming</h4><ul><li><a data-slug="numpy-simulator" href="numpy-simulator.html"><i><span>26</span></i>Build a Quantum Simulator in Python</a></li><li><a data-slug="qiskit-basics" href="qiskit-basics.html"><i><span>27</span></i>Programming with Qiskit</a></li><li><a data-slug="real-hardware" href="real-hardware.html"><i><span>28</span></i>Running on a Real Quantum Computer</a></li><li><a data-slug="capstone" href="capstone.html"><i><span>29</span></i>Capstone: From Code to Physics, and Where to Go Next</a></li></ul></aside>
+<article data-slug="vectors-dirac">
+<div class="crumb"><a href="index.html#math" style="color:inherit;text-decoration:none">Part II · The Mathematical Toolkit</a> <span class="lnum">Lesson 7 of 29</span></div>
+<h1>Vectors, Inner Products and Dirac Notation</h1>
+<p class="lede">A quantum state is a vector, an arrow in a space that may have complex components. This lesson builds the vector toolkit (bases, components, inner products, normalisation) and the bra-ket notation physicists use to write it compactly.</p>
+<div class="meta">About 6 min · <span class="donebadge" hidden>✓ Completed</span></div>
+<div class="goals"><strong>By the end of this lesson you will be able to</strong><ul><li>Write vectors as columns and form linear combinations</li><li>Compute inner products of complex vectors, including the conjugation</li><li>Normalise a vector and test two vectors for orthogonality</li><li>Read and write kets, bras and brackets</li><li>Expand a vector in a different orthonormal basis</li></ul></div>
+<nav class="toc"><strong>In this lesson</strong><ol><li><a href="#vectors-as-lists-of-numbers">Vectors as lists of numbers</a></li><li><a href="#length-and-the-inner-product">Length and the inner product</a></li><li><a href="#normalised-and-orthogonal">Normalised and orthogonal</a></li><li><a href="#dirac-notation-kets-bras-and-brackets">Dirac notation: kets, bras and brackets</a></li><li><a href="#components-are-inner-products">Components are inner products</a></li><li><a href="#bigger-spaces">Bigger spaces</a></li><li><a href="#exercises">Exercises</a></li></ol></nav>
+<h2 id="vectors-as-lists-of-numbers">Vectors as lists of numbers</h2>
+<p>You know vectors as arrows: displacement, velocity, force. Once you pick axes, an arrow becomes a list of components. A displacement 3 m east and 4 m north is (3, 4). We will write vectors as <strong>columns</strong>:</p>
+<div class="eq"><b>v</b> = <span class="mat" style="--c:1"><span>3</span><span>4</span></span>&nbsp;&nbsp;&nbsp; = 3 <span class="mat" style="--c:1"><span>1</span><span>0</span></span> + 4 <span class="mat" style="--c:1"><span>0</span><span>1</span></span></div>
+<p>The right-hand side shows the vector as a <strong>linear combination</strong> of two <strong>basis vectors</strong>, one along each axis. Two operations define what “vector” means: you can add vectors component by component, and you can multiply a vector by a number (a <em>scalar</em>), which multiplies every component. Combining the two, a·<b>u</b> + b·<b>v</b>, is a linear combination. That is all the superposition principle of lesson 3 said: waves can be added and scaled, so they are vectors too.</p>
+<p>For quantum mechanics we need one generalisation: the components may be <strong>complex</strong> numbers. A polarization such as (1, i)/√2 from lesson 4 is a vector in a two-dimensional complex space. Nothing about adding or scaling changes; the scalars are simply allowed to be complex.</p>
+
+<h2 id="length-and-the-inner-product">Length and the inner product</h2>
+<p>For real vectors the <strong>dot product</strong> <b>u</b>·<b>v</b> = u₁v₁ + u₂v₂ measures how much two vectors point the same way: it equals |<b>u</b>||<b>v</b>| cos θ. The length of a vector is √(<b>v</b>·<b>v</b>).</p>
+<p>For complex vectors we must adjust this, because we want the length squared to be a positive real number. The fix is to take the complex conjugate of the first vector's components. The <strong>inner product</strong> of <b>u</b> and <b>v</b> is</p>
+<div class="eq">⟨u|v⟩ = u₁* v₁ + u₂* v₂ + … + u<sub>n</sub>* v<sub>n</sub><span class="note">Conjugate the components of the left-hand vector, multiply pairwise, add up</span></div>
+<p>With the conjugate in place, the length squared of a vector is ⟨v|v⟩ = |v₁|² + |v₂|² + …, a sum of non-negative numbers, exactly as it should be. For example, with v = (1, i)/√2, ⟨v|v⟩ = ½(1·1 + (−i)(i)) = ½(1 + 1) = 1. Without the conjugate we would have got ½(1 + i²) = 0, a nonsense length for a non-zero arrow.</p>
+<p>Two properties are worth noting. Swapping the order conjugates the result: ⟨v|u⟩ = ⟨u|v⟩*. And the inner product is linear in its right-hand slot: ⟨u|(a<b>v</b> + b<b>w</b>)⟩ = a⟨u|v⟩ + b⟨u|w⟩.</p>
+
+<h2 id="normalised-and-orthogonal">Normalised and orthogonal</h2>
+<p>Two definitions do a great deal of work:</p>
+<ul>
+<li>A vector is <strong>normalised</strong> if its length is 1: ⟨v|v⟩ = 1. Quantum states are always normalised, because (lesson 10) the squared components are probabilities and must add to 1. To normalise a vector, divide it by its length.</li>
+<li>Two vectors are <strong>orthogonal</strong> if ⟨u|v⟩ = 0. For real arrows this means perpendicular. Orthogonal quantum states are perfectly distinguishable: there is a measurement that always tells them apart.</li>
+</ul>
+<p>A set of vectors that are all normalised and mutually orthogonal, and enough of them to build any vector by linear combination, is an <strong>orthonormal basis</strong>. In two dimensions you need two. The standard basis (1, 0), (0, 1) is one; the diagonal pair (1, 1)/√2, (1, −1)/√2 is another.</p>
+
+<h2 id="dirac-notation-kets-bras-and-brackets">Dirac notation: kets, bras and brackets</h2>
+<p>Paul Dirac introduced a notation that quantum physicists and quantum programmers use universally. It looks odd at first, but it is just labelled vectors.</p>
+<ul>
+<li>A <strong>ket</strong> |ψ⟩ is a column vector. The label inside can be anything: |ψ⟩, |up⟩, |0⟩, |H⟩.</li>
+<li>A <strong>bra</strong> ⟨ψ| is the corresponding row vector with every component conjugated (the <em>conjugate transpose</em>).</li>
+<li>Putting a bra against a ket makes a <strong>bracket</strong> ⟨φ|ψ⟩: the inner product. That is the joke in the names: bra + ket = bracket.</li>
+</ul>
+<div class="eq">|ψ⟩ = <span class="mat" style="--c:1"><span>α</span><span>β</span></span>,&nbsp;&nbsp;&nbsp; ⟨ψ| = <span class="mat" style="--c:2"><span>α*</span><span>β*</span></span>,&nbsp;&nbsp;&nbsp; ⟨φ|ψ⟩ = <span class="mat" style="--c:2"><span>γ*</span><span>δ*</span></span><span class="mat" style="--c:1"><span>α</span><span>β</span></span> = γ*α + δ*β<span class="note">for |φ⟩ = (γ, δ). A row times a column, entry by entry, summed</span></div>
+<p>For a single qubit we name the standard basis vectors |0⟩ and |1⟩, and two other important states |+⟩ and |−⟩:</p>
+<div class="eq">|0⟩ = <span class="mat" style="--c:1"><span>1</span><span>0</span></span>,&nbsp;&nbsp; |1⟩ = <span class="mat" style="--c:1"><span>0</span><span>1</span></span>,&nbsp;&nbsp; |+⟩ = <sup>1</sup>⁄<sub>√2</sub><span class="mat" style="--c:1"><span>1</span><span>1</span></span>,&nbsp;&nbsp; |−⟩ = <sup>1</sup>⁄<sub>√2</sub><span class="mat" style="--c:1"><span>1</span><span>−1</span></span></div>
+<p>Notice that |0⟩ and |1⟩ are only labels for “the first basis vector” and “the second”. They are not the numbers zero and one, and |0⟩ is certainly not the zero vector. Any state of a qubit is a combination α|0⟩ + β|1⟩ with complex α and β.</p>
+
+<figure class="diagram">
+<svg viewBox="0 0 660 270" role="img" aria-label="Two orthonormal bases in a plane">
+  <defs><marker id="m7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="blf"/></marker>
+  <marker id="m7a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="acf"/></marker>
+  <marker id="m7g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="grf"/></marker></defs>
+  <path d="M140 140 H400" class="thin"/><path d="M270 260 V20" class="thin"/>
+  <path d="M270 140 H390" class="bl" marker-end="url(#m7)"/><text x="395" y="134" class="b">|0⟩</text>
+  <path d="M270 140 V20" class="bl" marker-end="url(#m7)"/><text x="278" y="28" class="b">|1⟩</text>
+  <path d="M270 140 L354.9 55.1" class="ac" marker-end="url(#m7a)"/><text x="360" y="54" class="a">|+⟩</text>
+  <path d="M270 140 L354.9 224.9" class="ac" marker-end="url(#m7a)"/><text x="360" y="236" class="a">|−⟩</text>
+  <path d="M270 140 L373.9 80" class="gr" marker-end="url(#m7g)"/><text x="380" y="82" class="g">|ψ⟩</text>
+  <path d="M373.9 80 V140" class="dash"/>
+  <text x="440" y="90" class="sm">|ψ⟩ = cos 30° |0⟩ + sin 30° |1⟩</text>
+  <text x="440" y="112" class="sm">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 0.866 |0⟩ + 0.5 |1⟩</text>
+  <text x="440" y="150" class="sm">In the ± basis:</text>
+  <text x="440" y="172" class="sm">⟨+|ψ⟩ = (0.866 + 0.5)/√2 = 0.966</text>
+  <text x="440" y="194" class="sm">⟨−|ψ⟩ = (0.866 − 0.5)/√2 = 0.259</text>
+  <text x="440" y="222" class="sm mu">Same arrow, different components.</text>
+</svg>
+<figcaption><b>One vector, two bases.</b> The standard basis {|0⟩, |1⟩} and the diagonal basis {|+⟩, |−⟩} are both orthonormal. The components of |ψ⟩ in either basis are found by inner products.</figcaption>
+</figure>
+
+<h2 id="components-are-inner-products">Components are inner products</h2>
+<p>Here is the single most useful trick in the toolkit. If {|e₁⟩, |e₂⟩, …} is an orthonormal basis and |ψ⟩ = c₁|e₁⟩ + c₂|e₂⟩ + …, then take the inner product of both sides with ⟨e₁|. Orthogonality kills every term except the first, and normalisation makes ⟨e₁|e₁⟩ = 1, leaving</p>
+<div class="eq">c<sub>k</sub> = ⟨e<sub>k</sub>|ψ⟩<span class="note">The component of |ψ⟩ along a basis vector is the inner product with that basis vector</span></div>
+<p>So to rewrite a state in a new basis, you never need to solve equations: just take inner products. For example, |0⟩ in the ± basis has components ⟨+|0⟩ = 1/√2 and ⟨−|0⟩ = 1/√2, so</p>
+<div class="eq">|0⟩ = (|+⟩ + |−⟩)/√2,&nbsp;&nbsp;&nbsp;&nbsp; |1⟩ = (|+⟩ − |−⟩)/√2</div>
+<p>which is exactly the H/V ↔ D/A relationship of lesson 4, now in Dirac notation.</p>
+<div class="key"><strong>Key idea</strong><p>A quantum state is a normalised vector |ψ⟩. Its component along any basis state |e⟩ is the inner product ⟨e|ψ⟩, a complex number called an <em>amplitude</em>. In lesson 10 we will see that the probability of finding the system in state |e⟩ is |⟨e|ψ⟩|², the quantum Malus's law.</p></div>
+
+<h2 id="bigger-spaces">Bigger spaces</h2>
+<p>Nothing restricts us to two dimensions. A system with three distinguishable outcomes needs three-component vectors; an electron's position needs, in effect, infinitely many (lesson 10). For quantum computing the important fact, explained in lesson 15, is that n qubits together need vectors with <strong>2ⁿ</strong> components. Two qubits live in a 4-dimensional space with basis |00⟩, |01⟩, |10⟩, |11⟩; fifty qubits need 2⁵⁰ ≈ 10¹⁵ complex numbers to describe. Everything in this lesson works unchanged in any number of dimensions: sums just have more terms.</p>
+
+<h2 id="exercises">Exercises</h2>
+<details class="ex"><summary>Compute ⟨u|v⟩ for u = (1, i) and v = (2, 3i). Then compute ⟨v|u⟩.</summary><div><p>⟨u|v⟩ = 1*·2 + (i)*·3i = 2 + (−i)(3i) = 2 + 3 = 5. ⟨v|u⟩ = 2·1 + (−3i)(i) = 2 + 3 = 5. They are equal here because the result is real; in general ⟨v|u⟩ = ⟨u|v⟩*.</p></div></details>
+<details class="ex"><summary>Normalise the vector (1, 2i).</summary><div><p>Length squared: |1|² + |2i|² = 1 + 4 = 5. Divide by √5: (1, 2i)/√5.</p></div></details>
+<details class="ex"><summary>Show that |+⟩ and |−⟩ are orthogonal and normalised.</summary><div><p>⟨+|−⟩ = ½(1·1 + 1·(−1)) = 0. ⟨+|+⟩ = ½(1 + 1) = 1, ⟨−|−⟩ = ½(1 + 1) = 1.</p></div></details>
+<details class="ex"><summary>Are (1, i)/√2 and (1, −i)/√2 orthogonal?</summary><div><p>⟨u|v⟩ = ½(1·1 + (i)*(−i)) = ½(1 + (−i)(−i)) = ½(1 + i²) = ½(1 − 1) = 0. Yes. These are the two circular polarizations (or, as lesson 18 will call them, the states |+i⟩ and |−i⟩). Note how the conjugate was essential: without it you would get ½(1 + 1) = 1.</p></div></details>
+<details class="ex"><summary>Write |ψ⟩ = (3|0⟩ + 4i|1⟩)/5 in the ± basis.</summary><div><p>⟨+|ψ⟩ = (1/√2)(3 + 4i)/5 and ⟨−|ψ⟩ = (1/√2)(3 − 4i)/5. So |ψ⟩ = [(3 + 4i)|+⟩ + (3 − 4i)|−⟩]/(5√2). Check: |3 + 4i|² = 25, so each squared component is 25/50 = ½, and they sum to 1.</p></div></details>
+
+<div class="complete"><button type="button" class="markdone">Mark lesson 7 as complete</button><span class="donehint">Your progress is saved in this browser only.</span></div>
+<nav class="pager"><a class="prev" href="complex-numbers.html"><small>← Lesson 6</small>Complex Numbers and Phase</a><a class="next" href="matrices-operators.html"><small>Lesson 8 →</small>Matrices, Eigenvalues and Unitary Operators</a></nav>
+</article>
+</div>
+<footer>From Newton to Qubits — an introductory course in quantum mechanics for quantum computing.
+Diagrams are schematic and not to scale.</footer>
+</body></html>
