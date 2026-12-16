@@ -58,6 +58,31 @@
       font-weight: 500;
       display: inline-block;
     }
+    header .sites { margin-top: 14px; }
+    header .sites a { background: transparent; border-color: rgba(255,255,255,0.35); }
+    header .sites span { color: #9aa0a6; font-size: 0.85rem; margin-right: 4px; }
+
+    .site-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    a.site-card {
+      display: block;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 10px;
+      color: var(--text);
+      transition: transform .15s, border-color .15s;
+    }
+    a.site-card:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--accent); }
+    a.site-card .kind { font-size: 0.78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); font-weight: 700; }
+    a.site-card h3 { margin: 6px 0 8px; font-size: 1.15rem; }
+    a.site-card p { margin: 0 0 10px; font-size: 0.93rem; color: var(--muted); }
+    a.site-card .go { font-size: 0.9rem; color: var(--accent); font-weight: 600; }
+
     header .links a:hover {
       background: var(--accent);
       border-color: var(--accent);
@@ -228,6 +253,12 @@
     <a href="https://www.linkedin.com/in/mahsanfarooqui" target="_blank">LinkedIn</a>
     <a href="mailto:ahsanfarooqui294@gmail.com">Email</a>
   </div>
+  <div class="links sites">
+    <span>My sites:</span>
+    <a href="how-things-work/">How Things Work</a>
+    <a href="quantum-course/">Quantum Course</a>
+    <a href="greataudioplayer-website/">Great Audio Player</a>
+  </div>
 </header>
 
 <div class="container">
@@ -242,6 +273,30 @@
       pipelines, and applying advanced analytics to solve complex business problems — looking to contribute to
       impactful, globally oriented teams applying AI, large-scale ML systems, and data-driven decision making.
     </p>
+  </section>
+
+  <section class="block" id="websites">
+    <div class="section-title">My Websites</div>
+    <div class="site-grid">
+      <a class="site-card" href="how-things-work/">
+        <div class="kind">Explainers</div>
+        <h3>How Things Work</h3>
+        <p>60 illustrated articles explaining how everyday technology works, from satellites and GPS to CPUs, MRI and heat pumps.</p>
+        <span class="go">Visit site →</span>
+      </a>
+      <a class="site-card" href="quantum-course/">
+        <div class="kind">Free course</div>
+        <h3>From Newton to Qubits</h3>
+        <p>A 29-lesson introductory course on quantum mechanics and quantum computing, ending with Qiskit programs run on real IBM quantum hardware.</p>
+        <span class="go">Start the course →</span>
+      </a>
+      <a class="site-card" href="greataudioplayer-website/">
+        <div class="kind">Android app</div>
+        <h3>Great Audio Player</h3>
+        <p>An audio player that resumes every audio file exactly where you stopped.</p>
+        <span class="go">Visit app website →</span>
+      </a>
+    </div>
   </section>
 
   <section class="block">
@@ -472,20 +527,6 @@
         <div class="project">
           <h4>Visualizing Topic Connections using Twitter Data</h4>
           <p>Mined and visualized topic connections under a hashtag using Sentence-BERT embeddings, stored in the Neo4j graph database.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="project-category">
-      <h3>Writing &amp; Explainers</h3>
-      <div class="project-grid">
-        <div class="project">
-          <h4><a href="how-things-work/">How Things Work: illustrated explainers of everyday technology</a></h4>
-          <p>60 illustrated articles explaining how everyday technology works, from satellites and GPS to CPUs, MRI and heat pumps.</p>
-        </div>
-        <div class="project">
-          <h4><a href="quantum-course/">From Newton to Qubits: an introductory course on quantum mechanics and quantum computing</a></h4>
-          <p>29 lessons from a classical-physics refresher through quantum mechanics to qubits, Grover and Shor, ending with Qiskit programs run on real IBM quantum hardware. Includes an in-browser circuit playground.</p>
         </div>
       </div>
     </div>
